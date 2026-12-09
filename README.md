@@ -18,9 +18,9 @@ Double click a photo and it is there. Arrow keys for the next one, scroll to zoo
 | 81 MP JPG (108 MB) | **1.65 s** (1.09 to 2.47) | 3.50 s (2.39 to 6.59) |
 | 3.2 gigapixel JPG (188 MB) | **0.31 s** (0.22 to 0.73) | 2.77 s (1.90 to 3.36) |
 
-Median of 6 rounds after one warm-up round, with the fastest and slowest in brackets. Measured 2026-12-09 on Windows 11 with an i9-11900F and RTX 4060 Ti, Windows Photos 2026.11080.14001.0 (the version installed that day), while the PC was 60 to 80 % busy with other work. Each round starts the app cold with the file (Photos the way Windows opens a file in it), photographs its window every few milliseconds, and searches every frame for the real picture; the time counts from the start until the picture stays in the window. Photos was closed before each of its rounds, and the two apps took turns. Script: [`tools/race_fair.py`](tools/race_fair.py), raw results: [`docs/benchmark-2026-12-09.txt`](docs/benchmark-2026-12-09.txt).
+Median of 6 rounds after one warm-up round, with the fastest and slowest in brackets. Measured 2026-12-09 on Windows 11 with an i9-11900F and RTX 4060 Ti, Windows Photos 2608.1401.21.0, while the PC was 60 to 80 % busy with other work. Each round starts the app cold with the file (Photos the way Windows opens a file in it), photographs its window every few milliseconds, and searches every frame for the real picture; the time counts from the start until the picture stays in the window. Photos was closed before each of its rounds, and the two apps took turns. Script: [`tools/race_fair.py`](tools/race_fair.py), raw results: [`docs/benchmark-2026-12-09.txt`](docs/benchmark-2026-12-09.txt).
 
-With Clearpane already running in the background, the next 12 MP photo shows in 30 ms (median of 20).
+With Clearpane already running in the background, opening a 12 MP photo takes 30 ms (median of 20, measured 2026-12-08).
 
 Also: about 300 kinds of photo, raw, video and music files in one app, video and music editing in the same window (Photos sends videos to Clipchamp, a separate app), and turned photos saved into the file without losing quality.
 
