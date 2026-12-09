@@ -10,16 +10,16 @@ Double click a photo and it is there. Arrow keys for the next one, scroll to zoo
 
 *The arrow key through a folder of ordinary photos (4,500 to 7,000 pixels wide), then zooming in. Recorded in real time.*
 
-## Faster than Windows Photos
+## Fast
 
-| Time until the photo is recognisable | Clearpane 0.6 | Windows Photos |
-|---|---|---|
-| 12 MP JPG, app not running | 0.35 to 0.45 s | 0.92 to 1.60 s |
-| 81 MP JPG (108 MB) | 0.73 s | 0.85 to 1.10 s |
-| 3.2 gigapixel JPG (188 MB) | 0.9 to 1.2 s | not timed yet |
-| 12 MP JPG, Clearpane already running | 30 ms (median of 20) | |
+| Time until the photo is recognisable | Clearpane 0.6 |
+|---|---|
+| 12 MP JPG, app not running | 0.35 to 0.45 s |
+| 81 MP JPG (108 MB) | 0.73 s |
+| 3.2 gigapixel JPG (188 MB) | 0.9 to 1.2 s |
+| 12 MP JPG, Clearpane already running | 30 ms (median of 20) |
 
-How it was measured (2026-12-08, i9-11900F, RTX 4060 Ti): each app is started with the file on an invisible desktop, its window is photographed every few milliseconds, and the time counts until the window stays close to its final picture. First runs, both apps measured the same way. A fresh run with 7 rounds per app follows; the script is [`tools/race.py`](tools/race.py), so you can repeat it on your own PC.
+How it was measured (2026-12-08, i9-11900F, RTX 4060 Ti): the app is started with the file on an invisible desktop, its window is photographed every few milliseconds, and the time counts until the window stays close to its final picture. The script is [`tools/race.py`](tools/race.py). A side-by-side race against Windows Photos, checked against the real picture, is being redone.
 
 Also: about 300 kinds of photo, raw, video and music files in one app, video and music editing in the same window (Photos sends videos to Clipchamp, a separate app), and turned photos saved into the file without losing quality.
 
