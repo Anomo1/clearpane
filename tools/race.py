@@ -1,4 +1,6 @@
-"""Times viewers on an invisible desktop: from starting the process to the picture being in the window."""
+"""Times viewers on an invisible desktop: from starting the process to the picture being in the window.
+Only for programs that take a file on the command line: "recognisable" means "stays close to its own last frame", not "shows the file".
+Windows Photos ignores a file given that way and shows an empty page: race it with race_fair.py, which checks the real picture."""
 import sys, time, json, threading
 sys.path.insert(0, "tools")
 from harness import *
@@ -13,7 +15,6 @@ VIEW = {
     "clearpane": EXE,
     "vipsdisp": Path(L) / "Programs/vipsdisp/bin/vipsdisp.exe",
     "quickview": SC / "dl/qv/QuickView.exe",
-    "photos": r"C:\Program Files\WindowsApps\Microsoft.Windows.Photos_2608.1401.21.0_x64__8wekyb3d8bbwe\Photos.exe",
 }
 def small(a):
     h, w = a.shape[:2]; a = a[h // 5: h * 4 // 5, w // 5: w * 4 // 5].astype(np.float32)
@@ -50,6 +51,6 @@ def race(h, name, exe, f, limit):
 names = sys.argv[2].split(","); files = sys.argv[3].split(","); limit = float(sys.argv[4])
 with Hidden("Race") as h:
     for f in files:
-        for n in names:
-            for i in range(int(sys.argv[5]) if len(sys.argv) > 5 else 1):
+        for i in range(int(sys.argv[5]) if len(sys.argv) > 5 else 1):
+            for n in names:  # apps take turns each round, so background load hits them alike
                 print(f, n, race(h, n, VIEW[n], T / f, limit), flush=True); time.sleep(0.5)
