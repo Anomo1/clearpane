@@ -1,0 +1,2 @@
+# Ends test copies of the app that a stopped test left behind. Never the installed one.
+Get-CimInstance Win32_Process -Filter "Name='clearpane.exe'" | Where-Object { $_.ExecutablePath -like '*\Software\Clearpane\target\release\*' } | ForEach-Object { "ended $($_.ProcessId), started $($_.CreationDate), cpu $([math]::Round($_.UserModeTime/1e7)) s, $([math]::Round($_.WorkingSetSize/1MB)) MB"; Stop-Process -Id $_.ProcessId -Force }

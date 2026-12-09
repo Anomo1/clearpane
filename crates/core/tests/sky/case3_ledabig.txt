@@ -1,0 +1,45 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-09T11:04:27 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-09T11:04:27	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=VII%2F237%2Fpgc&-c=50.793505%20-37.266159&-c.rm=20&-out=PGC%2CANames%2ClogD25%2ClogR25%2CPA%2C_RA%2C_DE&-sort=_r&-out.max=40&logD25=%3E1.0	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	-c=050.793505-37.266159,rm=20.	
+#Constraint logD25=>1.0
+
+#RESOURCE=yCat_7237
+#Name: VII/237
+#Title: HYPERLEDA. I. Catalog of galaxies (Paturel+, 2003)
+#INFO	ivoid=ivo://cds.vizier/vii/237	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/vii/237	    IVOID of underlying data collection
+#INFO	creator=Paturel G.	    First author or institution
+#INFO	cites=bibcode:2003A&A...412...45P	    Article or Data origin sources
+#INFO	journal=A&A	    Journal name
+#INFO	original_date=2003	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/VII/237	    Dataset landing page
+#INFO	publication_date=2017-09-22	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Table	VII_237_pgc:
+#Name: VII/237/pgc
+#Title: Catalog of galaxies (table 5 in the paper)
+#Column	PGC	(I7)	PGC number	[ucd=meta.id;meta.main]
+#Column	ANames	(a255)	Alternate names (4)	[ucd=meta.id]
+#Column	logD25	(F5.2)	? Apparent diameter (2)	[ucd=phys.angSize;src]
+#Column	logR25	(F5.2)	? Axis ratio in log scale (log of major axis to minor axis)	[ucd=phys.size;arith.ratio]
+#Column	PA	(F4)	? Adopted 1950-position angle (3)	[ucd=pos.posAng]
+#Column	_RAJ2000	(F10.6)	Right ascension (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DEJ2000	(F10.6)	Declination (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+PGC	ANames	logD25	logR25	PA	_RAJ2000	_DEJ2000
+ 	 	[0.1arcmin]	[---]	deg	deg	deg
+-------	---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	-----	-----	----	----------	----------
+  12651	NGC1316               ESO357-22             MCG-6-08-005          ESO-LV3570220         FCC21                 ARP154                IRAS03208-3723        IRASF03207-3723       DUKST357-1            MRC0320-373                                              	 2.12	 0.20	  50	050.672917	-37.207778
+  12653	NGC1317               NGC1318               ESO357-23             MCG-6-08-006          ESO-LV3570230         FCC22                 IRAS03208-3716                                                                                                             	 1.51	 0.07	  55	050.686250	-37.103056
+  12706	(ESO301-11)           MCG-6-08-010          ESO-LV3010110         FCC28                 IRAS03220-3741                                                                                                                                                         	 1.11	 0.07	  73	050.975833	-37.509722
+

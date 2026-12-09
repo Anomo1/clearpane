@@ -1,0 +1,35 @@
+// Style lints the code breaks on purpose: one-line statements, short raw Windows calls, plain index loops over several arrays.
+#![allow(clippy::possible_missing_else, clippy::needless_late_init, clippy::missing_transmute_annotations, clippy::manual_is_multiple_of, clippy::type_complexity, clippy::too_many_arguments, clippy::needless_range_loop, clippy::collapsible_if, clippy::field_reassign_with_default, clippy::precedence, clippy::manual_clamp, clippy::manual_checked_ops)]
+pub mod blocks;
+pub mod cache;
+pub mod clip;
+pub mod color;
+pub mod crop;
+pub mod decode;
+pub mod encode;
+pub mod exif;
+pub mod export;
+pub mod foreign;
+pub mod heal;
+pub mod jpeg;
+pub mod jpegpic;
+pub mod letters;
+pub mod loader;
+pub mod marks;
+pub mod open;
+pub mod orient;
+pub mod pngbig;
+pub mod pyramid;
+pub mod recipe;
+pub mod render;
+pub mod resize;
+pub mod sky;
+pub mod source;
+pub mod straight;
+pub mod tiff;
+pub mod tone;
+pub mod turbo;
+pub mod turnfile;
+pub mod turnkinds;
+pub mod view;
+pub mod wic;

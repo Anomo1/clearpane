@@ -1,0 +1,48 @@
+
+Results from query to  NASA/IPAC Extragalactic Database (NED),
+which is operated by the Jet Propulsion Laboratory, California Institute of
+Technology, under contract with the National Aeronautics and Space Administration.
+This work was (partially) supported by the US National Virtual Observatory
+development project, which is funded by the National Science Foundation
+under cooperative agreement AST0122449 with The Johns Hopkins University.
+
+
+
+queryDateTime:2026-12-09T03:02:55PST
+
+
+
+Main Information Table for Searching NED within 1.000 arcmin of 50.909769, -36.902342
+
+
+
+Equinox:J2000.0
+
+
+
+CoordSystem:Equatorial
+
+No.|Object Name|RA|DEC|Type|Velocity|Redshift|Redshift Flag|Magnitude and Filter|Separation|References|Notes|Photometry Points|Positions|Redshift Points|Diameter Points|Associations
+1|2MASS J03233836-3654127| 50.90986 | -36.90353 |IrS||||     |  0.071|0|0|4|1|0|0|0
+2|NGC 1316A| 50.90803 | -36.90396 |G| 12231| 0.040798 |SLS |15.9 |  0.128|26|0|44|17|5|3|0
+3|WISEA J032337.48-365357.2| 50.90620 | -36.89924 |IrS||||     |  0.253|0|0|12|1|0|0|0
+4|AM 0321-370| 50.90340 | -36.90180 |GTrpl||||     |  0.307|1|0|0|2|0|0|0
+5|NGC 1316B| 50.91493 | -36.90844 |G| 19608| 0.065405 |SUN |15.1 |  0.441|14|0|31|9|2|3|0
+6|WISEA J032340.74-365359.4| 50.91978 | -36.89983 |IrS||||     |  0.503|0|0|12|1|0|0|0
+7|WISEA J032335.52-365350.7| 50.89803 | -36.89744 |IrS||||     |  0.635|0|0|12|1|0|0|0
+8|WISEA J032337.22-365332.0| 50.90508 | -36.89225 |IrS||||     |  0.646|0|0|12|1|0|0|0
+9|WISEA J032334.98-365357.6| 50.89575 | -36.89934 |IrS||||     |  0.696|0|0|18|2|0|0|0
+10|WISEA J032341.17-365343.3| 50.92155 | -36.89537 |IrS||||     |  0.703|0|0|12|1|0|0|0
+11|WISEA J032339.41-365327.7| 50.91422 | -36.89105 |G||||19.8r|  0.711|1|0|15|4|0|0|0
+12|WISEA J032338.98-365453.9| 50.91245 | -36.91497 |IrS||||     |  0.769|0|0|12|1|0|0|0
+13|WISEA J032336.56-365327.3| 50.90236 | -36.89092 |G||||19.9r|  0.772|0|0|12|2|0|0|0
+14|WISEA J032341.27-365439.4| 50.92197 | -36.91097 |IrS||||     |  0.781|0|0|12|1|0|0|0
+15|WISEA J032342.33-365410.2| 50.92639 | -36.90286 |IrS||||     |  0.798|0|0|12|1|0|0|0
+16|WISEA J032338.02-365318.2| 50.90845 | -36.88840 |IrS||||     |  0.839|0|0|12|1|0|0|0
+17|WISEA J032341.37-365331.1| 50.92240 | -36.89197 |IrS||||     |  0.868|0|0|12|1|0|0|0
+18|WISEA J032340.15-365457.6| 50.91730 | -36.91601 |IrS||||     |  0.896|0|0|12|1|0|0|0
+19|AM 0321-370 NED02| 50.90931 | -36.88729 |G| 12313| 0.041072 |SLS |16.2b|  0.903|12|0|32|10|5|3|0
+20|WISEA J032335.32-365326.3| 50.89717 | -36.89064 |UvS||||     |  0.926|0|0|16|2|0|0|0
+21|WISEA J032333.69-365400.7| 50.89038 | -36.90022 |IrS||||     |  0.939|0|0|12|1|0|0|0
+22|WISEA J032340.21-365315.2| 50.91754 | -36.88757 |IrS||||     |  0.961|0|0|12|1|0|0|0
+23|WISEA J032340.83-365317.5| 50.92014 | -36.88821 |IrS||||     |  0.983|0|0|12|1|0|0|0

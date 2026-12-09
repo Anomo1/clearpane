@@ -1,0 +1,29 @@
+
+Results from query to  NASA/IPAC Extragalactic Database (NED),
+which is operated by the Jet Propulsion Laboratory, California Institute of
+Technology, under contract with the National Aeronautics and Space Administration.
+This work was (partially) supported by the US National Virtual Observatory
+development project, which is funded by the National Science Foundation
+under cooperative agreement AST0122449 with The Johns Hopkins University.
+
+
+
+queryDateTime:2026-12-09T03:03:17PST
+
+
+
+Main Information Table for Searching NED within 1.000 arcmin of 50.244890, -37.450003
+
+
+
+Equinox:J2000.0
+
+
+
+CoordSystem:Equatorial
+
+No.|Object Name|RA|DEC|Type|Velocity|Redshift|Redshift Flag|Magnitude and Filter|Separation|References|Notes|Photometry Points|Positions|Redshift Points|Diameter Points|Associations
+1|WISEA J032058.80-372659.5| 50.24500 | -37.44986 |UvS||||     |  0.010|0|0|23|4|0|0|0
+2|GALEXMSC J032059.42-372630.7  | 50.24759 | -37.44187 |UvS||||     |  0.505|0|0|4|1|0|0|0
+3|WISEA J032058.83-372750.1| 50.24516 | -37.46393 |UvS||||     |  0.836|0|0|19|3|0|0|0
+4|2MASS J03205611-3727443| 50.23380 | -37.46233 |G||||17.5r|  0.909|0|0|6|2|0|0|0

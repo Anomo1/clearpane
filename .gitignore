@@ -1,0 +1,8 @@
+target/
+third_party/
+testdata/
+*.log
+out/
+try/
+dist/
+TestKit/

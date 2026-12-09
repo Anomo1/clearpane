@@ -1,0 +1,2 @@
+main_id	otype	ra	dec	sp_type	plx_value	plx_err	rvz_redshift	V	d
+"HD  20914"	"*"	50.24488588925	-37.4498443778	"K5III"	1.9971	0.0153	1.8634626604296933E-4	7.71	1.5865576738974035E-4
