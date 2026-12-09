@@ -1,18 +1,18 @@
 # Clearpane
 
-**A fast, free photo, film and sound viewer for Windows 11, with editors built in.** Open source (MIT).
+**A fast, free photo, video and music viewer for Windows 11, with editors built in.** Open source (MIT).
 
-Double click a file and it is there, even a picture of 3 billion pixels. Scroll to zoom, drag to move, arrow keys for the next file, one Edit button for photos, films and sound.
+Double click a photo and it is there. Arrow keys for the next one, scroll to zoom, drag to move. One Edit button to crop and fix photos, cut videos and trim songs. No account, no cloud, no ads.
 
 **[Download ClearpaneSetup.exe](https://github.com/Anomo1/clearpane/releases/latest)** (Windows 11, 64-bit, 77 MB)
 
-![A 3.2 gigapixel picture of the Orion Nebula zooming from the whole nebula down to single stars and back, without waiting](docs/zoom.gif)
+![Pressing the arrow key through a folder of eight photos, a dog, a lake, coffee, a cat, a beach, mountains and two streets, each one fully sharp at once, then zooming into the last photo down to the stones of the wall](docs/hero.webp)
 
-*A 3.2 gigapixel JPG (55,320 x 57,844 pixels, 188 MB), from the whole nebula to single stars. Recorded in real time.*
+*The arrow key through a folder of ordinary photos (4,500 to 7,000 pixels wide), then zooming in. Recorded in real time.*
 
 ## Faster than Windows Photos
 
-| Time until the picture is recognisable | Clearpane 0.6 | Windows Photos |
+| Time until the photo is recognisable | Clearpane 0.6 | Windows Photos |
 |---|---|---|
 | 12 MP JPG, app not running | 0.35 to 0.45 s | 0.92 to 1.60 s |
 | 81 MP JPG (108 MB) | 0.73 s | 0.85 to 1.10 s |
@@ -21,41 +21,45 @@ Double click a file and it is there, even a picture of 3 billion pixels. Scroll 
 
 How it was measured (2026-12-08, i9-11900F, RTX 4060 Ti): each app is started with the file on an invisible desktop, its window is photographed every few milliseconds, and the time counts until the window stays close to its final picture. First runs, both apps measured the same way. A fresh run with 7 rounds per app follows; the script is [`tools/race.py`](tools/race.py), so you can repeat it on your own PC.
 
-More than speed: about 300 photo, raw, film and sound endings, film and sound editing in the same window (Photos hands films to Clipchamp, a separate app), turns saved into the file without losing quality, and a mode that names the galaxy or star you point at.
+Also: about 300 kinds of photo, raw, video and music files in one app, video and music editing in the same window (Photos sends videos to Clipchamp, a separate app), and turned photos saved into the file without losing quality.
 
 ## What it does
 
-![Clearpane showing an 81 megapixel picture of the Carina Nebula, with small controls at the bottom: turn, delete, info, zoom out, 12 percent, zoom in, Edit, full screen and more](docs/viewer.jpg)
+![A photo of a turquoise lake in a forest, seen from above, filling the window, with small controls at the bottom: turn, delete, info, zoom out, 22 percent, zoom in, Edit, full screen and more](docs/viewer.jpg)
 
-**Every picture, any size.** Photos, camera raw, Photoshop, JPEG XL, HEIC, AVIF, PNG, TIFF and more, recognised by what is in the file, not by its name. Big pictures load in tiles in the background, so the window never waits.
+**Photos, any kind, any size.** JPG, PNG, HEIC, AVIF, WebP, JPEG XL, camera raw, Photoshop, TIFF and more, recognised by what is in the file, not by its name. The controls fade away when you stop moving the mouse.
 
-![The right click menu on the Carina Nebula: the pixel position 4,794 by 2,824 and its colour, then What is this?, Copy position, Copy colour, Copy image and Show in folder](docs/right-click.jpg)
+![The right click menu on a photo of a cat: the pixel position and its colour at the top, then Copy position, Copy colour, Copy image and Show in folder](docs/right-click.jpg)
 
-**Right click copies the exact pixel and its colour**, the image itself, or shows the file in its folder.
+**Right click** copies the image, the exact pixel position or its colour, or shows the file in its folder.
 
-![The photo editor: the picture on the left, the Light panel on the right with sliders for exposure, contrast, highlights, shadows, whites, blacks, warmth, tint, saturation, vibrance and clarity](docs/photo-editor.jpg)
+![The photo editor on a busy beach photo: the photo on the left, the Light panel on the right with sliders for exposure, contrast, highlights, shadows, whites, blacks, warmth, tint, saturation, vibrance and clarity](docs/photo-editor.jpg)
 
-**Photo editor:** crop and straighten, light and colour, curves, filters, markup, retouching, and resizing to a largest file size. Save a copy or replace the original.
+**Photo editor:** crop and straighten, light and colour, curves, filters, markup, removing spots, and resizing to a largest file size. Save a copy or replace the original.
 
-![The film editor: the film above, a strip of its pictures as the timeline below with Start here, End here and Split buttons, and a panel for speed, volume, fades and removing the sound](docs/film-editor.jpg)
+![The video editor on a surfing clip: the video above, a strip of its frames as the timeline below with Start here, End here and Split buttons, and a panel for speed, volume and fades](docs/film-editor.jpg)
 
-**Film editor:** cut, split, crop, speed, volume and fades. Fast saving without re-encoding where the cut allows it, exact saving where it does not.
+**Video editor:** cut, split, crop, speed, volume and fades. Fast saving without re-encoding where the cut allows it, exact saving where it does not.
 
-![A song playing: its cover in the middle, its waveform as the timeline below, and play controls at the bottom](docs/sound.png)
+![A song playing: its cover photo of a coffee cup in the middle, the title Carefree by Kevin MacLeod, its waveform as the timeline below, and play controls at the bottom](docs/sound.png)
 
-**Sound:** the waveform is the timeline. Click anywhere in it to jump there.
+**Music:** the waveform is the timeline. Click anywhere in it to jump there, and the same Edit button trims the song.
 
-![The info panel of the Orion Nebula picture: 55,320 by 57,844 pixels, 3.2 gigapixels, 188 MB JPEG, and a note that it has sky coordinates](docs/info-gigapixel.jpg)
+![The info panel next to a photo of a small white dog: size 5,755 by 3,836 pixels, 22 megapixels, 4.5 MB JPEG, camera Nikon D600, shutter 1/250 s, aperture f/1.8, ISO 1000, taken 2014-08-24, focal length 28 mm](docs/info.jpg)
 
-**Info** with I: size, file, date and folder, and for astronomy pictures whether they carry sky coordinates.
+**Info** (press I): size, file, camera, shutter, aperture, ISO, date taken and folder.
 
-### What is this? for astronomy pictures
+### Huge pictures
 
-![What is this? on NASA's Roman Space Telescope picture of Fornax A: the panel names NGC 1316A, a galaxy with an active black hole (Seyfert 2) about 570 million light years away, magnitude 15.9, with six nearby objects listed below](docs/what-is-this-fornax.jpg)
+![A 3.2 gigapixel photo of the Orion Nebula, zooming from the whole picture down to single stars and back without waiting](docs/gigapixel.webp)
 
-Pictures from NASA, ESA and many observatories carry sky coordinates (AVM tags). Right click a spot in one and choose **What is this?**: Clearpane names the galaxy or star there, with its type, distance and brightness, from the NED, SIMBAD and VizieR catalogues. Click a nearby object and the picture glides to it.
+A 3.2 gigapixel JPG (55,320 x 57,844 pixels, 188 MB) shows in about a second and stays smooth while you zoom and move. Big pictures load in tiles in the background, so the window never waits. Panoramas, scans and maps work the same way.
 
-![What is this? in the Orion Nebula: the star Iota Orionis is named, and clicking Iota Orionis B in the Nearby list moved the picture to it](docs/what-is-this-iota-orionis.jpg)
+### Extra for space pictures: What is this?
+
+![What is this? on a NASA picture of the galaxy Fornax A: a panel names NGC 1316A, a galaxy with an active black hole about 570 million light years away](docs/what-is-this-fornax.jpg)
+
+Pictures from NASA, ESA and many observatories carry sky coordinates. Right click a spot in one and choose **What is this?**: Clearpane names the galaxy or star there, with its type, distance and brightness. The menu item only appears on such pictures.
 
 ## Installing
 
@@ -63,9 +67,9 @@ Pictures from NASA, ESA and many observatories carry sky coordinates (AVM tags).
 2. Open it. The installer is not signed yet, so Windows may show "Windows protected your PC": choose **More info**, then **Run anyway**.
 3. To open every photo with Clearpane: right click a photo, **Open with**, **Choose another app**, Clearpane, **Always**.
 
-It installs for your user only, without administrator rights. `ClearpaneSetup.exe --quiet` installs without questions. Remove it in Settings, Apps.
+It installs for your user only, without administrator rights. `ClearpaneSetup.exe --quiet` installs without questions.
 
-**Private:** Clearpane sends nothing anywhere. The only network use is What is this?, and only when you choose it: it sends the sky position you clicked, nothing else.
+**Private:** Clearpane sends nothing anywhere. The only network use is What is this? on space pictures, and only when you choose it: it sends the sky position you clicked, nothing else.
 
 ## Building from source
 
@@ -87,15 +91,15 @@ python tools/all.py
 
 | Folder | What is in it |
 |---|---|
-| `crates/core` | Decoders, tile pyramid, movement, editing, sky maths. No window |
+| `crates/core` | Decoders, tile pyramid, movement, editing. No window |
 | `crates/app` | Window, drawing, player, editors |
 | `crates/launcher` | Small program that hands a file to the running app |
-| `tools` | Tests, benchmarks, release |
+| `tools` | Tests, benchmarks, release, README screenshots |
 
 ## Contributing
 
-Found a file that will not open, or a picture that looks wrong? [Open an issue](https://github.com/Anomo1/clearpane/issues) with the file type and, if you can share it, the file. Pull requests are welcome: run `cargo test --release` and `python tools/test_viewer.py` first. Changes are listed in [`CHANGELOG.md`](CHANGELOG.md).
+Found a file that will not open, or a photo that looks wrong? [Open an issue](https://github.com/Anomo1/clearpane/issues) with the file type and, if you can share it, the file. Pull requests are welcome: run `cargo test --release` and `python tools/test_viewer.py` first. Changes are listed in [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Licence
 
-MIT, see [`LICENSE`](LICENSE). The player (libmpv) and the film writer (ffmpeg) are separate programs under the LGPL and can be replaced with your own builds. Pictures in `docs/`: NASA, Nancy Grace Roman Space Telescope.
+MIT, see [`LICENSE`](LICENSE). The player (libmpv) and the video writer (ffmpeg) are separate programs under the LGPL and can be replaced with your own builds. The photos, video and music in the screenshots are free to use; their makers are listed in [`docs/CREDITS.md`](docs/CREDITS.md).
