@@ -35,6 +35,13 @@ fn sid_of(process: HANDLE) -> Result<String> {
     }
 }
 
+static GONE: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+/// Leaves the pipe to another process. The one listening is woken by a visit from ourselves.
+pub fn release() {
+    GONE.store(true, std::sync::atomic::Ordering::SeqCst);
+    let name = HSTRING::from(pipe_name());
+    unsafe { if let Ok(h) = CreateFileW(PCWSTR(name.as_ptr()), GENERIC_READ.0, FILE_SHARE_NONE, None, OPEN_EXISTING, FILE_FLAGS_AND_ATTRIBUTES(0), None) { let _ = CloseHandle(h); } }
+}
 /// Claims the pipe. Err when another instance already owns it.
 pub fn serve(on: impl Fn(Request) + Send + Sync + Clone + 'static) -> Result<()> {
     // Full access for this user only: nobody else on the PC can hand files to the app.
@@ -56,6 +63,8 @@ pub fn serve(on: impl Fn(Request) + Send + Sync + Clone + 'static) -> Result<()>
             unsafe {
                 let p = HANDLE(h as _);
                 let ok = ConnectNamedPipe(p, None).is_ok() || GetLastError() == ERROR_PIPE_CONNECTED;
+                // Whoever knocked at this very moment is still served. Our own visit just hangs up.
+                if GONE.load(std::sync::atomic::Ordering::SeqCst) { if ok { client(p, on); } else { let _ = CloseHandle(p); } return; }
                 if ok {
                     let on = on.clone();
                     std::thread::spawn(move || client(HANDLE(h as _), on));
@@ -128,6 +137,8 @@ pub fn send(line: &str) -> Option<String> {
             if out.ends_with(b"\n") { break; }
         }
         let _ = CloseHandle(h);
+        // Hung up without a word: that one is on its way out, so nobody has the request.
+        if out.is_empty() { return None; }
         Some(String::from_utf8_lossy(&out).trim_end().to_string())
     }
 }

@@ -1,4 +1,5 @@
 //! Recycle bin, clipboard and other things Windows does for us.
+use crate::lang::tr;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 use windows::core::{implement, w, Ref, Result, HRESULT, HSTRING, PCWSTR};
@@ -205,7 +206,7 @@ pub fn pick_folder(hwnd: HWND, title: &str) -> Option<PathBuf> {
     unsafe {
         let d: IFileOpenDialog = CoCreateInstance(&FileOpenDialog, None, CLSCTX_ALL).ok()?;
         d.SetOptions(d.GetOptions().ok()? | FOS_PICKFOLDERS | FOS_FORCEFILESYSTEM).ok()?;
-        d.SetTitle(&HSTRING::from(title)).ok()?;
+        d.SetTitle(&HSTRING::from(&*tr(title))).ok()?;
         d.Show(Some(hwnd)).ok()?;
         name_of(&d.GetResult().ok()?)
     }
@@ -215,7 +216,7 @@ pub fn pick_save(hwnd: HWND, dir: Option<&Path>, name: &str, kinds: &[String]) -
     use windows::Win32::UI::Shell::Common::COMDLG_FILTERSPEC;
     unsafe {
         let d: IFileSaveDialog = CoCreateInstance(&FileSaveDialog, None, CLSCTX_ALL).ok()?;
-        let t: Vec<(HSTRING, HSTRING)> = kinds.iter().map(|k| (HSTRING::from(match k.as_str() { "jpg" => "JPG, small files".to_string(), "png" => "PNG, nothing lost".into(), "tif" => "TIFF, nothing lost, large".into(), k => format!("{}, like the original", k.to_uppercase()) }), HSTRING::from(format!("*.{k}")))).collect();
+        let t: Vec<(HSTRING, HSTRING)> = kinds.iter().map(|k| (HSTRING::from(&*tr(&match k.as_str() { "jpg" => "JPG, small files".to_string(), "png" => "PNG, nothing lost".into(), "tif" => "TIFF, nothing lost, large".into(), k => format!("{}, like the original", k.to_uppercase()) })), HSTRING::from(format!("*.{k}")))).collect();
         let f: Vec<COMDLG_FILTERSPEC> = t.iter().map(|t| COMDLG_FILTERSPEC { pszName: PCWSTR(t.0.as_ptr()), pszSpec: PCWSTR(t.1.as_ptr()) }).collect();
         d.SetFileTypes(&f).ok()?;
         d.SetDefaultExtension(&HSTRING::from(kinds[0].as_str())).ok()?;
@@ -260,6 +261,25 @@ pub fn set_wallpaper(p: &Path) -> Result<()> {
     }
 }
 
+/// Lets go of files where the pointer drops them. Only copies can be made, so nothing ever leaves its folder.
+pub fn drag(hwnd: HWND, files: &[PathBuf]) -> Result<()> {
+    // Nobody holds the button on the invisible test desktop.
+    if std::env::var_os("CLEARPANE_TEST").is_some() { let _ = std::fs::write(crate::settings::dir().join("drag.files"), files.iter().map(|f| f.to_string_lossy().into_owned()).collect::<Vec<_>>().join("\n")); return Ok(()); }
+    use windows::Win32::System::Ole::*;
+    unsafe {
+        OleInitialize(None)?;
+        let ids: Vec<_> = files.iter().map(|f| ILCreateFromPathW(&HSTRING::from(&**f))).filter(|p| !p.is_null()).collect();
+        let r = (|| -> Result<()> {
+            let a = SHCreateShellItemArrayFromIDLists(&ids.iter().map(|p| *p as *const _).collect::<Vec<_>>())?;
+            let d: IDataObject = a.BindToHandler(None, &BHID_DataObject)?;
+            SHDoDragDrop(Some(hwnd), &d, None, DROPEFFECT_COPY | DROPEFFECT_LINK).map(|_| ())
+        })();
+        for p in ids { ILFree(Some(p)); }
+        OleUninitialize();
+        r
+    }
+}
+
 /// Text on the clipboard, if there is any.
 pub fn clipboard_text(hwnd: HWND) -> Option<String> {
     if std::env::var_os("CLEARPANE_TEST").is_some() { return std::fs::read_to_string(crate::settings::dir().join("clip.txt")).ok(); }
@@ -269,6 +289,57 @@ pub fn clipboard_text(hwnd: HWND) -> Option<String> {
         let _ = CloseClipboard();
         r
     }
+}
+/// Bytes of one clipboard format. The clipboard has to be open.
+unsafe fn held(format: u32) -> Option<Vec<u8>> {
+    let g = HGLOBAL(GetClipboardData(format).ok()?.0);
+    let p = GlobalLock(g) as *const u8;
+    if p.is_null() { return None; }
+    let v = std::slice::from_raw_parts(p, GlobalSize(g).min(1 << 30)).to_vec();
+    let _ = GlobalUnlock(g);
+    Some(v)
+}
+/// A bitmap from the clipboard has no file header. This one says where its pixels begin.
+fn bmp(d: &[u8]) -> Option<Vec<u8>> {
+    let u = |i: usize| Some(u32::from_le_bytes(d.get(i..i + 4)?.try_into().ok()?));
+    let (head, bits, how, used) = (u(0)?, u(12)? >> 16, u(16)?, u(32)?);
+    let masks = if head == 40 { match how { 3 => 12, 6 => 16, _ => 0 } } else { 0 };
+    let table = if bits <= 8 { 4 * if used > 0 { used.min(256) } else { 1 << bits } } else { 0 };
+    let at = 14u32.checked_add(head)?.checked_add(masks + table)?;
+    if at as usize > d.len() + 14 { return None; }
+    let mut o = b"BM".to_vec();
+    o.extend((d.len() as u32 + 14).to_le_bytes());
+    o.extend([0; 4]);
+    o.extend(at.to_le_bytes());
+    o.extend(d);
+    Some(o)
+}
+/// What somebody copied elsewhere: files as they are, a picture as a file of our own.
+pub fn pasted(hwnd: HWND) -> std::result::Result<Vec<PathBuf>, String> {
+    let nothing = || "There is no picture or file to paste".to_string();
+    let dir = crate::settings::dir();
+    let (files, pic) = if std::env::var_os("CLEARPANE_TEST").is_some() {
+        (std::fs::read_to_string(dir.join("paste.files")).ok().map(|t| t.lines().map(PathBuf::from).collect::<Vec<_>>()).unwrap_or_default(), std::fs::read(dir.join("paste.dib")).ok().and_then(|d| bmp(&d)).map(|d| (d, "bmp")))
+    } else { unsafe {
+        OpenClipboard(Some(hwnd)).map_err(|_| "Another program is using the clipboard. Try again.".to_string())?;
+        let mut files = vec![];
+        if let Ok(h) = GetClipboardData(15) { let d = HDROP(h.0); for i in 0..DragQueryFileW(d, u32::MAX, None) { let mut b = vec![0u16; DragQueryFileW(d, i, None) as usize + 1]; let n = DragQueryFileW(d, i, Some(&mut b)) as usize; files.push(PathBuf::from(String::from_utf16_lossy(&b[..n]))); } }
+        let pic = held(RegisterClipboardFormatW(w!("PNG"))).filter(|d| d.starts_with(b"\x89PNG")).map(|d| (d, "png")).or_else(|| held(8).and_then(|d| bmp(&d)).map(|d| (d, "bmp")));
+        let _ = CloseClipboard();
+        (files, pic)
+    } };
+    if !files.is_empty() { return Ok(files); }
+    let (d, ext) = pic.ok_or_else(nothing)?;
+    let to = dir.join("pasted");
+    std::fs::create_dir_all(&to).map_err(|e| e.to_string())?;
+    // The last fifty stay, so that a pasted picture can be found again.
+    let mut old: Vec<_> = std::fs::read_dir(&to).into_iter().flatten().flatten().map(|e| e.path()).collect();
+    old.sort();
+    for p in old.iter().rev().skip(49) { let _ = std::fs::remove_file(p); }
+    let t = unsafe { windows::Win32::System::SystemInformation::GetLocalTime() };
+    let f = to.join(format!("Pasted {:04}-{:02}-{:02} {:02}.{:02}.{:02}.{:03}.{ext}", t.wYear, t.wMonth, t.wDay, t.wHour, t.wMinute, t.wSecond, t.wMilliseconds));
+    std::fs::write(&f, d).map_err(|e| e.to_string())?;
+    Ok(vec![f])
 }
 /// The profile Windows uses for the monitor of this window. None means plain sRGB.
 pub fn monitor_icc(hwnd: HWND) -> Option<Vec<u8>> {

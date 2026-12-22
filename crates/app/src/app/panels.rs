@@ -24,12 +24,17 @@ pub struct Panels {
     is_default: bool,
     /// Next picture at this time.
     pub show_at: Option<f64>,
+    /// what a mixed slideshow has not shown yet
+    show_left: Vec<PathBuf>,
+    /// what the search for a newer version said, and the version
+    pub update: Option<(String, Option<String>)>,
     /// height of the settings as drawn last time
     tall: f32,
 }
 impl Panels {
     pub fn reset(&mut self) { *self = Panels { info: self.info, strip: self.strip, ..Default::default() }; }
     pub fn forget_bitmaps(&mut self) { self.bmps.clear(); }
+    pub fn renamed(&mut self, m: &HashMap<&PathBuf, &PathBuf>) { for (a, b) in m { if let Some(t) = self.thumbs.remove(*a) { self.thumbs.insert((*b).clone(), t); self.asked.insert((*b).clone()); } if let Some(t) = self.bmps.remove(*a) { self.bmps.insert((*b).clone(), t); } } }
 }
 
 pub fn bytes(n: u64) -> String { match n { n if n >= 10 << 30 => format!("{:.0} GB", n as f64 / (1u64 << 30) as f64), n if n >= 1 << 30 => format!("{:.1} GB", n as f64 / (1u64 << 30) as f64), n if n >= 10 << 20 => format!("{:.0} MB", n as f64 / (1u64 << 20) as f64), n if n >= 1 << 20 => format!("{:.1} MB", n as f64 / (1u64 << 20) as f64), n => format!("{} KB", n.div_ceil(1024)) } }
@@ -44,8 +49,10 @@ fn when(t: std::time::SystemTime) -> String {
         let (mut u, mut l) = (SYSTEMTIME::default(), SYSTEMTIME::default());
         if FileTimeToSystemTime(&FILETIME { dwLowDateTime: n as u32, dwHighDateTime: (n >> 32) as u32 }, &mut u).is_err() || SystemTimeToTzSpecificLocalTime(None, &u, &mut l).is_err() { return String::new(); }
         let (mut d, mut h) = ([0u16; 80], [0u16; 80]);
-        let a = GetDateFormatEx(None, DATE_LONGDATE, Some(&l), None, Some(&mut d), None).max(1) as usize - 1;
-        let b = GetTimeFormatEx(None, TIME_NOSECONDS, Some(&l), None, Some(&mut h)).max(1) as usize - 1;
+        let place = crate::lang::dates();
+        let place = place.as_ref().map_or(windows::core::PCWSTR::null(), |p| windows::core::PCWSTR(p.as_ptr()));
+        let a = GetDateFormatEx(place, DATE_LONGDATE, Some(&l), None, Some(&mut d), None).max(1) as usize - 1;
+        let b = GetTimeFormatEx(place, TIME_NOSECONDS, Some(&l), None, Some(&mut h)).max(1) as usize - 1;
         format!("{}, {}", String::from_utf16_lossy(&d[..a]), String::from_utf16_lossy(&h[..b]))
     }
 }
@@ -124,24 +131,26 @@ impl App {
         let name = self.name();
         let b = p.px(32.0);
         let nh = p.measure_in(&name, Font::Head, tw - b).1;
-        p.wrapped(Rect::new(x, y, tw - b, nh), &name, Font::Head, t, Align::Left);
+        p.plain(Rect::new(x, y, tw - b, nh), &name, Font::Head, t, Align::Left, true);
         p.icon_button(Rect::new(x + tw - b + p.px(10.0), y - p.px(6.0), b, b), icon::CLOSE, Act::Info, "Close", "I", false, true);
         y += nh.max(p.px(20.0)) + p.px(16.0);
         let lw = p.px(84.0);
         for (a, b) in self.facts() {
             let bh = p.measure_in(&b, Font::Text, tw - lw).1.max(p.px(20.0));
             p.text(Rect::new(x, y, lw - p.px(8.0), p.px(20.0)), &a, Font::Text, q, Align::Left);
-            p.wrapped(Rect::new(x + lw, y, tw - lw, bh), &b, Font::Text, t, Align::Left);
+            if ["Size", "Sky"].contains(&a.as_str()) { p.wrapped(Rect::new(x + lw, y, tw - lw, bh), &b, Font::Text, t, Align::Left); } else { p.plain(Rect::new(x + lw, y, tw - lw, bh), &b, Font::Text, t, Align::Left, true); }
             p.label(Rect::new(x, y, tw, bh), &format!("{a}: {b}"));
             y += bh + p.px(8.0);
         }
         if let Some(d) = self.cur.as_ref().and_then(|c| c.parent()).map(|d| d.display().to_string()) {
             let bh = p.measure_in(&d, Font::Text, tw - lw).1;
             p.text(Rect::new(x, y, lw, p.px(20.0)), "Folder", Font::Text, q, Align::Left);
-            p.wrapped(Rect::new(x + lw, y, tw - lw, bh), &d, Font::Text, t, Align::Left);
+            p.plain(Rect::new(x + lw, y, tw - lw, bh), &d, Font::Text, t, Align::Left, true);
             y += bh + p.px(16.0);
             p.button(Rect::new(x, y, tw, p.px(36.0)), "Show in folder", Act::ShowInFolder, "", false, true);
-            y += p.px(36.0 + 20.0);
+            y += p.px(36.0 + 8.0);
+            if self.place().is_some() { p.button(Rect::new(x, y, tw, p.px(36.0)), "Show the place on a map", Act::Map, "", false, true); y += p.px(36.0 + 8.0); }
+            y += p.px(12.0);
         }
         p.unclip();
         self.panels.info_room = (y - y0 - (h - top - p.px(12.0))).max(0.0);
@@ -231,7 +240,9 @@ impl App {
     pub(super) fn set_act(&mut self, a: Act) {
         match a {
             Act::SetTheme(i) => { self.set.theme = ["dark", "light", "system"][i as usize % 3].into(); self.theme_changed(); }
+            Act::SetLang(i) => { self.set.language = if i == 0 { String::new() } else { crate::lang::LANGS[(i as usize - 1) % 9].0.into() }; self.theme_changed(); }
             Act::SetWheel(n) => self.set.wheel_next = n,
+            Act::SetOne(n) => { self.set.one_window = n; self.spare_at = self.now() + 1.0; }
             Act::SetSave(i) => self.set.save_as = ["same", "jpg", "png"][i as usize % 3].into(),
             Act::Flip(i) => match i {
                 0 => self.set.autoplay ^= true, 1 => self.set.resume ^= true, 2 => { self.set.loop_short ^= true; self.loop_again(); }
@@ -242,6 +253,8 @@ impl App {
             Act::MakeDefault => crate::install::choose_defaults(),
             Act::Licences => if let Some(p) = std::env::current_exe().ok().map(|e| e.with_file_name("licences.txt")) { shellops::open_text(&p); },
             Act::CloseSettings => self.panels.settings = false,
+            Act::SlideSecs(i) => self.set.show_secs = [3.0, 5.0, 10.0, 30.0][i as usize % 4],
+            Act::SlideMixed => self.set.show_mixed ^= true,
             _ => {}
         }
         self.apply_settings();
@@ -298,16 +311,30 @@ impl App {
         macro_rules! line { ($name:expr, $draw:expr) => { line!(false, $name, $draw) }; ($wide:expr, $name:expr, $draw:expr) => {{ p.text(Rect::new(x, y, iw - p.px(8.0) - if $wide { p.px(48.0) } else { cw }, row), $name, Font::Text, t, Align::Left); let cw = if $wide { iw } else { cw }; let c = Rect::new(x + iw - cw, y + p.px(6.0), cw, p.px(32.0)); $draw(p, c); y += row; }}; }
         let s = self.set.clone();
         line!("Look", |p: &mut Painter, c| p.segments(c, &[("Dark", Act::SetTheme(0), s.theme == "dark"), ("Light", Act::SetTheme(1), s.theme == "light"), ("System", Act::SetTheme(2), s.theme == "system")], "Look"));
+        // Each language calls itself by its own name, so everybody finds theirs.
+        p.text(Rect::new(x, y, iw, row), "Language", Font::Text, t, Align::Left);
+        y += p.px(40.0);
+        let (gap, cols) = (p.px(6.0), 5);
+        let bw = ((iw - gap * (cols - 1) as f32) / cols as f32).floor();
+        for (i, (code, name)) in std::iter::once(&("", "Like Windows")).chain(&crate::lang::LANGS).enumerate() {
+            let c = Rect::new(x + (i % cols) as f32 * (bw + gap), y + (i / cols) as f32 * p.px(38.0), bw, p.px(32.0));
+            p.choice(c, name, Act::SetLang(i as u8), &format!("Language: {name}"), s.language == *code);
+        }
+        y += p.px(80.0);
         line!("Mouse wheel on photos", |p: &mut Painter, c| p.segments(c, &[("Zooms", Act::SetWheel(false), !s.wheel_next), ("Next photo", Act::SetWheel(true), s.wheel_next)], "Mouse wheel on photos"));
         line!("Zoom speed", |p: &mut Painter, c: Rect| { p.slider(c, Act::SetZoom, "Zoom speed", ((s.zoom_speed.log2() + 1.0) / 2.0) as f32); });
         head(p, &mut y, "Videos and sound");
         line!(true, "Play as soon as they open", |p: &mut Painter, c| p.toggle(c, Act::Flip(0), "Play as soon as they open", s.autoplay));
         line!(true, "Continue long ones where I stopped", |p: &mut Painter, c| p.toggle(c, Act::Flip(1), "Continue long ones where I stopped", s.resume));
         line!(true, "Repeat videos under 30 seconds", |p: &mut Painter, c| p.toggle(c, Act::Flip(2), "Repeat videos under 30 seconds", s.loop_short));
+        head(p, &mut y, "Slideshow");
+        line!("Seconds for each photo", |p: &mut Painter, c| p.segments(c, &[3.0, 5.0, 10.0, 30.0].iter().enumerate().map(|(i, v)| (["3", "5", "10", "30"][i], Act::SlideSecs(i as u8), s.show_secs == *v)).collect::<Vec<_>>(), "Seconds for each photo"));
+        line!(true, "Mixed order", |p: &mut Painter, c| p.toggle(c, Act::SlideMixed, "Mixed order", s.show_mixed));
         head(p, &mut y, "Saving a copy");
         line!("Kind of file", |p: &mut Painter, c| p.segments(c, &[("Original", Act::SetSave(0), s.save_as == "same"), ("JPG", Act::SetSave(1), s.save_as == "jpg"), ("PNG", Act::SetSave(2), s.save_as == "png")], "Kind of file"));
         line!(&format!("JPG quality {:.0}", s.save_quality), |p: &mut Painter, c: Rect| { p.slider(c, Act::SetQuality, "JPG quality", ((s.save_quality - 60.0) / 40.0) as f32); });
         head(p, &mut y, "Opening files");
+        line!("Another file opens", |p: &mut Painter, c| p.segments(c, &[("In a new window", Act::SetOne(false), !s.one_window), ("Here", Act::SetOne(true), s.one_window)], "Another file opens"));
         line!(true, "Stay ready in the background", |p: &mut Painter, c| p.toggle(c, Act::Flip(3), "Stay ready in the background", s.stay_ready));
         let def = self.panels.is_default;
         line!(if def { "Clearpane opens your photos" } else { "Default app for photos, videos and sound" }, |p: &mut Painter, c: Rect| { let bw = p.px(160.0).min(c.w); p.button(Rect::new(c.right() - bw, c.y, bw, c.h), "Choose in Windows", Act::MakeDefault, "", false, true) });
@@ -325,7 +352,14 @@ impl App {
         p.text(Rect::new(x, y, iw, p.px(32.0)), &format!("Clearpane Redshift {}", env!("CARGO_PKG_VERSION")), Font::Small, q, Align::Left);
         let lw = p.px(96.0);
         p.button(Rect::new(x + iw - lw, y, lw, p.px(32.0)), "Licences", Act::Licences, "", false, true);
-        y += p.px(48.0);
+        // Only when somebody asks. This program never goes to the internet on its own.
+        let (say, get) = match &self.panels.update { None => (String::new(), false), Some((t, v)) => (t.clone(), v.is_some()) };
+        let label = if get { "Get it" } else { "Look for updates" };
+        let uw = p.measure(label, Font::Strong) + p.px(28.0);
+        p.button(Rect::new(x + iw - lw - uw - p.px(8.0), y, uw, p.px(32.0)), label, if get { Act::GetUpdate } else { Act::CheckUpdate }, "", get, true);
+        y += p.px(40.0);
+        if !say.is_empty() { let nh = p.measure_in(&say, Font::Small, iw).1; p.wrapped(Rect::new(x, y, iw, nh), &say, Font::Small, t, Align::Left); p.label(Rect::new(x, y, iw, nh), &say); y += nh; }
+        y += p.px(8.0);
         p.unclip();
         if self.panels.tall != y - y0 { self.panels.tall = y - y0; p.again = true; }
         self.panels.room = (y - y0 - body.h).max(0.0);
@@ -346,8 +380,10 @@ impl App {
     pub(super) fn slideshow(&mut self) {
         if self.panels.show_at.take().is_some() { self.loop_again(); self.say("Slideshow stopped", None, 2.0); return; }
         if self.list.len() < 2 { self.say("There is only one file in this folder", None, 3.0); return; }
+        if self.grid_on() { let i = self.grid.as_ref().map(|g| g.at); self.close_grid(i); }
         if self.full.is_none() { self.fullscreen(); }
-        self.panels.show_at = Some(self.now() + 5.0);
+        self.panels.show_left.clear();
+        self.panels.show_at = Some(self.now() + self.show_secs());
         self.last_move = 0.0;
         self.loop_again();
         self.dirty = true;
@@ -358,7 +394,12 @@ impl App {
         // Wait for pictures that are still loading and for films until they are over.
         if now < t || self.cur != self.shown { return; }
         if self.playing().is_some_and(|m| !m.over()) { self.panels.show_at = Some(now + 0.5); return; }
-        if self.idx + 1 < self.list.len() { self.go(1); } else { let n = self.idx as isize; self.go(-n); }
-        self.panels.show_at = Some(now + 5.0);
+        if self.set.show_mixed {
+            // Every file once before one comes again.
+            while let Some(p) = self.panels.show_left.pop() { if let Some(i) = self.list.iter().position(|x| *x == p) { if i != self.idx { let d = i as isize - self.idx as isize; self.go(d); break; } } }
+            if self.panels.show_left.is_empty() { self.panels.show_left = self.list.clone(); let mut s = qpc() as u64 | 1; for i in (1..self.panels.show_left.len()).rev() { s ^= s << 13; s ^= s >> 7; s ^= s << 17; self.panels.show_left.swap(i, (s % (i as u64 + 1)) as usize); } }
+        } else if self.idx + 1 < self.list.len() { self.go(1); } else { let n = self.idx as isize; self.go(-n); }
+        self.panels.show_at = Some(now + self.show_secs());
     }
+    fn show_secs(&self) -> f64 { self.set.show_secs.clamp(1.0, 600.0) }
 }

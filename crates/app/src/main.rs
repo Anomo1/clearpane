@@ -5,6 +5,9 @@
 //!
 //! clearpane.exe <file>      open a file (hands it to the running app if there is one)
 //! clearpane.exe --ready     start hidden and wait
+//! clearpane.exe --window    a window of its own, whatever else is open
+//! clearpane.exe --spare     start hidden and take over from the window that has the pipe
+//! clearpane.exe --compare   beside the other windows, moving together with them
 //! clearpane.exe --feel      open with the movement test bar
 //! clearpane.exe --register  tell Windows about this copy (the setup program does that)
 //! clearpane.exe --uninstall take everything back
@@ -12,10 +15,12 @@ mod act;
 mod app;
 mod cutter;
 mod edit;
+mod fileops;
 mod folder;
 mod gfx;
 mod install;
 mod ipc;
+mod lang;
 mod mediakeys;
 #[allow(dead_code)]
 mod mpv;
@@ -25,6 +30,7 @@ mod store;
 mod ui;
 mod uia;
 mod wave;
+mod win;
 
 use app::{qpc, App, Msg, Wake};
 use std::path::PathBuf;
@@ -91,7 +97,8 @@ fn main() -> Result<()> {
         let _ = QueryPerformanceFrequency(&mut f);
         let args: Vec<std::ffi::OsString> = std::env::args_os().skip(1).collect();
         let flag = |n: &str| args.iter().any(|a| a == n);
-        let file = args.iter().find(|a| !a.to_string_lossy().starts_with("--")).map(|a| std::path::absolute(a).unwrap_or(PathBuf::from(a)));
+        let files: Vec<PathBuf> = args.iter().filter(|a| !a.to_string_lossy().starts_with("--")).map(|a| std::path::absolute(a).unwrap_or(PathBuf::from(a))).collect();
+        let file = files.first().cloned();
         // Standing in the photo's folder would keep the user from renaming it.
         if let Some(d) = std::env::current_exe().ok().and_then(|e| e.parent().map(|d| d.to_path_buf())) { let _ = std::env::set_current_dir(d); }
         if flag("--register") { return install::register(settings::Settings::load().stay_ready); }
@@ -99,28 +106,34 @@ fn main() -> Result<()> {
         let t0 = process_start(f as f64);
         let wake = Wake(CreateEventW(None, false, false, None)?.0 as usize);
         let inbox: app::Inbox = Arc::new(Mutex::new(vec![]));
-        let replaces = flag("--replace");
+        let (replaces, spare) = (flag("--replace"), flag("--spare"));
+        // Several files belong together in one window, so they do not go to the running one.
+        let mut own = flag("--window") || files.len() > 1;
         let mut tries = 0;
-        while ipc::serve({ let i = inbox.clone(); move |r| { i.lock().unwrap().push(Msg::Request(r)); wake.set(); } }).is_err() {
+        while !own && ipc::serve({ let i = inbox.clone(); move |r| { i.lock().unwrap().push(Msg::Request(r)); wake.set(); } }).is_err() {
             // The process we replace needs a moment to leave.
             if replaces && tries < 100 { tries += 1; std::thread::sleep(std::time::Duration::from_millis(30)); continue; }
-            if replaces || flag("--ready") { return Ok(()); }
+            // The window that has the pipe gives it away once we are here to take it, so nobody ever knocks in vain.
+            if spare && tries < 60 { if tries % 10 == 0 && ipc::send("release").as_deref() == Some("no") { return Ok(()); } tries += 1; std::thread::sleep(std::time::Duration::from_millis(15)); continue; }
+            if replaces || spare || flag("--ready") { return Ok(()); }
             let _ = AllowSetForegroundWindow(ASFW_ANY);
-            ipc::send(&match &file { Some(p) => format!("open 0 {}", p.display()), None => "show".into() });
+            // Nobody of ours answers: another account took the name, or that window hangs. A window of its own is better than nothing.
+            if ipc::send(&match &file { Some(p) => format!("open 0 {}", p.display()), None => "show".into() }).is_none() { own = true; break; }
             if flag("--feel") { ipc::send("feeltest"); }
             return Ok(());
         }
         // Reading the file and starting the graphics card take about equally long, so do both at once.
         let set = settings::Settings::load();
+        lang::choose(&set.language);
         let opener = store::Opener::new({ let i = inbox.clone(); move |n| { i.lock().unwrap().push(Msg::News(n)); wake.set(); } });
         *opener.overviews.write().unwrap() = (set.cache_gb > 0.0).then(|| set.overviews());
         if let Some(p) = &file { opener.want(vec![(p.clone(), false)]); }
         let _ = SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
         let inst = GetModuleHandleW(None)?;
-        let wc = WNDCLASSEXW { cbSize: size_of::<WNDCLASSEXW>() as u32, style: CS_DBLCLKS, lpfnWndProc: Some(wndproc), hInstance: inst.into(), hCursor: LoadCursorW(None, IDC_ARROW)?, hIcon: LoadIconW(Some(inst.into()), windows::core::PCWSTR(1 as _)).unwrap_or_default(), lpszClassName: w!("Clearpane"), ..Default::default() };
+        let wc = WNDCLASSEXW { cbSize: size_of::<WNDCLASSEXW>() as u32, style: CS_DBLCLKS, lpfnWndProc: Some(wndproc), hInstance: inst.into(), hCursor: LoadCursorW(None, IDC_ARROW)?, hIcon: LoadIconW(Some(inst.into()), windows::core::PCWSTR(1 as _)).unwrap_or_default(), lpszClassName: windows::core::PCWSTR(win::class().as_ptr()), ..Default::default() };
         RegisterClassExW(&wc);
         let (x, y, w, h) = placement(&set);
-        let hwnd = CreateWindowExW(WS_EX_NOREDIRECTIONBITMAP | WS_EX_ACCEPTFILES, w!("Clearpane"), w!("Clearpane"), WS_OVERLAPPEDWINDOW, x, y, w, h, None, None, Some(inst.into()), None)?;
+        let hwnd = CreateWindowExW(WS_EX_NOREDIRECTIONBITMAP | WS_EX_ACCEPTFILES, win::class(), w!("Clearpane"), WS_OVERLAPPEDWINDOW, x, y, w, h, None, None, Some(inst.into()), None)?;
         let comp = gfx::Comp::new(hwnd)?;
         // With a file waiting, draw its first frame in software while the graphics card wakes up.
         let hurry = file.is_some();
@@ -130,11 +143,14 @@ fn main() -> Result<()> {
             std::thread::Builder::new().name("gpu".into()).spawn(move || { let d = gfx::Device::start(false); i.lock().unwrap().push(Msg::Device(d)); wake.set(); }).expect("thread");
         }
         let mut app = Box::new(App::new(hwnd, comp, gfx::Gfx::new(dev)?, inbox, wake, f as f64, set, opener));
+        app.owner = !own;
+        app.compare_soon = flag("--compare");
         app.theme_changed();
         SetWindowLongPtrW(hwnd, GWLP_USERDATA, &mut *app as *mut App as isize);
         // Now that the window procedure works, let Windows ask for the frame again.
         let _ = SetWindowPos(hwnd, None, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED);
-        match file { Some(p) => { app.open(p, Some(t0)); app.mark("started"); } None if !flag("--ready") && !replaces && std::env::var_os("CLEARPANE_TEST").is_none() => app.show(), None => {} }
+        if files.len() > 1 { app.from = folder::From::Only(files); }
+        match file { Some(p) => { app.open(p, Some(t0)); app.mark("started"); } None if !flag("--ready") && !replaces && !spare && std::env::var_os("CLEARPANE_TEST").is_none() => app.show(), None => {} }
         if flag("--feel") { app.start_feel_test(); }
         let _ = SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_ABOVE_NORMAL);
         let mut msg = MSG::default();

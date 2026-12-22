@@ -55,7 +55,7 @@ fn walk(d: &[u8], x: &mut Exif) -> Option<()> {
     let t = T { d, be: match d.get(..2)? { b"MM" => true, b"II" => false, _ => return None } };
     let ifd0 = t.u32(4)? as usize;
     let n = t.u16(ifd0)? as usize;
-    let mut sub = None;
+    let (mut sub, mut gps) = (None, None);
     let mut make = None;
     for i in 0..n {
         let e = ifd0.checked_add(2 + i * 12)?;
@@ -67,11 +67,13 @@ fn walk(d: &[u8], x: &mut Exif) -> Option<()> {
                 x.fields.push(("Camera", full));
             },
             0x8769 => sub = t.u32(e + 8),
+            0x8825 => gps = t.u32(e + 8),
             _ => {}
         }
     }
     let next = t.u32(ifd0 + 2 + n * 12).unwrap_or(0) as usize;
     if let Some(s) = sub { let _ = sub_ifd(&t, s as usize, x); }
+    if let Some((n, e)) = gps.and_then(|g| place(&t, g as usize)) { x.fields.push(("Place", format!("{n:.5}, {e:.5}"))); }
     if next > 0 {
         let m = t.u16(next)? as usize;
         let (mut off, mut len) = (None, None);
@@ -87,6 +89,27 @@ fn walk(d: &[u8], x: &mut Exif) -> Option<()> {
     Some(())
 }
 
+/// North and east in degrees.
+fn place(t: &T, s: usize) -> Option<(f64, f64)> {
+    let (mut v, mut minus) = ([None; 2], [false; 2]);
+    for i in 0..t.u16(s)?.min(64) as usize {
+        let e = s.checked_add(2 + i * 12)?;
+        match t.u16(e)? {
+            k @ (1 | 3) => minus[k as usize / 2] = matches!(t.d.get(e + 8)?, b'S' | b'W' | b's' | b'w'),
+            k @ (2 | 4) => {
+                let (ty, n, o) = t.data(e)?;
+                if ty != 5 || n < 1 { continue; }
+                let mut sum = 0.0;
+                for (j, part) in [1.0, 60.0, 3600.0].iter().enumerate().take(n) { let (a, b) = (t.u32(o.checked_add(j * 8)?)? as f64, t.u32(o.checked_add(j * 8 + 4)?)? as f64); if b > 0.0 { sum += a / b / part; } }
+                v[k as usize / 2 - 1] = Some(sum);
+            }
+            _ => {}
+        }
+    }
+    let (n, e) = (v[0]? * if minus[0] { -1.0 } else { 1.0 }, v[1]? * if minus[1] { -1.0 } else { 1.0 });
+    // Phones without a fix write zeros.
+    (n.abs() <= 90.0 && e.abs() <= 180.0 && (n, e) != (0.0, 0.0)).then_some((n, e))
+}
 fn sub_ifd(t: &T, s: usize, x: &mut Exif) -> Option<()> {
     for i in 0..t.u16(s)? as usize {
         let e = s + 2 + i * 12;
@@ -251,6 +274,20 @@ pub fn words(d: &[u8]) -> Vec<(u16, String)> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn a_place_on_the_map() {
+        // Sydney, as a phone writes it: south is minus.
+        let mut d = b"II*\0\x08\0\0\0".to_vec();
+        let e = |t: u16, ty: u16, n: u32, v: [u8; 4]| { let mut x = t.to_le_bytes().to_vec(); x.extend(ty.to_le_bytes()); x.extend(n.to_le_bytes()); x.extend(v); x };
+        d.extend(1u16.to_le_bytes()); d.extend(e(0x8825, 4, 1, 26u32.to_le_bytes())); d.extend([0; 4]);
+        d.extend(4u16.to_le_bytes());
+        for x in [e(1, 2, 2, *b"S\0\0\0"), e(2, 5, 3, 80u32.to_le_bytes()), e(3, 2, 2, *b"E\0\0\0"), e(4, 5, 3, 104u32.to_le_bytes())] { d.extend(x); }
+        d.extend([0; 4]);
+        assert_eq!(d.len(), 80);
+        for v in [33u32, 1, 51, 1, 3132, 100, 151, 1, 12, 1, 5184, 100] { d.extend(v.to_le_bytes()); }
+        assert_eq!(parse(&d).fields, vec![("Place", "-33.85870, 151.21440".to_string())]);
+        for k in 0..d.len() { let _ = parse(&d[..k]); let mut b = d.clone(); b[k] ^= 0xFF; let _ = parse(&b); }
+    }
     #[test]
     fn notes_survive_and_secrets_do_not() {
         // A block as a camera writes it, in both byte orders: maker data and an old preview inside.

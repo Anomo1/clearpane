@@ -11,7 +11,7 @@ use std::path::Path;
 use std::sync::Mutex;
 
 #[derive(Clone, Copy, PartialEq, Debug)]
-pub enum Format { Jpg(i32), Png, Tiff }
+pub enum Format { Jpg(i32), Png, Tiff, Webp(i32) }
 impl Format {
     pub fn by_ext(e: &str, quality: i32) -> Option<Format> { match e { "jpg" | "jpeg" | "jpe" | "jfif" => Some(Format::Jpg(quality)), "png" => Some(Format::Png), "tif" | "tiff" => Some(Format::Tiff), _ => None } }
 }
@@ -64,6 +64,7 @@ pub fn write(j: &Job, f: std::fs::File) -> Result<(usize, usize), String> {
     let (mut w, mut h) = r.out_size(s.w as f64, s.h as f64);
     let mut format = j.format;
     if matches!(j.format, Format::Jpg(_)) && w.max(h) > 65500 { return Err("A JPG can be at most 65,500 pixels wide or high. Save it as TIFF or PNG.".into()); }
+    if matches!(j.format, Format::Webp(_)) && w.max(h) > 16383 { return Err("A WebP can be at most 16,383 pixels wide or high. Choose a smaller size or another kind.".into()); }
     let t = Tone::new(r);
     let own = s.o.icc.clone();
     let own = own.as_ref().map(|i| i.as_slice());
@@ -121,6 +122,13 @@ pub fn write(j: &Job, f: std::fs::File) -> Result<(usize, usize), String> {
             for y in (0..h).step_by(BAND) { let b = rows(y, BAND.min(h - y))?; if clear { st.write_all(&b).map_err(e)?; } else { st.write_all(&rgb(&b)).map_err(e)?; } }
             st.finish().map_err(|e| e.to_string())?;
             wr.finish().map_err(|e| e.to_string())?;
+        }
+        Format::Webp(q) => {
+            let mut px = Vec::with_capacity(w * h * 4);
+            for y in (0..h).step_by(BAND) { px.extend(rows(y, BAND.min(h - y))?); }
+            let clear = s.alpha || r.fill.is_some_and(|c| c[3] < 255);
+            if !clear { white(&mut px); }
+            f.write_all(&webp(&px, w, h, q, clear, icc, j.notes.as_ref().map(|n| exif::rewrite(n, w, h, None)).filter(|n| !n.is_empty()).as_deref())?).map_err(e)?;
         }
         Format::Tiff => tiff(&mut f, w, h, s.alpha || r.fill.is_some_and(|c| c[3] < 255), icc, j.notes.as_deref(), &rows)?,
     }
@@ -185,6 +193,31 @@ fn header(d: &[u8], h: usize, notes: Option<&[u8]>, icc: Option<&[u8]>) -> Vec<u
         p += n;
     }
     o
+}
+
+/// The picture packed by libwebp, then put into the longer kind of file that also has room for colours and notes.
+fn webp(px: &[u8], w: usize, h: usize, q: i32, clear: bool, icc: Option<&[u8]>, notes: Option<&[u8]>) -> Result<Vec<u8>, String> {
+    let d = unsafe {
+        let mut p = std::ptr::null_mut();
+        let n = if clear { libwebp_sys::WebPEncodeRGBA(px.as_ptr(), w as i32, h as i32, w as i32 * 4, q as f32, &mut p) } else { let b = rgb(px); libwebp_sys::WebPEncodeRGB(b.as_ptr(), w as i32, h as i32, w as i32 * 3, q as f32, &mut p) };
+        if n == 0 || p.is_null() { return Err("The WebP could not be made.".into()); }
+        let v = std::slice::from_raw_parts(p, n).to_vec();
+        libwebp_sys::WebPFree(p as _);
+        v
+    };
+    let mut o = b"RIFF\0\0\0\0WEBP".to_vec();
+    let mut put = |tag: &[u8], b: &[u8]| { o.extend(tag); o.extend((b.len() as u32).to_le_bytes()); o.extend(b); if b.len() % 2 == 1 { o.push(0); } };
+    let (mut at, mut parts) = (12, vec![]);
+    while at + 8 <= d.len() { let n = u32::from_le_bytes([d[at + 4], d[at + 5], d[at + 6], d[at + 7]]) as usize; parts.push((&d[at..at + 4], d.get(at + 8..at + 8 + n).ok_or("The WebP could not be made.")?)); at += 8 + n + n % 2; }
+    let alpha = parts.iter().any(|p| p.0 == b"ALPH");
+    let flags = if icc.is_some() { 0x20 } else { 0 } | if alpha { 0x10 } else { 0 } | if notes.is_some() { 8 } else { 0 };
+    put(b"VP8X", &[&[flags, 0, 0, 0][..], &(w as u32 - 1).to_le_bytes()[..3], &(h as u32 - 1).to_le_bytes()[..3]].concat());
+    if let Some(i) = icc { put(b"ICCP", i); }
+    for (t, b) in parts { if t != b"VP8X" { put(t, b); } }
+    if let Some(n) = notes { put(b"EXIF", n); }
+    let n = o.len() as u32 - 8;
+    o[4..8].copy_from_slice(&n.to_le_bytes());
+    Ok(o)
 }
 
 /// Plain strips, nothing packed. Files over 4 GB use the larger kind of TIFF.

@@ -2,7 +2,7 @@
 import subprocess, sys, time
 from pathlib import Path
 root = Path(__file__).resolve().parent.parent
-SUITES = ["cargo", "test_viewer", "test_media", "test_media2", "test_panels", "test_formats", "test_readers", "test_editor", "test_marks", "test_film", "test_wishes", "test_types"]
+SUITES = ["cargo", "test_viewer", "test_media", "test_media2", "test_panels", "test_formats", "test_readers", "test_editor", "test_marks", "test_film", "test_wishes", "test_types", "test_grid", "test_lang", "test_windows"]
 for s in sys.argv[1:] or SUITES:
     t = time.time()
     cmd = ["cargo", "test", "--release"] if s == "cargo" else [sys.executable, f"tools/{s}.py"]

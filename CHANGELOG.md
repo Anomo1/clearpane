@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.7.0 (2026-12-22)
+**Windows**
+- Every file opens in a window of its own. Settings can turn that off. Ctrl+N makes a new window, Ctrl+W closes one, Ctrl+T keeps one on top.
+- Compare (C) puts two photos side by side and zooms and moves them together. L keeps zoom and place for the next photo.
+
+**All files at once**
+- Overview (G): the whole folder as pictures, a thousand files at once. Choose several with Ctrl, Shift, Ctrl+A or the round marks.
+- Rename (F2), move (F7), copy (F8), delete, convert and drag out, for one file or many. The last folder is remembered. Nothing is ever written over, and Ctrl+Z takes it back, across drives too.
+- Convert or resize many photos to JPG, PNG or WebP, with or without place, date and camera.
+- Folders, ZIP files and comic books (CBZ) open like a folder of photos. Subfolders can be included, and files can be ordered like in Explorer, by name, date or size, or mixed.
+
+**More for one photo**
+- Copy the text in a picture (Windows reads it, nothing is sent). See where a photo was taken on a map. Paste a picture or files with Ctrl+V.
+- The slideshow has a speed and a mixed order.
+- Look for updates in Settings. Nothing is looked up unless you ask.
+
+**Languages**
+- Spanish, French, German, Dutch, Portuguese, Simplified Chinese, Japanese and Russian, chosen like Windows or in Settings. The panel of What is this? stays in English.
+
+**Fixed**
+- One setting that cannot be read no longer resets all the others.
+- Another account on the same PC can no longer keep Clearpane from opening.
+
 ## 0.6.0 Clearpane Redshift (2026-12-09)
 - What is this? Right click a spot on an astronomy picture (or point at it and press W) and a panel says what sits there: its name, what kind of thing it is in plain words, how far away (from its redshift or parallax), how bright, how sure the match is, what else is near, and links to NED and SIMBAD.
 - Pictures with sky directions (AVM tags) say "Sky coordinates" in the title line and the info panel.

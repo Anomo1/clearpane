@@ -1,5 +1,6 @@
 // Style lints the code breaks on purpose: one-line statements, short raw Windows calls, plain index loops over several arrays.
 #![allow(clippy::possible_missing_else, clippy::needless_late_init, clippy::missing_transmute_annotations, clippy::manual_is_multiple_of, clippy::type_complexity, clippy::too_many_arguments, clippy::needless_range_loop, clippy::collapsible_if, clippy::field_reassign_with_default, clippy::precedence, clippy::manual_clamp, clippy::manual_checked_ops)]
+pub mod archive;
 pub mod blocks;
 pub mod cache;
 pub mod clip;

@@ -56,27 +56,48 @@ pub(super) fn unplace(part: &Path, t: &Path, replace: bool) { if !replace || t.e
 
 /// Turns of files that have no place for them: path, length of the file, quarter turns to the right.
 type Turns = std::collections::HashMap<PathBuf, (u64, usize)>;
-static TURNS: std::sync::Mutex<Option<Turns>> = std::sync::Mutex::new(None);
-fn with_turns<T>(f: impl FnOnce(&mut Turns) -> T) -> T { let mut t = TURNS.lock().unwrap_or_else(|e| e.into_inner()); f(t.get_or_insert_with(|| std::fs::read(crate::settings::dir().join("turns.json")).ok().and_then(|b| serde_json::from_slice::<Vec<(PathBuf, u64, usize)>>(&b).ok()).unwrap_or_default().into_iter().map(|x| (x.0, (x.1, x.2 % 4))).collect())) }
+/// The list, what this window changed in it and has not written yet, and how the file looked when it was read.
+#[derive(Default)]
+struct Known { list: Turns, mine: std::collections::HashMap<PathBuf, Option<(u64, usize)>>, at: store::Stamp, read: bool }
+static TURNS: std::sync::Mutex<Option<Known>> = std::sync::Mutex::new(None);
+fn turns_file() -> PathBuf { crate::settings::dir().join("turns.json") }
+fn read_turns() -> Turns { std::fs::read(turns_file()).ok().and_then(|b| serde_json::from_slice::<Vec<(PathBuf, u64, usize)>>(&b).ok()).unwrap_or_default().into_iter().map(|x| (x.0, (x.1, x.2 % 4))).collect() }
+fn with_turns<T>(f: impl FnOnce(&mut Known) -> T) -> T {
+    let mut t = TURNS.lock().unwrap_or_else(|e| e.into_inner());
+    let k = t.get_or_insert_with(Default::default);
+    // Another window may have turned something.
+    let at = store::stamp(&turns_file());
+    if !k.read || at != k.at { (k.list, k.at, k.read) = (read_turns(), at, true); for (p, x) in &k.mine { match x { Some(x) => { k.list.insert(p.clone(), *x); } None => { k.list.remove(p); } } } }
+    f(k)
+}
 /// Does not touch the drive: `s` is what the file was when it was read.
-pub(super) fn remembered(p: &Path, s: store::Stamp) -> Option<usize> { let x = with_turns(|t| t.get(p).copied())?; (s?.0 == x.0).then_some(x.1) }
+pub(super) fn remembered(p: &Path, s: store::Stamp) -> Option<usize> { let x = with_turns(|t| t.list.get(p).copied())?; (s?.0 == x.0).then_some(x.1) }
 /// In force at once. `write_turns` puts the list on the disk.
-pub(super) fn remember(p: &Path, s: store::Stamp, k: usize) { with_turns(|t| if k == 0 { t.remove(p); } else { if t.len() > 3000 { t.clear(); } t.insert(p.into(), (s.map_or(0, |s| s.0), k)); }); }
+pub(super) fn remember(p: &Path, s: store::Stamp, k: usize) { with_turns(|t| { let x = (k > 0).then(|| (s.map_or(0, |s| s.0), k)); match x { Some(x) => { t.list.insert(p.into(), x); } None => { t.list.remove(p); } } t.mine.insert(p.into(), x); }); }
 pub(super) fn write_turns() {
     static ONE: std::sync::Mutex<()> = std::sync::Mutex::new(());
     // One after the other, and each writes what counts now: the last one is always right.
     let _one = ONE.lock().unwrap_or_else(|e| e.into_inner());
-    let v: Vec<(PathBuf, u64, usize)> = with_turns(|t| t.iter().map(|(p, x)| (p.clone(), x.0, x.1)).collect());
-    if let Ok(b) = serde_json::to_vec(&v) { let _ = std::fs::create_dir_all(crate::settings::dir()); let _ = crate::settings::write("turns.json", &b); }
+    let _all = crate::win::lock();
+    let mine = with_turns(|t| t.mine.clone());
+    let mut l = read_turns();
+    if l.len() > 3000 { l.clear(); }
+    for (p, x) in &mine { match x { Some(x) => { l.insert(p.clone(), *x); } None => { l.remove(p); } } }
+    let v: Vec<(PathBuf, u64, usize)> = l.iter().map(|(p, x)| (p.clone(), x.0, x.1)).collect();
+    let Ok(b) = serde_json::to_vec(&v) else { return };
+    // What was turned again meanwhile is not written yet, so it stays on the list.
+    if crate::settings::write("turns.json", &b).is_ok() { with_turns(|t| t.mine.retain(|p, x| mine.get(p) != Some(x))); }
 }
 
 fn journal() -> PathBuf { crate::settings::dir().join("replacing.txt") }
-type Swaps = Vec<(PathBuf, PathBuf)>;
+/// part, target, process that is at it
+type Swaps = Vec<(PathBuf, PathBuf, u32)>;
 /// New versions on the way to their place, also from earlier when a drive was missing: part and target.
 fn journal_edit(f: impl FnOnce(&mut Swaps)) -> std::io::Result<()> {
     use std::io::Write;
     static ONE: std::sync::Mutex<()> = std::sync::Mutex::new(());
     let _one = ONE.lock().unwrap_or_else(|e| e.into_inner());
+    let _all = crate::win::lock();
     let mut v = journal_read();
     f(&mut v);
     if v.is_empty() { let _ = std::fs::remove_file(journal()); return Ok(()); }
@@ -88,14 +109,21 @@ fn journal_edit(f: impl FnOnce(&mut Swaps)) -> std::io::Result<()> {
     drop(w);
     std::fs::rename(&t, journal())
 }
-/// Up to 0.4.0 there was only one entry without a list around it.
-fn journal_read() -> Swaps { let b = std::fs::read(journal()).unwrap_or_default(); serde_json::from_slice::<Swaps>(&b).ok().or_else(|| Some(vec![serde_json::from_slice(&b).ok()?])).unwrap_or_default() }
+/// Up to 0.4.0 there was only one entry without a list around it, up to 0.6.0 no number of the process.
+fn journal_read() -> Swaps {
+    let b = std::fs::read(journal()).unwrap_or_default();
+    if let Ok(v) = serde_json::from_slice::<Swaps>(&b) { return v; }
+    let old = serde_json::from_slice::<Vec<(PathBuf, PathBuf)>>(&b).ok().or_else(|| Some(vec![serde_json::from_slice(&b).ok()?]));
+    old.unwrap_or_default().into_iter().map(|x| (x.0, x.1, 0)).collect()
+}
 /// Written before an original leaves its place.
-pub(super) fn note_replace(part: &Path, t: &Path) -> std::io::Result<()> { journal_edit(|v| { v.retain(|x| x.0 != part); v.push((part.into(), t.into())); }) }
+pub(super) fn note_replace(part: &Path, t: &Path) -> std::io::Result<()> { journal_edit(|v| { v.retain(|x| x.0 != part); v.push((part.into(), t.into(), std::process::id())); }) }
 pub(super) fn replaced(part: &Path) { let _ = journal_edit(|v| v.retain(|x| x.0 != part)); }
 /// The power went out between taking the original away and giving the new version its name: finish that.
 pub(super) fn finish_replace() {
-    for (part, t) in journal_read() {
+    for (part, t, pid) in journal_read() {
+        // Another window is saving this right now. Tidying up would take its work away.
+        if pid == std::process::id() || crate::win::alive(pid) { continue; }
         // A drive that is not there now may be back next time.
         if !t.parent().is_some_and(|d| d.exists()) { continue; }
         if part.file_name().is_some_and(|n| n.to_string_lossy().starts_with(".clearpane-")) && part.parent() == t.parent() {
@@ -207,7 +235,7 @@ impl App {
         if picture { if like || !turned && !matches!(ext.as_str(), "jpg" | "jpeg" | "png") { kinds.push(ext.clone()); } for k in if self.set.save_as == "png" { ["png", "jpg"] } else { ["jpg", "png"] } { if !kinds.iter().any(|x| x == k) { kinds.push(k.into()); } } } else { kinds.push(ext.clone()); }
         if picture && !like { let k = kinds.iter().position(|k| *k == self.set.save_as).unwrap_or(0); let k = kinds.remove(k); kinds.insert(0, k); }
         let name = format!("{} copy.{}", p.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default(), kinds[0]);
-        let (i, w, h, dir) = (self.inbox.clone(), self.wake, self.hwnd.0 as usize, p.parent().map(|d| d.to_path_buf()));
+        let (i, w, h, dir) = (self.inbox.clone(), self.wake, self.hwnd.0 as usize, self.home(&p));
         shellops::on_shell_thread(move || if let Some(t) = shellops::pick_save(HWND(h as _), dir.as_deref(), &name, &kinds) { App::send(&i, w, Msg::SaveTo(p, t)); });
     }
     pub(super) fn save_to(&mut self, p: PathBuf, t: PathBuf) {
@@ -250,7 +278,7 @@ impl App {
         shellops::on_shell_thread(move || {
             // Windows' print window knows the common kinds. It gets everything else as a PNG.
             let r = if turned || !matches!(o.kind, Kind::Jpeg | Kind::Png | Kind::Bmp) {
-                let f = crate::settings::dir().join("print.png");
+                let f = crate::settings::dir().join(format!("print-{}.png", std::process::id()));
                 pixels(&o, ori).and_then(|(px, pw, ph)| cp_core::encode::png(&px, pw, ph, None)).and_then(|d| write_whole(&f, &d)).map(|_| f)
             } else { Ok(p) };
             if let Err(e) = r.and_then(|f| shellops::print(&f).map_err(|e| e.message())) { App::send(&i, w, Msg::Say(format!("Could not print. {e}"))); }

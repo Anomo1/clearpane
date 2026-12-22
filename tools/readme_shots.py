@@ -1,5 +1,5 @@
 """Screenshots and animations for the README, made with the real app on an invisible desktop.  python tools/readme_shots.py [names]
-names: hero viewer menu photo film sound info zoom (default all). Writes docs/*.jpg, docs/*.png and docs/*.webp.
+names: hero viewer menu photo film sound info zoom overview (default all). Writes docs/*.jpg, docs/*.png and docs/*.webp.
 Everyday pictures, the clip and the song are free files listed in docs/CREDITS.md, kept in out/everyday/.
 Files are opened from C:/Users/Public/Pictures/Clearpane (copies), so no private folder shows in a screenshot."""
 import sys, os, time, json, shutil, subprocess
@@ -101,6 +101,12 @@ def main():
         if want("viewer"):
             n = f("turquoise-mountain-lake.jpg"); a.open(P / n); settle(a, n)
             a.move(cw // 2, ch // 2); time.sleep(0.4); save(a.grab(), "viewer.jpg")
+
+        if want("overview"):
+            n = f("turquoise-mountain-lake.jpg"); a.open(P / n); settle(a, n); a.key(0x47); a.wait(lambda s: json.loads(a.ask("grid"))["waiting"] == 0, 30)
+            a.ask("set grid 300")
+            a.wait(lambda s: json.loads(a.ask("grid"))["waiting"] == 0, 30); a.key(0x24); a.ask("mods none"); a.key(0x20); a.key(0x27); a.key(0x20); a.key(0x27); a.key(0x27); a.key(0x20)
+            a.move(900, 700); time.sleep(0.8); save(a.grab(), "overview.jpg"); a.key(0x1B); a.key(0x1B); time.sleep(0.3)
 
         if want("menu"):
             n = f("furry-alley-cat.jpg"); a.open(P / n); settle(a, n)

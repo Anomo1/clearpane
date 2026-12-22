@@ -98,7 +98,7 @@ class App(Window):
     def __init__(self, hidden, inst, args=(), env=None):
         self.inst, self.hidden = inst, hidden
         self.t0 = qpc()
-        self.proc = hidden.run(EXE, *args, env={"CLEARPANE_INSTANCE": inst, "CLEARPANE_TEST": "1", "CLEARPANE_DATA": str(ROOT / "out" / ("data" + inst)), **(env or {})})
+        self.proc = hidden.run(EXE, *args, env={"CLEARPANE_INSTANCE": inst, "CLEARPANE_TEST": "1", "CLEARPANE_LANG": "en", "CLEARPANE_DATA": str(ROOT / "out" / ("data" + inst)), **(env or {})})
         self.pipe = None
         path = rf"\\.\pipe\clearpane-{sid()}{inst}"
         for _ in range(2000):

@@ -1,6 +1,7 @@
 //! Drawing and bookkeeping for our controls. Every control is drawn by these few functions, so they cannot disagree.
 //! While drawing, each control is also written into a list. Mouse, keyboard and screen readers all work from that list.
 use crate::act::Act;
+use crate::lang::{self, tr};
 use std::collections::HashMap;
 use windows::core::{w, Result, HSTRING};
 use windows::Win32::Graphics::Direct2D::Common::*;
@@ -41,6 +42,7 @@ pub mod icon {
     pub const FULL: u16 = 0xE740; pub const UNFULL: u16 = 0xE73F; pub const MORE: u16 = 0xE712; pub const LEFT: u16 = 0xE76B; pub const RIGHT: u16 = 0xE76C;
     pub const MIN: u16 = 0xE921; pub const MAX: u16 = 0xE922; pub const RESTORE: u16 = 0xE923; pub const CLOSE: u16 = 0xE8BB; pub const WARN: u16 = 0xE7BA;
     pub const PLAY: u16 = 0xE768; pub const PAUSE: u16 = 0xE769; pub const VOLUME: u16 = 0xE767; pub const MUTE: u16 = 0xE74F; pub const SUBS: u16 = 0xE7F0; pub const CHECK: u16 = 0xE73E;
+    pub const BACK: u16 = 0xE72B; pub const GRID: u16 = 0xE80A; pub const ALL: u16 = 0xE8B3; pub const SORT: u16 = 0xE8CB; pub const MOVE: u16 = 0xE8DE; pub const COPY: u16 = 0xE8C8; pub const NAME: u16 = 0xE8AC; pub const KIND: u16 = 0xE8AB;
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash)]
@@ -89,7 +91,7 @@ impl Ui {
     }
 }
 
-pub struct Fonts { dw: IDWriteFactory, cache: HashMap<(Font, u32), (IDWriteTextFormat, bool)>, icons: HashMap<u32, IDWriteTextFormat>, text: HSTRING, icon: HSTRING }
+pub struct Fonts { dw: IDWriteFactory, cache: HashMap<(Font, u32, &'static str), IDWriteTextFormat>, icons: HashMap<u32, IDWriteTextFormat>, text: HSTRING, icon: HSTRING }
 impl Fonts {
     pub fn new() -> Result<Fonts> {
         unsafe {
@@ -103,14 +105,14 @@ impl Fonts {
         }
     }
     fn get(&mut self, f: Font, scale: f32) -> Result<IDWriteTextFormat> {
-        let k = (f, (scale * 100.0) as u32);
-        if let Some(t) = self.cache.get(&k) { return Ok(t.0.clone()); }
+        let k = (f, (scale * 100.0) as u32, lang::locale());
+        if let Some(t) = self.cache.get(&k) { return Ok(t.clone()); }
         let (size, line, weight) = f.spec();
         unsafe {
-            let t = self.dw.CreateTextFormat(&self.text, None, weight, DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_STRETCH_NORMAL, size * scale, w!("en-us"))?;
+            let t = self.dw.CreateTextFormat(&self.text, None, weight, DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_STRETCH_NORMAL, size * scale, &HSTRING::from(k.2))?;
             t.SetLineSpacing(DWRITE_LINE_SPACING_METHOD_UNIFORM, (line * scale).round(), ((line * 0.5 + size * 0.36) * scale).round())?;
             t.SetParagraphAlignment(DWRITE_PARAGRAPH_ALIGNMENT_CENTER)?;
-            self.cache.insert(k, (t.clone(), true));
+            self.cache.insert(k, t.clone());
             Ok(t)
         }
     }
@@ -153,6 +155,8 @@ pub struct Painter<'a> {
     pub animate: bool,
     pub again: bool,
 }
+
+fn trimmed(l: &IDWriteTextLayout) -> bool { let (mut m, mut n) = ([DWRITE_LINE_METRICS::default()], 0); unsafe { l.GetLineMetrics(Some(&mut m), &mut n).is_ok() && m[0].isTrimmed.as_bool() } }
 
 impl Painter<'_> {
     pub fn px(&self, v: f32) -> f32 { (v * self.s).round() }
@@ -202,14 +206,21 @@ impl Painter<'_> {
     /// Width and height of text wrapped at `w`.
     pub fn measure_in(&mut self, s: &str, f: Font, w: f32) -> (f32, f32) {
         let mut m = DWRITE_TEXT_METRICS::default();
-        if let Ok(l) = self.fonts.layout(s, f, self.s, w, 1e5, w < 9e4) { unsafe { let _ = l.GetMetrics(&mut m); } }
+        if let Ok(l) = self.fonts.layout(&tr(s), f, self.s, w, 1e5, w < 9e4) { unsafe { let _ = l.GetMetrics(&mut m); } }
         (m.widthIncludingTrailingWhitespace.ceil(), m.height.ceil())
     }
-    pub fn text(&mut self, r: Rect, s: &str, f: Font, c: Color, a: Align) { self.text_in(r, s, f, c, a, false) }
-    pub fn wrapped(&mut self, r: Rect, s: &str, f: Font, c: Color, a: Align) { self.text_in(r, s, f, c, a, true) }
-    fn text_in(&mut self, r: Rect, s: &str, f: Font, c: Color, a: Align, wrap: bool) {
+    pub fn text(&mut self, r: Rect, s: &str, f: Font, c: Color, a: Align) { self.text_in(r, &tr(s), f, c, a, false, true) }
+    /// Names of files and what people wrote themselves: never translated.
+    pub fn plain(&mut self, r: Rect, s: &str, f: Font, c: Color, a: Align, wrap: bool) { self.text_in(r, s, f, c, a, wrap, false) }
+    pub fn wrapped(&mut self, r: Rect, s: &str, f: Font, c: Color, a: Align) { self.text_in(r, &tr(s), f, c, a, true, true) }
+    fn text_in(&mut self, r: Rect, s: &str, f: Font, c: Color, a: Align, wrap: bool, ours: bool) {
         if s.is_empty() || r.w < 1.0 { return; }
         let Ok(l) = self.fonts.layout(s, f, self.s, r.w, r.h, wrap) else { return };
+        // Some languages need more room than there is. Smaller letters come before letters that are missing.
+        if ours && !wrap && trimmed(&l) {
+            if matches!(f, Font::Text | Font::Strong) && lang::now() != "en" { return self.text_in(r, s, Font::Small, c, a, false, true); }
+            lang::cut(s);
+        }
         unsafe {
             let _ = l.SetTextAlignment(match a { Align::Left => DWRITE_TEXT_ALIGNMENT_LEADING, Align::Center => DWRITE_TEXT_ALIGNMENT_CENTER, Align::Right => DWRITE_TEXT_ALIGNMENT_TRAILING });
             self.d.DrawTextLayout(Vector2 { X: r.x.round(), Y: r.y.round() }, &l, self.set(c), D2D1_DRAW_TEXT_OPTIONS_ENABLE_COLOR_FONT);
@@ -224,7 +235,8 @@ impl Painter<'_> {
 
     // ---- controls
 
-    pub fn add(&mut self, w: Widget) -> State {
+    pub fn add(&mut self, mut w: Widget) -> State {
+        if let std::borrow::Cow::Owned(t) = tr(&w.name) { w.name = t; }
         let s = State { hot: w.enabled && self.ui.hot.as_ref() == Some(&w.act) && self.ui.down.as_ref().is_none_or(|d| *d == w.act), down: w.enabled && self.ui.down.as_ref() == Some(&w.act), focus: self.ui.ring && self.ui.focus.as_ref() == Some(&w.act) };
         self.ui.list.push(w);
         s
@@ -265,7 +277,7 @@ impl Painter<'_> {
         self.text(r, label, if primary { Font::Strong } else { Font::Text }, c, Align::Center);
     }
     /// Words that only screen readers need to know about as a thing of its own. Also keeps clicks from what lies behind.
-    pub fn label(&mut self, r: Rect, s: &str) { self.ui.list.push(Widget { r, act: Act::Nothing, role: Role::Text, name: s.into(), key: "", enabled: false, tip: false, on: false, value: 0.0 }); }
+    pub fn label(&mut self, r: Rect, s: &str) { self.ui.list.push(Widget { r, act: Act::Nothing, role: Role::Text, name: tr(s).into_owned(), key: "", enabled: false, tip: false, on: false, value: 0.0 }); }
     /// One of a few choices.
     pub fn segments(&mut self, r: Rect, v: &[(&str, Act, bool)], name: &str) {
         let (rad, n) = (self.px(4.0), v.len() as f32);

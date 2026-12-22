@@ -22,6 +22,9 @@ Where things are:
 - `tools/test_media.py` (player and waveform), `test_media2.py` (flipping fast, upright films, reset graphics card), `test_panels.py` (info, strip, settings, saving, screen reader), `test_editor.py` (photo editor, saving, pulled plug), `test_marks.py` (filters, markup, retouch, resize), `test_edit_huge.py` (editing a gigapixel image on D:, cold starts; `cold` runs only those).
 - `tools/test_film.py` (film and sound editor, `more` runs only what reviews found), then `test_chrome.py` (does Chrome play what it wrote).
 - `tools/test_sky.py`: What is this? (Clearpane Redshift) on the real Fornax A crop from T:, needs the internet. `crates/core/src/sky/` is the core (tags, sky maths, catalogues, the rule, placing crops), `crates/app/src/app/sky.rs` the panel. Offline tests: `cargo test --release -p cp-core sky` with real answers saved in `crates/core/tests/sky/` (`python tools/sky_fixtures.py` saves new ones). `skyplace`, `skyfind` and `skyget` examples try one file, one match or one catalogue.
+- Window and file work since 0.7.0: `win.rs` (windows of one user, the lock for shared files, starting another), `app/lists.rs` (folders, archives, order, paste), `app/grid.rs` (overview), `app/batch.rs` (move, copy, rename, convert, delete, undo) on top of `fileops.rs`, `app/extras.rs` (text in a picture, map, updates, drag out). `core/src/archive.rs` reads ZIP and CBZ.
+- Languages: `crates/app/src/lang.rs` and `crates/app/lang/strings.txt`, one line for each text with all nine languages. The code only writes English; `Painter` looks texts up while drawing. New text: add a line. Names of files go through `p.plain`, never `p.text`, otherwise a folder called Video gets translated.
+- `tools/test_grid.py [look|files|convert|lists|rest|fast]` (overview and file work, needs D:), `tools/test_lang.py [es|fr|de|nl|pt|zh|ja|ru]` (cut-off words on every screen), `tools/test_windows.py` (several windows; run it alone, it ends every test copy).
 - `tools/race.py`: times other viewers against ours. `tools/speed.py`: opening times.
 - `tools/all.py [suites]`: every suite one after the other, failures only (full output in `out/all_<name>.txt`). `test_wishes.py` (what Anomo found in 0.4.0; `turns` runs only the rotation part, a drive letter runs the no-recycle-bin test there), `test_types.py` (one sample of every ending, made on D:), `test_broken.py [n] [first] [workers]` (damaged files of 184 kinds), `test_hard.py` (USB drive, two slow cores, scaling), `make_testkit.py` (TestKit for Anomo).
 - `tools/stop_tests.ps1` ends test copies that a stopped test left behind, never the installed app.
@@ -31,6 +34,10 @@ Traps:
 - `set_soon` sends a decimal number. The player silently ignores that for whole-number options such as `video-rotate`: use `Media::turn` or `put`.
 - A paused film can only stand on a real picture. Tests that cut between pictures have to drag an edge, and a click on an edge moves the edge, not the playhead.
 - Delete our own unfinished files with `turnfile::tidy`, a single try fails when a virus scanner holds them.
+- `test_formats` and `test_readers` share `out/dump.raw`: never at the same time.
+- `CLEARPANE_LANGLOG=<file>` with any suite writes down every text without a translation.
+- `a.grab()` in tests does not contain the picture of a film, `real(a)` in `test_media.py` does.
+- Undo must wait for the action that is still running (`undo_soon`), otherwise it takes back the one before.
 - Run speed and movement tests alone. A compiler beside them costs frames.
 - Never test on the real desktop: no mouse, no keyboard, no focus. Set `CLEARPANE_INSTANCE` so tests never talk to the installed app (the harness does).
 - The Direct3D device takes about 290 ms to start on this PC (NVIDIA driver). A WARP device takes 25 ms.

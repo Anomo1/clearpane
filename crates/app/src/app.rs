@@ -1,4 +1,5 @@
 //! The window: what is open, what is drawn, what a click does.
+use crate::lang::tr;
 use crate::act::Act;
 use crate::folder;
 use crate::gfx::{level_for, tiles_in, visible, Affine, Comp, Device, Gfx};
@@ -11,11 +12,15 @@ use cp_core::decode::OpenError;
 use cp_core::loader::{Done, Loader};
 use cp_core::pyramid::{Doc, Key, KEEP};
 use cp_core::view::{Feel, View};
+mod batch;
 mod editor;
+mod extras;
+mod grid;
 mod film;
 mod edpanels;
 mod marker;
 mod files;
+mod lists;
 mod media;
 mod panels;
 mod preview;
@@ -24,7 +29,7 @@ mod spot;
 use spot::Spot;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
-use std::sync::atomic::Ordering;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use windows::core::{Result, HSTRING};
 use windows::Win32::Foundation::*;
@@ -39,11 +44,15 @@ use windows::Win32::UI::Input::KeyboardAndMouse::*;
 use windows::Win32::UI::WindowsAndMessaging::*;
 
 pub enum Msg { News(News), Request(ipc::Request), Device(Result<Device>), /// for which file, the list, files that changed on disk, slow drive
-    List(PathBuf, Vec<PathBuf>, Vec<PathBuf>, bool), FolderChanged, Clipboard(shellops::Ready, &'static str), Say(String), /// colour of a spot
-    Color(usize, usize, String), Redraw, Do(Act), Thumb(PathBuf, (Vec<u8>, usize, usize)), /// overviews: used, free on the drive
+    List(PathBuf, Vec<PathBuf>, Vec<PathBuf>, bool, u64), FolderChanged, /// a folder or an archive was opened: what belongs to it, the first file
+    Into(PathBuf, std::result::Result<(folder::From, PathBuf), String>), Pasted(std::result::Result<Vec<PathBuf>, String>), Clipboard(shellops::Ready, &'static str), Say(String), /// colour of a spot
+    Color(usize, usize, String), Redraw, Do(Act), /// copy, which files, where to
+    Carry(bool, Vec<PathBuf>, PathBuf), Batch(u64, Box<batch::Report>), /// what was taken back, from where to where, what went wrong
+    Back(batch::Undo, Vec<(PathBuf, PathBuf)>, Option<String>), /// a picture of the overview, the side it was made for
+    Cell(PathBuf, u32, Option<(Vec<u8>, usize, usize)>), Update(std::result::Result<String, String>), Thumb(PathBuf, (Vec<u8>, usize, usize)), /// overviews: used, free on the drive
     Cache(u64, u64), CacheDir(PathBuf), SaveTo(PathBuf, PathBuf), Turned(PathBuf, u64, u8, store::Stamp, std::result::Result<bool, String>), Wish(crate::uia::Wish), Editing(PathBuf, std::result::Result<Arc<cp_core::render::Src>, String>), EditTo(PathBuf), /// number, file with the colours for the player
     Look(u64, String), LetGo(PathBuf), /// file, wished start, real start
-    Real(PathBuf, i64, Option<f64>), Filmed(u64, PathBuf, Box<cp_core::recipe::Recipe>, PathBuf, std::result::Result<(), String>), Edited(PathBuf, std::result::Result<(), String>), Small(crate::wave::Small), Samples(usize, Vec<i16>), Erased(PathBuf, Option<String>), Deleted(PathBuf, Deleted), Restored(PathBuf, std::result::Result<(), String>), /// sky tags of a file
+    Real(PathBuf, i64, Option<f64>), Filmed(u64, PathBuf, Box<cp_core::recipe::Recipe>, PathBuf, std::result::Result<(), String>), Edited(PathBuf, std::result::Result<(), String>), Small(crate::wave::Small), Samples(usize, Vec<i16>), /// sky tags of a file
     SkyTags(PathBuf, std::result::Result<Option<cp_core::sky::Avm>, String>), /// file, question number, where a cut-out sits
     SkyPlaced(PathBuf, u64, std::result::Result<(cp_core::sky::Sky, Option<(f64, String)>), String>), SkyRows(u64, cp_core::sky::cat::Ask, cp_core::sky::net::Got) }
 
@@ -58,7 +67,8 @@ struct FrameLog { t: f64, dt: f64, cpu: f64, zoom: f64, off: (f64, f64), missing
 
 pub struct Toast { pub text: String, pub action: Option<(&'static str, Act)>, pub until: f64 }
 pub struct MenuItem { pub label: String, pub key: &'static str, pub act: Act, pub enabled: bool, pub on: bool }
-pub struct Menu { pub at: (f32, f32), pub up: bool, pub items: Vec<Option<MenuItem>> }
+pub struct Menu { pub at: (f32, f32), pub up: bool, pub items: Vec<Option<MenuItem>>, /// The second column begins with this entry.
+    pub split: usize }
 pub fn mi(label: &str, key: &'static str, act: Act) -> Option<MenuItem> { Some(MenuItem { label: label.into(), key, act, enabled: true, on: false }) }
 
 /// How fast a file comes in.
@@ -71,7 +81,7 @@ impl Pace {
         let mut v = vec![];
         if self.speed > 50_000.0 { v.push(format!("{:.*} MB/s", if self.speed < 1e7 { 1 } else { 0 }, self.speed / 1e6)); }
         let left = (1.0 - self.share) / self.rate.max(1e-9);
-        if self.share > 0.02 && self.rate > 0.0 && left < 7200.0 { v.push(if left < 60.0 { format!("{:.0} s left", left.ceil().max(1.0)) } else { format!("{:.0} min left", (left / 60.0).ceil()) }); }
+        if self.share > 0.02 && self.rate > 0.0 && left < 7200.0 { v.push(tr(&if left < 60.0 { format!("{:.0} s left", left.ceil().max(1.0)) } else { format!("{:.0} min left", (left / 60.0).ceil()) }).into_owned()); }
         v.join(", ")
     }
 }
@@ -86,6 +96,29 @@ pub struct App {
     inbox: Inbox,
     wake: Wake,
     pub set: Settings,
+    /// The settings as they were read or written last.
+    base: Settings,
+    /// This process has the pipe: files that are opened anywhere arrive here.
+    pub owner: bool,
+    /// Start a hidden one for the next file at this time.
+    spare_at: f64,
+    /// Another window was there before this one.
+    second: bool,
+    /// moves together with the other windows
+    linked: bool,
+    stood: (f32, f32, f32),
+    pub compare_soon: bool,
+    on_top: bool,
+    pub from: folder::From,
+    /// an archive and where its pictures were unpacked to
+    unpacked: Option<(PathBuf, PathBuf)>,
+    /// Undo was pressed while files were still on their way.
+    undo_soon: bool,
+    /// an archive that is being unpacked right now, and how to stop that
+    unpacking: Option<(PathBuf, Arc<AtomicBool>)>,
+    /// number of the last question for the list
+    asked_list: u64,
+    seed: u64,
     pub fonts: Option<Fonts>,
     pub ui: Ui,
     // files
@@ -123,12 +156,21 @@ pub struct App {
     last_move: f64,
     alpha: f32,
     pub toast: Option<Toast>,
-    undo: Vec<(PathBuf, PathBuf)>,
+    undo: Vec<batch::Undo>,
+    grid: Option<grid::Grid>,
+    /// The overview as it was, while a photo from it is open.
+    grid_back: Option<grid::Grid>,
+    /// A folder was opened: show all of it as soon as the list is there.
+    grid_soon: bool,
+    naming: Option<batch::Naming>,
+    converting: Option<Vec<PathBuf>>,
+    /// Files are being dragged out of this window, or were until this time.
+    dragged: f64,
     /// Ask for missing tiles again at this time.
     retry_at: f64,
     saved: Vec<u64>,
     menu: Option<Menu>,
-    ask_delete: Option<PathBuf>,
+    ask_delete: Option<Vec<PathBuf>>,
     full: Option<(WINDOWPLACEMENT, i32)>,
     feel_test: bool,
     pressed_at: Option<(f64, f64)>,
@@ -197,25 +239,26 @@ impl App {
     #[allow(clippy::too_many_arguments)]
     pub fn new(hwnd: HWND, comp: Comp, gfx: Gfx, inbox: Inbox, wake: Wake, freq: f64, set: Settings, opener: Arc<Opener>) -> App {
         let _ = cp_core::turnfile::JOURNAL.set(|t, p, begin| if begin { let _ = files::note_replace(t, p); } else { files::replaced(t); });
-        std::thread::spawn(files::finish_replace);
+        std::thread::spawn(|| { files::finish_replace(); crate::win::sweep(&crate::settings::dir()); });
         let threads = std::thread::available_parallelism().map_or(8, |n| n.get());
         let loader = Loader::new(threads.saturating_sub(3).clamp(2, 13), Box::new(move || wake.set()));
         let mut a = App {
-            hwnd, gfx, comp, view: View::new(), loader, opener, inbox, wake, set, fonts: None, ui: Ui::default(), items: HashMap::new(), list: vec![], idx: 0, cur: None, shown: None, forward: true, slow: false, watch: None, building: 0, anim: None, anim_drawn: false,
+            hwnd, gfx, comp, view: View::new(), loader, opener, inbox, wake, base: set.clone(), set, owner: true, unpacking: None, undo_soon: false, spare_at: f64::MAX, second: false, linked: false, stood: (0.0, 0.0, 0.0), compare_soon: false, on_top: false, from: Default::default(), unpacked: None, asked_list: 0, seed: qpc() as u64, fonts: None, ui: Ui::default(), items: HashMap::new(), list: vec![], idx: 0, cur: None, shown: None, forward: true, slow: false, watch: None, building: 0, anim: None, anim_drawn: false,
             tried: HashMap::new(), soft_tiles: vec![], freq, dirty: false, last_frame: 0.0, period: 1.0 / 60.0, seen_version: 0, log: vec![], marks: vec![], t_open: 0.0, t_select: 0.0, waiting_first: false, waiting_sharp: false, visible: false, scale: 1.0,
-            mouse: (0.0, 0.0), inside: false, last_move: 0.0, alpha: 0.0, turning: Arc::default(), wrote: HashMap::new(), toast: None, undo: vec![], retry_at: f64::MAX, saved: vec![], menu: None, ask_delete: None, full: None, feel_test: false, pressed_at: None, hidden_since: 0.0, quit: false, capture: None, rough: 0, tip_shown: false, media: None, edit_soon: None, savings: Default::default(), saves: 0, saved_at: None, unsaved: vec![], quit_later: false, pace: Pace::default(), stuck: false, soft_film: None, held_off: None, keys: None, muted: false, ui_more: false, save_settings_at: f64::MAX, media_spot: None, back_to: None, warm_at: 0.0, spot: None, mods: None, panels: Default::default(), sky: Default::default(), editor: None, thumb_queue: None, uia: None, contrast: None, larger: 1.0, dpi: 1.0, save_turns: std::env::var_os("CLEARPANE_TEST").is_none(), writers: vec![], turn_at: None, ours: Arc::default(), default_seen: false,
+            mouse: (0.0, 0.0), inside: false, last_move: 0.0, alpha: 0.0, turning: Arc::default(), wrote: HashMap::new(), toast: None, undo: vec![], grid: None, grid_back: None, grid_soon: false, naming: None, converting: None, dragged: 0.0, retry_at: f64::MAX, saved: vec![], menu: None, ask_delete: None, full: None, feel_test: false, pressed_at: None, hidden_since: 0.0, quit: false, capture: None, rough: 0, tip_shown: false, media: None, edit_soon: None, savings: Default::default(), saves: 0, saved_at: None, unsaved: vec![], quit_later: false, pace: Pace::default(), stuck: false, soft_film: None, held_off: None, keys: None, muted: false, ui_more: false, save_settings_at: f64::MAX, media_spot: None, back_to: None, warm_at: 0.0, spot: None, mods: None, panels: Default::default(), sky: Default::default(), editor: None, thumb_queue: None, uia: None, contrast: None, larger: 1.0, dpi: 1.0, save_turns: std::env::var_os("CLEARPANE_TEST").is_none(), writers: vec![], turn_at: None, ours: Arc::default(), default_seen: false,
         };
         (a.panels.info, a.panels.strip) = (a.set.info, a.set.strip);
         a.apply_settings();
         a.screen_changed();
         a
     }
+    pub fn keep_settings(&mut self) { self.set.save(&mut self.base); }
     pub fn now(&self) -> f64 { qpc() as f64 / self.freq }
     pub fn mark(&mut self, n: &'static str) { let t = (self.now() - self.t_open) * 1e3; self.marks.push((n, t)); }
     fn send(inbox: &Inbox, wake: Wake, m: Msg) { inbox.lock().unwrap().push(m); wake.set(); }
     pub fn start_feel_test(&mut self) { self.feel_test = true; self.show(); self.dirty = true; }
     /// The last thing before the process ends.
-    pub fn leave(&mut self) { self.stop_savings(); self.write_turn(); if self.save_settings_at < f64::MAX { self.set.save(); } self.stop_media(); if self.visible { self.remember_window(); self.hide(); } for w in self.writers.drain(..) { let _ = w.join(); } self.loader.shutdown(); }
+    pub fn leave(&mut self) { self.stop_savings(); self.write_turn(); if self.save_settings_at < f64::MAX { self.keep_settings(); } self.stop_media(); if self.visible { self.remember_window(); self.hide(); } for w in self.writers.drain(..) { let _ = w.join(); } self.loader.shutdown(); }
     pub fn apply_settings(&mut self) {
         let mut f = [Feel::A, Feel::B, Feel::C][self.set.feel.min(2) as usize];
         f.step = f.step.powf(self.set.zoom_speed.clamp(0.25, 3.0));
@@ -230,6 +273,7 @@ impl App {
         *self.opener.overviews.write().unwrap() = (self.set.cache_gb > 0.0).then(|| self.set.overviews());
     }
     pub fn theme_changed(&mut self) {
+        crate::lang::choose(&self.set.language);
         self.apply_settings();
         let dark = windows::core::BOOL(self.theme().dark as i32);
         unsafe { let _ = windows::Win32::Graphics::Dwm::DwmSetWindowAttribute(self.hwnd, windows::Win32::Graphics::Dwm::DWMWA_USE_IMMERSIVE_DARK_MODE, &dark as *const _ as _, 4); }
@@ -272,8 +316,10 @@ impl App {
         self.mark("window");
         (self.waiting_first, self.waiting_sharp) = (true, true);
         self.menu = None;
-        self.ask_delete = None;
+        self.end_question();
+        (self.grid, self.grid_back, self.grid_soon) = (None, None, false);
         self.panels.settings = false;
+        self.stay_in(&path);
         // Until we know the drive, nothing is read in advance. Nothing here may touch the disk: the window would wait for it.
         if self.cur.as_ref().is_none_or(|c| c.parent() != path.parent()) { self.slow = true; }
         if self.items.get(&path).is_some_and(|i| i.err.is_some()) { self.items.remove(&path); if self.shown.as_ref() == Some(&path) { self.shown = None; } }
@@ -287,12 +333,14 @@ impl App {
     fn relist(&mut self, path: PathBuf) {
         let (i, w) = (self.inbox.clone(), self.wake);
         let ours = self.ours.clone();
+        self.asked_list += 1;
+        let (from, order, seed, n) = (self.from.clone(), self.set.order.clone(), self.seed, self.asked_list);
         let known: Vec<_> = self.items.iter().filter(|(_, i)| i.stamp.is_some()).map(|(p, i)| (p.clone(), i.stamp)).collect();
         shellops::on_shell_thread(move || {
             let slow = folder::slow_drive(&path);
             let changed = known.into_iter().filter(|(p, s)| { let o = ours.lock().unwrap_or_else(|e| e.into_inner()); let n = store::stamp(p); n != *s && o.get(p) != Some(&n) }).map(|k| k.0).collect();
-            let l = folder::list(&path);
-            App::send(&i, w, Msg::List(path, l, changed, slow));
+            let l = folder::list(&path, &from, &order, seed);
+            App::send(&i, w, Msg::List(path, l, changed, slow, n));
         });
     }
     pub fn go(&mut self, by: isize) {
@@ -310,10 +358,11 @@ impl App {
         // Nothing goes on sounding behind the next picture.
         if let Some(m) = &self.media { if m.file.is_some() && m.file.as_ref() != Some(&path) { self.hush(); } }
         self.cur = Some(path);
-        unsafe { let _ = SetWindowTextW(self.hwnd, &HSTRING::from(format!("{} - Clearpane", self.name()))); }
+        self.entitle();
         self.prune();
         self.dirty = true;
     }
+    fn entitle(&self) { unsafe { let _ = SetWindowTextW(self.hwnd, &HSTRING::from(format!("{} - Clearpane", self.name()))); } }
     pub fn name(&self) -> String { self.cur.as_ref().and_then(|p| p.file_name()).map(|n| n.to_string_lossy().into_owned()).unwrap_or_default() }
 
     /// Decides which files stay in memory and which are opened next.
@@ -363,7 +412,10 @@ impl App {
         self.gfx.drop_flat();
         let size = self.cur_item().and_then(|i| i.size()).unwrap_or((1.0, 1.0));
         self.view.grow = false;
+        let stood = (self.set.keep_view && !self.view.fitted).then(|| self.view.stand());
         self.view.set_image(size.0, size.1);
+        if let Some(s) = stood { self.view.stand_at(s); }
+        if self.linked { let s = self.view.stand(); self.stood = (s.0 as f32, s.1 as f32, s.2 as f32); }
         if let Some(d) = self.shown_doc() { self.gfx.no_fade(d.id); }
         self.last_move = now;
         self.prune();
@@ -415,7 +467,7 @@ impl App {
                         Err(OpenError::Media(a)) => { it.media = Some(a); if let Some(k) = files::remembered(&p, stamp).filter(|_| self.save_turns) { for _ in 0..k { it.orientation = cp_core::turnkinds::right(it.orientation); } } }
                         Err(e) => it.err = Some(e),
                     }
-                    if Some(&p) == self.cur.as_ref() { self.mark("header"); }
+                    if Some(&p) == self.cur.as_ref() { self.mark("header"); self.look_inside(&p); }
                     self.dirty = true;
                 }
                 Msg::News(News::Prepared(p, id)) => {
@@ -431,6 +483,7 @@ impl App {
                         let t = self.now();
                         if let Some(m) = &mut self.media { m.forget_bitmaps(); }
                         self.panels.forget_bitmaps();
+                        for g in [&mut self.grid, &mut self.grid_back].into_iter().flatten() { g.forget_bitmaps(); }
                         self.ed_forget();
                         let over = self.over_video();
                         let _ = self.gfx.resize(w, h, over);
@@ -442,22 +495,30 @@ impl App {
                     }
                 }
                 Msg::Device(Err(_)) => self.soft_tiles.clear(),
-                Msg::List(for_path, l, changed, slow) => {
+                Msg::Into(p, r) => self.went_into(p, r),
+                Msg::Pasted(r) => self.pasted(r),
+                Msg::List(for_path, l, changed, slow, n) => {
                     for p in changed {
                         if self.editor.as_ref().is_some_and(|e| e.path == p) { continue; }
                         // Changed by another program: show the new version, keep the old one visible until then.
                         self.items.remove(&p);
+                        for g in [&mut self.grid, &mut self.grid_back].into_iter().flatten() { g.forget(&p); }
                         if self.shown.as_ref() == Some(&p) { self.shown = None; }
                     }
-                    if self.cur.as_ref().is_some_and(|c| c.parent() == for_path.parent()) {
+                    if n == self.asked_list && self.cur.is_some() {
                         self.slow = slow;
                         let cur = self.cur.clone().unwrap();
                         match l.iter().position(|p| folder::same(p, &cur)) { Some(i) => self.idx = i, None => self.idx = self.idx.min(l.len().saturating_sub(1)) }
+                        let at = self.grid.as_ref().and_then(|g| self.list.get(g.at).cloned());
                         self.list = l;
+                        if let Some(g) = &mut self.grid { g.at = at.and_then(|a| self.list.iter().position(|p| *p == a)).unwrap_or(g.at).min(self.list.len().saturating_sub(1)); if !g.picked.is_empty() { let all: std::collections::HashSet<&PathBuf> = self.list.iter().collect(); g.picked.retain(|p| all.contains(p)); } }
+                        if std::mem::take(&mut self.grid_soon) && self.list.len() > 1 { self.open_grid(); }
                         if let Some(p) = self.list.get_mut(self.idx) { if folder::same(p, &cur) { *p = cur; } }
                         if self.watch.is_none() || !self.slow {
                             let (i, w) = (self.inbox.clone(), self.wake);
-                            self.watch = for_path.parent().and_then(|d| folder::watch(d, move || App::send(&i, w, Msg::FolderChanged)));
+                            let below = matches!(self.from, folder::From::Tree(_));
+                            let dir = match &self.from { folder::From::Tree(d) => Some(d.as_path()), _ => for_path.parent() };
+                            self.watch = dir.and_then(|d| folder::watch(d, below, move || App::send(&i, w, Msg::FolderChanged)));
                         }
                         self.prune();
                         self.dirty = true;
@@ -485,12 +546,11 @@ impl App {
                 Msg::Small(s) => self.got_small(s),
                 Msg::Samples(f, s) => self.got_samples(f, s),
                 Msg::Color(x, y, c) => if let Some(s) = self.spot.as_mut().filter(|s| (s.x, s.y) == (x, y)) { s.color = Some(c); self.dirty = true; },
-                Msg::Erased(p, e) => match e { None => self.leave_file(&p), Some(e) => self.say(&format!("Could not delete it. {e}"), None, 8.0) },
-                Msg::Deleted(p, r) => self.after_delete(p, r),
-                Msg::Restored(p, r) => match r {
-                    Ok(()) => { self.toast = None; self.items.remove(&p); self.open(p, None); }
-                    Err(e) => self.say(&format!("Could not bring it back. {e}"), None, 6.0),
-                },
+                Msg::Carry(copy, v, d) => self.carry(copy, v, d),
+                Msg::Batch(i, r) => self.batch_done(i, *r),
+                Msg::Back(u, v, e) => self.came_back(u, v, e),
+                Msg::Cell(p, s, t) => self.got_cell(p, s, t),
+                Msg::Update(r) => self.got_update(r),
                 Msg::Request(r) => { let a = self.request(&r.line); let _ = r.reply.send(a); }
                 Msg::SkyTags(p, r) => self.sky_tags(p, r),
                 Msg::SkyPlaced(p, g, r) => self.sky_placed(p, g, r),
@@ -498,37 +558,7 @@ impl App {
             }
         }
     }
-    pub fn say(&mut self, t: &str, action: Option<(&'static str, Act)>, secs: f64) { if let Some(u) = &self.uia { u.say(t); } self.toast = Some(Toast { text: t.into(), action, until: self.now() + secs }); self.dirty = true; }
-
-    // ---- delete and undo
-
-    fn delete(&mut self) {
-        let Some(p) = self.cur.clone() else { return };
-        let (i, w, q, ours) = (self.inbox.clone(), self.wake, p.clone(), self.ours.clone());
-        // A turn that waits goes with the file, so that bringing it back brings it back turned.
-        self.write_turn();
-        let turning = self.turning.clone();
-        shellops::on_shell_thread(move || { while turning.lock().unwrap().get(&q).is_some_and(|t| t.busy) { std::thread::sleep(std::time::Duration::from_millis(5)); } let _one = ours.lock().unwrap_or_else(|e| e.into_inner()); let r = shellops::recycle(&q); App::send(&i, w, Msg::Deleted(q, r)); });
-        // Go on at once. If Windows refuses, the file comes back below.
-        self.leave_file(&p);
-    }
-    fn leave_file(&mut self, p: &Path) {
-        let Some(i) = self.list.iter().position(|x| x == p) else { return };
-        self.list.remove(i);
-        if self.list.is_empty() { self.cur = None; self.shown = None; self.items.clear(); self.dirty = true; return; }
-        self.idx = i.min(self.list.len() - 1);
-        let n = self.list[self.idx].clone();
-        if self.shown.as_deref() == Some(p) && self.items.get(&n).is_none_or(|x| x.opened.is_none()) { self.shown = None; }
-        self.select(n);
-    }
-    fn after_delete(&mut self, p: PathBuf, r: Deleted) {
-        let name = p.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
-        match r {
-            Deleted::Recycled(to) => { self.undo.push((to, p)); self.say(&format!("{name} is in the recycle bin"), Some(("Undo", Act::Undo)), 8.0); }
-            Deleted::NoBin => { self.open(p.clone(), None); self.ask_delete = Some(p); }
-            Deleted::Failed(e, there) => { if there { self.open(p, None); self.say(&format!("Could not delete {name}. {e}"), None, 8.0); } else { self.say(&format!("{name} is deleted"), None, 4.0); } }
-        }
-    }
+    pub fn say(&mut self, t: &str, action: Option<(&'static str, Act)>, secs: f64) { if let Some(u) = &self.uia { u.say(&tr(t)); } self.toast = Some(Toast { text: t.into(), action, until: self.now() + secs }); self.dirty = true; }
 
     // ---------------------------------------------------------------- window
 
@@ -547,8 +577,15 @@ impl App {
         }
         self.visible = true;
         self.last_move = self.now();
+        // It may have waited for hours, and other windows changed something since.
+        if self.owner { self.set = Settings::load(); self.base = self.set.clone(); (self.panels.info, self.panels.strip) = (self.set.info, self.set.strip); self.theme_changed(); }
+        let others = crate::win::others(self.hwnd);
+        self.second = !others.is_empty();
+        if self.second { crate::win::cascade(self.hwnd, &others, self.px(32.0) as i32); }
+        self.spare_at = self.now() + 2.0;
         unsafe {
-            let max = self.set.window.is_some_and(|w| w.4);
+            // A second one over the whole screen would look as if it had replaced the first.
+            let max = self.set.window.is_some_and(|w| w.4) && !self.second;
             let _ = ShowWindow(self.hwnd, if test { SW_SHOWNOACTIVATE } else if max { SW_SHOWMAXIMIZED } else { SW_SHOWNORMAL });
             if !test { let _ = SetForegroundWindow(self.hwnd); }
         }
@@ -559,16 +596,18 @@ impl App {
         if self.full.is_some() { self.fullscreen(); }
         self.remember_window();
         self.hide();
-        // A film that is being saved is finished first.
-        if !self.set.stay_ready { if self.savings.is_empty() { self.quit = true; } else { self.quit_later = true; } }
+        // A film that is being saved is finished first. A hidden one waits already, so this one can go.
+        if !self.set.stay_ready || !self.owner { if self.savings.is_empty() { self.quit = true; } else { self.quit_later = true; } }
     }
     fn remember_window(&mut self) {
+        // The first window says where the next one opens. Its steps aside do not count, nor do windows side by side.
+        if self.second || self.linked { return; }
         unsafe {
             let mut p = WINDOWPLACEMENT { length: size_of::<WINDOWPLACEMENT>() as u32, ..Default::default() };
             if GetWindowPlacement(self.hwnd, &mut p).is_ok() {
                 let r = p.rcNormalPosition;
                 self.set.window = Some((r.left, r.top, r.right - r.left, r.bottom - r.top, p.showCmd == SW_SHOWMAXIMIZED.0 as u32));
-                self.set.save();
+                self.keep_settings();
             }
         }
     }
@@ -585,6 +624,11 @@ impl App {
         self.items.clear();
         self.list.clear();
         (self.cur, self.shown, self.watch, self.toast, self.menu) = (None, None, None, None, None);
+        (self.grid, self.grid_back, self.grid_soon) = (None, None, false);
+        self.end_question();
+        self.from = Default::default();
+        if std::mem::take(&mut self.on_top) { crate::win::on_top(self.hwnd, false); }
+        if std::mem::take(&mut self.linked) { crate::win::post(&crate::win::others(self.hwnd), crate::win::Note::Link(false)); }
         unsafe { let _ = ShowWindow(self.hwnd, SW_HIDE); }
         self.loader.trim();
         self.tried.clear();
@@ -695,7 +739,7 @@ impl App {
         let mut t = f64::MAX;
         if self.visible {
             // A moment counts as handled once a frame was drawn after it.
-            for d in [self.media_deadline(), self.panels.show_at.unwrap_or(f64::MAX), self.turn_at.as_ref().map_or(f64::MAX, |t| t.1), self.save_settings_at, self.last_move + 2.0, self.ui.hot_since + 0.45, self.t_select + 0.41, self.retry_at, self.toast.as_ref().map_or(f64::MAX, |x| x.until)] { if d > self.last_frame { t = t.min(d + 0.001); } }
+            for d in [self.media_deadline(), self.panels.show_at.unwrap_or(f64::MAX), self.spare_at, self.turn_at.as_ref().map_or(f64::MAX, |t| t.1), self.save_settings_at, self.last_move + 2.0, self.ui.hot_since + 0.45, self.t_select + 0.41, self.retry_at, self.toast.as_ref().map_or(f64::MAX, |x| x.until)] { if d > self.last_frame { t = t.min(d + 0.001); } }
             if self.shown_doc().is_some_and(|d| d.huge && !d.complete()) || self.cur != self.shown { t = t.min(self.last_frame + 0.25); }
             if let Some((_, a)) = &self.anim { t = t.min(a.due().max(now + 0.002)); }
             if self.cur != self.shown && self.cur_item().is_some_and(|i| i.opened.is_some()) { t = t.min(now + 0.02); }
@@ -705,8 +749,9 @@ impl App {
     }
     fn controls_wanted(&self, now: f64) -> bool {
         if self.editing() { return true; }
-        if self.panels.show_at.is_some() && self.menu.is_none() && self.ask_delete.is_none() { return now - self.last_move < 2.0; }
-        self.menu.is_some() || self.ask_delete.is_some() || self.panels.settings || self.uia.as_ref().is_some_and(|u| u.watched()) || self.playing().is_some_and(|m| m.audio || m.paused || m.eof) || self.ui.ring || self.ui.hot.is_some() || self.ui.down.is_some() || now - self.last_move < 2.0
+        if self.grid_on() { return true; }
+        if self.panels.show_at.is_some() && self.menu.is_none() && !self.asking() { return now - self.last_move < 2.0; }
+        self.menu.is_some() || self.asking() || self.panels.settings || self.uia.as_ref().is_some_and(|u| u.watched()) || self.playing().is_some_and(|m| m.audio || m.paused || m.eof) || self.ui.ring || self.ui.hot.is_some() || self.ui.down.is_some() || now - self.last_move < 2.0
             || self.shown.is_none() && self.cur.is_none() || self.shown_item().is_some_and(|i| i.err.is_some())
     }
 
@@ -720,11 +765,12 @@ impl App {
             self.default_seen = true;
             if !self.set.asked_default && crate::install::installed() {
                 self.set.asked_default = true;
-                self.set.save();
+                self.keep_settings();
                 if !crate::install::is_default() { self.say("Open photos, videos and sound with Clearpane", Some(("Make this my default viewer", Act::MakeDefault)), 15.0); }
             }
         }
-        if now >= self.save_settings_at { self.save_settings_at = f64::MAX; self.set.save(); }
+        if now >= self.save_settings_at { self.save_settings_at = f64::MAX; self.keep_settings(); }
+        self.windows_tick(now);
         if !self.visible && self.set.stay_ready && self.set.seen_video && self.media.is_none() && now - self.hidden_since > 2.0 && now > self.warm_at {
             self.warm_at = now + 60.0;
             self.warm();
@@ -760,6 +806,7 @@ impl App {
         self.view.set_viewport(rc.right as f64, rc.bottom as f64);
         self.set_room();
         let moving = self.view.tick(dt) | self.media_moving(dt);
+        self.tell_view();
         self.media_frame();
         let mut again = moving || self.view.dragging();
         if let Some(p) = self.edit_soon.take() { if self.cur.as_ref() == Some(&p) { self.start_edit(); } }
@@ -812,6 +859,7 @@ impl App {
     pub fn recover(&mut self) -> Result<()> {
         self.media_again();
         self.panels.forget_bitmaps();
+        for g in [&mut self.grid, &mut self.grid_back].into_iter().flatten() { g.forget_bitmaps(); }
         self.ed_forget();
         self.gfx = Gfx::new(Device::best()?)?;
         self.tried.clear();
@@ -834,7 +882,7 @@ impl App {
         self.ui.list.clear();
         self.ui.floor = 0;
         if self.alpha == 0.0 && self.full.is_some() && self.inside { unsafe { SetCursor(None); } }
-        let nothing = !self.info_on() && !self.sky_on() && !self.strip_on() && !self.on_audio() && self.alpha == 0.0 && self.toast.is_none() && !self.feel_test && self.loading(now).is_none();
+        let nothing = !self.grid_on() && !self.info_on() && !self.sky_on() && !self.strip_on() && !self.on_audio() && self.alpha == 0.0 && self.toast.is_none() && !self.feel_test && self.loading(now).is_none();
         if self.fonts.is_none() { if nothing { return Ok(again); } self.fonts = Some(Fonts::new()?); }
         let d = self.gfx.d2d()?;
         let brush = unsafe { d.CreateSolidColorBrush(&D2D1_COLOR_F { r: 0.0, g: 0.0, b: 0.0, a: 1.0 }, None)? };
@@ -859,6 +907,11 @@ impl App {
         // What is left for the picture and its controls.
         let (w, h) = (self.free_w(), self.free_h());
         let g = p.px(12.0);
+        if self.grid_on() {
+            let top = self.paint_grid(p, full.0, full.1);
+            self.paint_toast(p, full.0, top);
+            return self.paint_over(p, full.0, full.1);
+        }
         if self.strip_on() { self.paint_strip(p, full.0, full.1); }
         if self.editing() { self.paint_editor(p, full.0, full.1); } else if self.on_audio() { self.paint_sound(p, w, h); }
         let w = if self.editing() { full.0 - self.editor_w() } else { w };
@@ -888,7 +941,7 @@ impl App {
             if r.right() < full.0 - p.px(140.0) || nw > p.px(60.0) {
                 p.panel(r, 6.0);
                 let (t, q) = (p.t.text, p.t.quiet);
-                p.text(Rect::new(r.x + g, r.y, nw + 1.0, r.h), &name, Font::Strong, t, Align::Left);
+                p.plain(Rect::new(r.x + g, r.y, nw + 1.0, r.h), &name, Font::Strong, t, Align::Left, false);
                 p.text(Rect::new(r.x + g + nw + g, r.y, fw, r.h), &facts, Font::Text, q, Align::Left);
                 p.text(Rect::new(r.x + g + nw + fw + g, r.y, cw - fw, r.h), &count, Font::Text, q, Align::Left);
                 if !facts.is_empty() { p.label(r, &format!("{name}, {facts}")); }
@@ -908,7 +961,12 @@ impl App {
             }
         }
         let top = if self.filming() { h - self.film_room() as f32 + p.px(4.0) } else if self.editing() { h - p.px(24.0) } else if self.playing().is_some() { self.media_bar(p, w, h) } else { self.bar(p, w, h) };
-        // toast
+        self.paint_toast(p, w, top);
+        self.paint_sky_rings(p);
+        if self.info_on() { self.paint_info(p, full.0, full.1); } else if self.sky_on() { self.paint_sky(p, full.0, full.1); }
+        self.paint_over(p, full.0, full.1);
+    }
+    fn paint_toast(&mut self, p: &mut Painter, w: f32, top: f32) {
         if let Some(t) = &self.toast {
             let keep = p.alpha;
             p.alpha = 1.0;
@@ -928,15 +986,17 @@ impl App {
             }
             p.alpha = keep;
         }
-        self.paint_sky_rings(p);
-        if self.info_on() { self.paint_info(p, full.0, full.1); } else if self.sky_on() { self.paint_sky(p, full.0, full.1); }
-        let (w, h) = full;
+    }
+    /// What lies over everything else, the topmost last.
+    fn paint_over(&mut self, p: &mut Painter, w: f32, h: f32) {
         self.caption(p, w);
         if self.feel_test { self.paint_feel(p, w); }
         if !self.savings.is_empty() { self.paint_savings(p, w); }
         if self.panels.settings { self.paint_settings(p, w, h); }
         if self.editor.as_ref().is_some_and(|e| e.asking) { self.paint_ed_question(p, w, h); }
         if self.menu.is_some() { self.paint_menu(p, w, h); }
+        if self.naming.is_some() { self.paint_naming(p, w, h); }
+        if self.converting.is_some() { self.paint_convert(p, w, h); }
         if let Some(f) = self.ask_delete.clone() { self.paint_question(p, w, h, &f); }
         self.tip_shown = p.tooltip((w, h));
     }
@@ -950,7 +1010,7 @@ impl App {
     fn progress_text(&self, now: f64) -> String {
         let Some(p) = self.loading(now) else { return String::new() };
         if self.cur != self.shown { return if self.cur_item().is_some_and(|i| i.opened.is_none()) { String::new() } else { "Loading".into() }; }
-        [if p > 0.0 { format!("Getting sharper, {:.0}%", p * 100.0) } else { "Getting sharper".into() }, self.pace.words()].into_iter().filter(|s| !s.is_empty()).collect::<Vec<_>>().join(", ")
+        [tr(&if p > 0.0 { format!("Getting sharper, {:.0}%", p * 100.0) } else { "Getting sharper".into() }).into_owned(), self.pace.words()].into_iter().filter(|s| !s.is_empty()).collect::<Vec<_>>().join(", ")
     }
     /// Looks three times a second how fast it goes.
     fn measure_pace(&mut self, now: f64) {
@@ -976,7 +1036,7 @@ impl App {
         let film = self.cur_item().is_some_and(|i| i.media.is_some());
         let share = (!film && total > 0 && done > 0 && done < total).then(|| done as f32 / total as f32);
         let head = if film { "Opening" } else if done == 0 { "Waiting for the drive" } else if share.is_some() { "Loading" } else { "Making the picture" };
-        let words = match share { Some(_) => [format!("{} of {}", panels::bytes(done), panels::bytes(total)), self.pace.words()].into_iter().filter(|s| !s.is_empty()).collect::<Vec<_>>().join(", "), None => if self.slow { "This drive is slow.".into() } else { String::new() } };
+        let words = match share { Some(_) => [tr(&format!("{} of {}", panels::bytes(done), panels::bytes(total))).into_owned(), self.pace.words()].into_iter().filter(|s| !s.is_empty()).collect::<Vec<_>>().join(", "), None => if self.slow { "This drive is slow.".into() } else { String::new() } };
         let (bw, bh) = (p.px(380.0).min(w - p.px(32.0)), p.px(if words.is_empty() { 88.0 } else { 112.0 }));
         let r = Rect::new(((w - bw) / 2.0).round(), ((h - bh) / 2.0).round(), bw, bh);
         let pad = p.px(20.0);
@@ -1016,7 +1076,9 @@ impl App {
         if self.cur.is_none() { return h; }
         let ok = self.shown_item().is_some_and(|i| i.opened.is_some());
         let zw = p.px(56.0);
-        let n = 7.0;
+        // The overview has a button where there is room for one more.
+        let all = self.list.len() > 1 && w > p.px(560.0);
+        let n = if all { 8.0 } else { 7.0 };
         let ew = p.measure("Edit", Font::Strong) + p.px(28.0);
         let total = n * b + (n - 1.0) * pad + zw + pad + 2.0 * sep + 2.0 * pad + 2.0 * pad + ew + pad;
         let r = Rect::new(((w - total) / 2.0).round(), y, total, b + 2.0 * pad);
@@ -1024,6 +1086,7 @@ impl App {
         let mut x = r.x + pad;
         let iy = r.y + pad;
         let mut put = |p: &mut Painter, code: u16, act: Act, name: &str, key: &'static str, en: bool| { p.icon_button(Rect::new(x, iy, b, b), code, act, name, key, false, en); x += b + pad; };
+        if all { put(p, icon::GRID, Act::Grid, "Overview", "G", true); }
         put(p, icon::ROTATE, Act::Rotate(true), "Rotate right", "R", ok);
         put(p, icon::DELETE, Act::Delete, "Delete", "Del", true);
         let on = self.info_on();
@@ -1095,7 +1158,7 @@ impl App {
         p.text(Rect::new(x, y, tw, p.px(28.0)), &head, Font::Title, t, Align::Center);
         y += p.px(36.0);
         p.wrapped(Rect::new(x, y, tw, sh), &sub, Font::Text, q, Align::Center);
-        p.label(Rect::new(x, y - p.px(36.0), tw, sh + p.px(36.0)), &format!("{head}. {sub}"));
+        p.label(Rect::new(x, y - p.px(36.0), tw, sh + p.px(36.0)), &format!("{}. {}", tr(&head), tr(&sub)));
         y += sh + p.px(24.0);
         if let Some((l, a)) = act {
             let bw = p.measure(l, Font::Strong) + p.px(40.0);
@@ -1104,26 +1167,38 @@ impl App {
         p.alpha = keep;
     }
 
-    pub fn open_menu(&mut self, at: (f32, f32), up: bool, items: Vec<Option<MenuItem>>) { if items.iter().flatten().next().is_none() { return; } self.menu = Some(Menu { at, up, items }); self.ui.focus = None; self.dirty = true; }
+    pub fn open_menu(&mut self, at: (f32, f32), up: bool, items: Vec<Option<MenuItem>>) { if items.iter().flatten().next().is_none() { return; } self.menu = Some(Menu { at, up, items, split: usize::MAX }); self.ui.focus = None; self.dirty = true; }
     fn paint_menu(&mut self, p: &mut Painter, w: f32, h: f32) {
         let m = self.menu.as_ref().unwrap();
         let (row, pad, sep) = (p.px(32.0), p.px(4.0), p.px(9.0));
         let checks = m.items.iter().flatten().any(|i| i.on);
         let tick = if checks { p.px(20.0) } else { 0.0 };
+        // A long menu stands in two columns.
+        let n = m.items.len();
+        let split = m.split.min(n);
+        let cols = if split < n { 2.0 } else { 1.0 };
         let mut mw = p.px(if checks { 120.0 } else { 200.0 });
         for i in m.items.iter().flatten() { mw = mw.max(p.measure(&i.label, Font::Text) + if i.key.is_empty() { 0.0 } else { p.measure(i.key, Font::Small) + p.px(32.0) } + p.px(24.0) + tick); }
         let head = if self.spot.is_some() { row + sep } else { 0.0 };
         mw = mw.max(self.spot_head_width(p));
-        let mh = head + m.items.iter().map(|i| if i.is_some() { row } else { sep }).sum::<f32>() + 2.0 * pad;
-        let x = m.at.0.min(w - mw - p.px(8.0)).max(p.px(8.0)).round();
+        mw = mw.min((w - p.px(16.0)) / cols).floor();
+        let tall = |row: f32, a: usize, b: usize| m.items[a..b].iter().map(|i| if i.is_some() { row } else { sep }).sum::<f32>();
+        let high = |row: f32| head + tall(row, 0, split).max(tall(row, split, n)) + 2.0 * pad;
+        // In a low window the rows move closer together.
+        let row = if high(row) > h - p.px(16.0) { (row * (h - p.px(16.0)) / high(row)).floor().max(p.px(18.0)) } else { row };
+        let mh = high(row);
+        let x = m.at.0.min(w - mw * cols - p.px(8.0)).max(p.px(8.0)).round();
         let y = (if m.up { m.at.1 - mh } else { m.at.1 }).min(h - mh - p.px(8.0)).max(p.px(8.0)).round();
         p.alpha = 1.0;
         p.ui.floor = p.ui.list.len();
-        let r = Rect::new(x, y, mw, mh);
+        let r = Rect::new(x, y, mw * cols, mh);
         p.panel(r, 8.0);
+        if cols > 1.0 { p.line_v(x + mw, y + pad * 2.0, mh - pad * 4.0); }
         if head > 0.0 { self.paint_spot_head(p, Rect::new(x, y + pad, mw, row)); p.line_h(x + pad, y + pad + row + sep / 2.0, mw - 2.0 * pad); }
-        let mut y = y + pad + head;
-        for i in &self.menu.as_ref().unwrap().items {
+        let (mut x, first) = (x, y + pad + head);
+        let mut y = first;
+        for (k, i) in self.menu.as_ref().unwrap().items.iter().enumerate() {
+            if k == split { x += mw; y = first; if i.is_none() { continue; } }
             let Some(i) = i else { p.line_h(x + pad, y + sep / 2.0, mw - 2.0 * pad); y += sep; continue };
             let b = Rect::new(x + pad, y, mw - 2.0 * pad, row);
             let s = p.add(Widget { r: b, act: i.act.clone(), role: Role::Menu, name: i.label.clone(), key: i.key, enabled: i.enabled, tip: false, on: false, value: 0.0 });
@@ -1132,19 +1207,20 @@ impl App {
             if !i.enabled { c[3] = 0.36; }
             let t = Rect::new(b.x + p.px(8.0) + tick, b.y, b.w - p.px(16.0) - tick, b.h);
             if i.on { p.icon(Rect::new(b.x + p.px(4.0), b.y, p.px(20.0), b.h), icon::CHECK, 12.0, c); }
-            p.text(t, &i.label, Font::Text, c, Align::Left);
+            let kw = if i.key.is_empty() { 0.0 } else { p.measure(i.key, Font::Small) + p.px(12.0) };
+            p.text(Rect::new(t.x, t.y, t.w - kw, t.h), &i.label, Font::Text, c, Align::Left);
             p.text(t, i.key, Font::Small, q, Align::Right);
             y += row;
         }
     }
-    fn paint_question(&mut self, p: &mut Painter, w: f32, h: f32, f: &Path) {
-        let name = f.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+    fn paint_question(&mut self, p: &mut Painter, w: f32, h: f32, f: &[PathBuf]) {
+        let name = f[0].file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
         p.alpha = 1.0;
         p.fill(Rect::new(0.0, 0.0, w, h), 0.0, [0.0, 0.0, 0.0, 0.4]);
         p.ui.floor = p.ui.list.len();
         let bw = p.px(400.0).min(w - p.px(32.0));
         let inner = bw - p.px(48.0);
-        let sub = format!("This drive has no recycle bin. {name} cannot be brought back.");
+        let sub = if f.len() == 1 { format!("This drive has no recycle bin. {name} cannot be brought back.") } else { format!("This drive has no recycle bin. {} files cannot be brought back.", f.len()) };
         let sh = p.measure_in(&sub, Font::Text, inner).1;
         let bh = p.px(24.0 + 28.0 + 8.0 + 24.0 + 36.0 + 24.0) + sh;
         let r = Rect::new(((w - bw) / 2.0).round(), ((h - bh) / 2.0).round(), bw, bh);
@@ -1196,17 +1272,16 @@ impl App {
             Act::Full100 => self.view.zoom_to(1.0, c),
             Act::ZoomToggle => if self.view.fitted && self.view.fit_zoom() < 1.0 { self.view.zoom_to(1.0, c) } else { let z = self.view.fit_zoom(); self.view.zoom_to(z, c) },
             Act::Rotate(right) => self.rotate(right),
-            Act::Delete => self.delete(),
-            Act::Undo => if let Some((from, to)) = self.undo.pop() {
-                self.toast = None;
-                let (i, w) = (self.inbox.clone(), self.wake);
-                shellops::on_shell_thread(move || { let r = shellops::restore(&from, &to); App::send(&i, w, Msg::Restored(to, r)); });
-            },
-            Act::DeleteForever => if let Some(p) = self.ask_delete.take() {
-                let (i, w) = (self.inbox.clone(), self.wake);
-                shellops::on_shell_thread(move || { let e = std::fs::remove_file(&p).err().map(|e| e.to_string()); App::send(&i, w, Msg::Erased(p, e)); });
-            },
-            Act::CloseDialog => self.ask_delete = None,
+            Act::Delete => { let v = self.targets(); self.delete_these(v); }
+            Act::Undo => self.take_back(),
+            Act::DeleteForever => if let Some(v) = self.ask_delete.take() { self.batch(batch::Job::Erase, v); },
+            Act::CloseDialog => { self.end_question(); }
+            Act::Grid | Act::Cell(_) | Act::Pick(_) | Act::PickAll | Act::GridSize(_) => self.grid_act(a),
+            Act::MoveTo(_) | Act::CopyTo(_) | Act::CopyFiles | Act::Rename | Act::NameOk | Act::Convert | Act::ConvKind(_) | Act::ConvSide(_) | Act::ConvSub(_) | Act::ConvStrip | Act::ConvGo => self.file_act(a),
+            Act::ReadText => self.read_text(),
+            Act::Map => self.show_map(),
+            Act::CheckUpdate => self.check_update(),
+            Act::GetUpdate => shellops::open_url("https://github.com/Anomo1/clearpane/releases/latest"),
             Act::Fullscreen => self.fullscreen(),
             Act::Minimize => unsafe { let _ = ShowWindow(self.hwnd, SW_MINIMIZE); },
             Act::Maximize => unsafe { let _ = ShowWindow(self.hwnd, if IsZoomed(self.hwnd).as_bool() { SW_RESTORE } else { SW_MAXIMIZE }); },
@@ -1216,16 +1291,22 @@ impl App {
                 self.ui_more = true;
                 self.spot = None;
                 let r = self.ui.find(&Act::More).map(|w| w.r).unwrap_or_default();
-                let mut items = vec![mi("Open", "Ctrl+O", Act::Open), mi("Save a copy", "Ctrl+S", Act::SaveCopy), None, mi("Copy image", "Ctrl+C", Act::CopyImage), mi("Copy path", "", Act::CopyPath), mi("Show in folder", "", Act::ShowInFolder)];
+                let mut items = vec![mi("Open", "Ctrl+O", Act::Open), mi("New window", "Ctrl+N", Act::NewWindow), mi("Save a copy", "Ctrl+S", Act::SaveCopy), None];
+                items.extend(self.file_items());
+                items.extend([None, mi("Copy image", "Ctrl+C", Act::CopyImage), mi("Copy path", "", Act::CopyPath), mi("Show in folder", "", Act::ShowInFolder)]);
                 let whole = self.shown_doc().is_some_and(|d| d.w * d.h <= 200_000_000);
                 if self.playing().is_none() { items.extend([None, mi("Print", "Ctrl+P", Act::Print), mi("Set as wallpaper", "", Act::Wallpaper)]); }
-                items.extend([None, mi("Slideshow", "F5", Act::Slideshow), mi("Film strip", "T", Act::Strip), mi("Settings", "Ctrl+,", Act::Settings)]);
-                for i in items.iter_mut().flatten() { match i.act { Act::Print | Act::Wallpaper => i.enabled = whole, Act::SaveCopy => i.enabled = self.shown == self.cur && self.shown_item().is_some_and(|i| i.err.is_none()), Act::Slideshow => i.enabled = self.list.len() > 1, Act::Strip => { i.on = self.panels.strip; i.enabled = self.list.len() > 1 } _ => {} } }
+                let split = items.len();
+                items.extend([mi("Overview", "G", Act::Grid), mi("Film strip", "T", Act::Strip), mi("Slideshow", "F5", Act::Slideshow), mi("Compare side by side", "C", Act::Compare), None, mi("Keep zoom for the next photo", "L", Act::KeepView), mi("Always on top", "Ctrl+T", Act::OnTop), mi("With subfolders", "", Act::Subfolders), mi("Order", "", Act::OrderMenu)]);
+                items.extend([None, mi("Settings", "Ctrl+,", Act::Settings)]);
+                for i in items.iter_mut().flatten() { match i.act { Act::Print | Act::Wallpaper => i.enabled = whole, Act::SaveCopy => i.enabled = self.shown == self.cur && self.shown_item().is_some_and(|i| i.err.is_none()), Act::Slideshow => i.enabled = self.list.len() > 1, Act::Compare => { i.on = self.linked; i.enabled = self.cur.is_some(); } Act::KeepView => i.on = self.set.keep_view, Act::OnTop => i.on = self.on_top, Act::Subfolders => { i.on = matches!(self.from, folder::From::Tree(_)); i.enabled = self.cur.is_some(); } Act::Strip => { i.on = self.panels.strip; i.enabled = self.list.len() > 1 } _ => {} } }
                 if self.shown_item().is_none_or(|i| i.opened.is_none()) && !self.on_video() { for i in items.iter_mut().flatten() { if i.act == Act::CopyImage { i.enabled = false; } } }
                 self.open_menu((r.x, r.y - self.px(8.0)), true, items);
+                if let Some(m) = &mut self.menu { m.split = split; }
             }
             Act::Open => self.pick_file(),
-            Act::CopyPath => if let Some(p) = &self.cur { let s = p.to_string_lossy().into_owned(); self.copy_text(&s, "Path copied"); },
+            Act::NewWindow | Act::CellWindow(_) | Act::Compare | Act::KeepView | Act::OnTop | Act::Subfolders | Act::OrderMenu | Act::Order(_) | Act::SetOne(_) | Act::Paste => self.list_act(a),
+            Act::CopyPath => if let Some(p) = self.targets().first() { let s = p.to_string_lossy().into_owned(); self.copy_text(&s, "Path copied"); },
             Act::CopyPosition => self.copy_position(),
             Act::CopyColor => self.copy_color(),
             Act::WhatIs => self.what_is(),
@@ -1233,10 +1314,10 @@ impl App {
             Act::CopyImage => if self.on_video() { self.copy_frame() } else { self.copy_image() },
             Act::Play | Act::Skip(_) | Act::Frame(_) | Act::Mute | Act::Speed(_) | Act::SpeedMenu | Act::TrackMenu | Act::Track(..) | Act::StartOver => self.media_act(a),
             Act::Seek | Act::Volume | Act::PlayIs(_) => {}
-            Act::ShowInFolder => if let Some(p) = &self.cur { shellops::show_in_folder(p); },
+            Act::ShowInFolder => if let Some(p) = self.targets().first() { shellops::show_in_folder(p); },
             Act::OpenWith => if let Some(p) = &self.cur { shellops::open_with(p, self.hwnd); },
             Act::Feel(i) => { self.set.feel = i; self.apply_settings(); }
-            Act::FeelKeep => { self.feel_test = false; self.set.save(); self.say("Saved. You can change it in Settings.", None, 4.0); }
+            Act::FeelKeep => { self.feel_test = false; self.keep_settings(); self.say("Saved. You can change it in Settings.", None, 4.0); }
             Act::Info => { self.sky.open = false; self.panels.info ^= true; self.set.info = self.panels.info; self.save_settings_at = self.now() + 0.5; }
             Act::Strip => { self.panels.strip ^= true; self.set.strip = self.panels.strip; self.save_settings_at = self.now() + 0.5; }
             Act::Go(i) => { let d = i as isize - self.idx as isize; self.go(d); }
@@ -1245,14 +1326,14 @@ impl App {
             Act::Print => self.print(),
             Act::Wallpaper => self.wallpaper(),
             Act::Settings => self.open_settings(),
-            Act::CloseSettings | Act::SetTheme(_) | Act::SetWheel(_) | Act::SetSave(_) | Act::Flip(_) | Act::ClearCache | Act::CachePlace | Act::MakeDefault | Act::Licences => self.set_act(a),
+            Act::SlideSecs(_) | Act::SlideMixed | Act::CloseSettings | Act::SetLang(_) | Act::SetTheme(_) | Act::SetWheel(_) | Act::SetSave(_) | Act::Flip(_) | Act::ClearCache | Act::CachePlace | Act::MakeDefault | Act::Licences => self.set_act(a),
             Act::SetZoom | Act::SetCache | Act::SetQuality => {}
             Act::Edit => self.start_edit(),
             Act::CutStart | Act::CutEnd | Act::CutSplit | Act::CutDrop | Act::CutPitch | Act::CutMute | Act::CutLevel | Act::CutOut(_) | Act::CutFast(_) | Act::CutSize(_) => self.film_act(a),
             Act::StopSave(i) => self.stop_saving(i),
             Act::ShowSaved => { self.toast = None; if let Some(p) = self.saved_at.take() { self.open(p, None); } }
             Act::EditAgain => self.edit_again(),
-            Act::CutEdge(_) | Act::CutSpeed | Act::CutVolume | Act::CutFadeIn | Act::CutFadeOut | Act::EdCompare | Act::EdAngle | Act::EdSlide(_) | Act::EdTilt(_) | Act::EdStrength | Act::EdThick | Act::EdBrush | Act::EdFrame | Act::EdCurve | Act::EdMark | Act::EdFix | Act::EdText | Act::Nothing => {}
+            Act::CutEdge(_) | Act::CutSpeed | Act::CutVolume | Act::CutFadeIn | Act::CutFadeOut | Act::EdCompare | Act::EdAngle | Act::EdSlide(_) | Act::EdTilt(_) | Act::EdStrength | Act::EdThick | Act::EdBrush | Act::EdFrame | Act::EdCurve | Act::EdMark | Act::EdFix | Act::EdText | Act::NameField | Act::Nothing => {}
             Act::EdTool(_) | Act::EdCancel | Act::EdKeep | Act::EdDiscard | Act::EdSave | Act::EdSaveMenu | Act::EdStrip | Act::EdReplace | Act::EdStop | Act::EdUndo | Act::EdRedo | Act::EdReset | Act::EdRatio(_) | Act::EdTurn(_) | Act::EdFlip(_) | Act::EdFill(_) | Act::EdAuto(_) | Act::EdMore | Act::EdChannel(_) | Act::Field(_) | Act::EdLook(_) | Act::EdKind(_) | Act::EdInk(_) | Act::EdErase | Act::EdCure(_) | Act::EdSource | Act::EdPercent(_) | Act::EdUnder(_) => self.ed_act(a),
         }
     }
@@ -1278,7 +1359,7 @@ impl App {
         use windows::Win32::UI::Controls::Dialogs::*;
         let mut buf = [0u16; 2048];
         let ext = cp_core::decode::IMAGE_EXT.iter().chain(cp_core::decode::VIDEO_EXT).chain(cp_core::decode::AUDIO_EXT).map(|e| format!("*.{e}")).collect::<Vec<_>>().join(";");
-        let filter: Vec<u16> = format!("Photos, videos and sound\0{ext}\0All files\0*.*\0\0").encode_utf16().collect();
+        let filter: Vec<u16> = format!("{}\0{ext}\0{}\0*.*\0\0", tr("Photos, videos and sound"), tr("All files")).encode_utf16().collect();
         let dir = self.cur.as_ref().and_then(|p| p.parent()).map(HSTRING::from).unwrap_or_default();
         let mut o = OPENFILENAMEW { lStructSize: size_of::<OPENFILENAMEW>() as u32, hwndOwner: self.hwnd, lpstrFilter: windows::core::PCWSTR(filter.as_ptr()), lpstrFile: windows::core::PWSTR(buf.as_mut_ptr()), nMaxFile: 2048, lpstrInitialDir: windows::core::PCWSTR(dir.as_ptr()), Flags: OFN_FILEMUSTEXIST | OFN_EXPLORER | OFN_NOCHANGEDIR, ..Default::default() };
         if unsafe { GetOpenFileNameW(&mut o) }.as_bool() { let n = buf.iter().position(|c| *c == 0).unwrap_or(0); self.open(PathBuf::from(String::from_utf16_lossy(&buf[..n])), None); }
@@ -1335,6 +1416,8 @@ impl App {
                 unsafe { let _ = TrackMouseEvent(&mut TRACKMOUSEEVENT { cbSize: size_of::<TRACKMOUSEEVENT>() as u32, dwFlags: TME_LEAVE, hwndTrack: self.hwnd, dwHoverTime: 0 }); }
                 if let Some(a) = self.ui.down.clone().filter(slides) { self.mouse = p; self.last_move = now; if let Some(r) = self.ui.find(&a).map(|w| w.r) { self.slid(&a, ((p.0 - r.x as f64) / r.w as f64).clamp(0.0, 1.0), false); } return self.done(); }
                 if self.ui.down == Some(Act::EdCurve) { self.mouse = p; self.ed_curve(p, false, false); return self.done(); }
+                if self.ui.down == Some(Act::NameField) { self.mouse = p; if let Some(n) = &mut self.naming { n.e.mouse(p.0 as f32, p.1 as f32, false, false, false); n.e.touched = now; } return self.done(); }
+                if let (Some(Act::Cell(i)), Some(q)) = (self.ui.down.clone(), self.pressed_at) { if (p.0 - q.0).hypot(p.1 - q.1) > self.px(6.0) as f64 { self.drag_out(i); return self.done(); } }
                 if matches!(self.ui.down, Some(Act::CutEdge(_))) { self.mouse = p; self.edge_move(p); return self.done(); }
                 if self.ed_move(p) { self.mouse = p; return self.done(); }
                 self.media_moved(p);
@@ -1346,7 +1429,8 @@ impl App {
                 unsafe { let _ = ScreenToClient(self.hwnd, &mut p); }
                 let (d, at) = ((wp.0 >> 16) as i16 as f64, (p.x as f64, p.y as f64));
                 let ctrl = wp.0 & 8 != 0;
-                if self.menu.is_some() || self.ask_delete.is_some() { return Some(LRESULT(0)); }
+                if self.menu.is_some() || self.asking() { return Some(LRESULT(0)); }
+                if !self.panels.settings && self.grid_wheel(d, ctrl) { return self.done(); }
                 if self.ed_wheel(d, at) || self.panel_wheel(d, at) { return self.done(); }
                 if self.media_wheel(d, at, ctrl, msg == WM_MOUSEHWHEEL) { return self.done(); }
                 if self.shown_doc().is_none() && !self.on_video() { return Some(LRESULT(0)); }
@@ -1368,6 +1452,8 @@ impl App {
                     if let Some(f) = self.editor.as_mut().and_then(|e| e.field.as_mut()) { if f.act == w.act { f.mouse(q.0 as f32, q.1 as f32, true, msg == WM_LBUTTONDBLCLK, false); f.touched = now; return self.done(); } }
                     if !matches!(w.act, Act::EdInk(_) | Act::EdThick) || self.editor.as_ref().is_none_or(|e| !e.typing()) { self.close_field(true); }
                     if w.enabled { self.ui.down = Some(w.act.clone()); }
+                    self.pressed_at = Some(p);
+                    if w.act == Act::NameField { if let Some(n) = &mut self.naming { n.e.mouse(p.0 as f32, p.1 as f32, true, msg == WM_LBUTTONDBLCLK, false); n.e.touched = now; } return self.done(); }
                     if w.enabled && w.act == Act::EdCompare { self.ed_compare(); }
                     if w.act == Act::EdCurve { self.ed_curve(p, true, false); return self.done(); }
                     if let Act::CutEdge(i) = w.act { self.edge_down(i); return self.done(); }
@@ -1375,8 +1461,9 @@ impl App {
                     if w.role == Role::Slider { self.slid(&w.act, ((p.0 - w.r.x as f64) / w.r.w as f64).clamp(0.0, 1.0), false); }
                     return self.done();
                 }
-                if self.menu.take().is_some() || self.ask_delete.is_some() { return self.done(); }
+                if self.menu.take().is_some() || self.asking() { return self.done(); }
                 if std::mem::take(&mut self.panels.settings) || self.editor.as_ref().is_some_and(|e| e.asking) { return self.done(); }
+                if self.grid_on() { return self.done(); }
                 if self.ed_down(p, msg == WM_LBUTTONDBLCLK) { return self.done(); }
                 if self.playing().is_some() { self.media_down(p, msg == WM_LBUTTONDBLCLK); return self.done(); }
                 if msg == WM_LBUTTONDBLCLK && self.shown_doc().is_some() {
@@ -1405,11 +1492,11 @@ impl App {
             WM_MBUTTONDOWN => { let p = xy(); self.pointer(p, now); if self.ui.at(p).is_none() && self.shown_doc().is_some() { unsafe { SetCapture(self.hwnd); } self.view.drag_start(p); } }
             WM_MBUTTONUP => { if self.view.dragging() { unsafe { let _ = ReleaseCapture(); } self.view.drag_end(now); } }
             WM_RBUTTONDOWN => { let p = xy(); self.pointer(p, now); self.menu = None; }
-            WM_RBUTTONUP => { let p = xy(); if self.ui.at(p).is_none_or(|w| w.act == Act::Seek && self.on_audio()) && !self.view.dragging() { self.spot_menu(p); } }
+            WM_RBUTTONUP => { let p = xy(); if self.ui.at(p).is_none_or(|w| w.act == Act::Seek && self.on_audio() || matches!(w.act, Act::Cell(_) | Act::Pick(_))) && !self.view.dragging() { self.spot_menu(p); } }
             // Shift+F10 and the menu key: the middle of the window.
             WM_CONTEXTMENU => if lp.0 == -1 { let c = self.view.center(); self.spot_menu(c); },
             WM_CAPTURECHANGED => { self.ed_up(); if self.view.dragging() { self.view.drag_end(now + 1.0); } self.ui.down = None; self.dirty = true; return None; }
-            WM_CHAR => { if self.ed_char(wp.0 as u16) { return self.done(); } return None; }
+            WM_CHAR => { if self.name_char(wp.0 as u16) { return self.done(); } if self.ed_char(wp.0 as u16) { return self.done(); } return None; }
             WM_KEYUP => { self.ed_key_up(VIRTUAL_KEY(wp.0 as u16)); return None; }
             WM_SETCURSOR if (lp.0 & 0xffff) as u32 == HTCLIENT => { if matches!(self.ui.hot, Some(Act::SkyGo(_))) { unsafe { if let Ok(c) = LoadCursorW(None, IDC_HAND) { SetCursor(Some(c)); return Some(LRESULT(1)); } } } if let Some(c) = self.ed_cursor() { unsafe { if let Ok(c) = LoadCursorW(None, c) { SetCursor(Some(c)); return Some(LRESULT(1)); } } } return None; }
             WM_KEYDOWN | WM_SYSKEYDOWN => return self.key(wp.0 as u16, lp),
@@ -1432,11 +1519,16 @@ impl App {
             WM_DROPFILES => unsafe {
                 use windows::Win32::UI::Shell::*;
                 let d = HDROP(wp.0 as _);
-                let mut b = [0u16; 4096];
-                let n = DragQueryFileW(d, 0, Some(&mut b)) as usize;
+                let mut v = vec![];
+                for i in 0..DragQueryFileW(d, u32::MAX, None) { let mut b = vec![0u16; DragQueryFileW(d, i, None) as usize + 1]; let n = DragQueryFileW(d, i, Some(&mut b)) as usize; if n > 0 { v.push(PathBuf::from(String::from_utf16_lossy(&b[..n]))); } }
                 DragFinish(d);
-                if n > 0 { self.open(PathBuf::from(String::from_utf16_lossy(&b[..n])), None); }
+                // What came from this very window is here already.
+                if now - self.dragged > 0.6 { self.open_these(v); }
             },
+            // The two thumb buttons of a mouse, like in a browser.
+            WM_XBUTTONUP => { let back = (wp.0 >> 16) & 1 != 0; if !self.editing() && !self.grid_on() && self.menu.is_none() && !self.asking() && !self.panels.settings { self.run(if back { Act::Prev } else { Act::Next }); } return Some(LRESULT(1)); }
+            WM_COPYDATA => { let r = unsafe { crate::win::asked(lp) }.is_some_and(|(k, t)| self.answer(k, PathBuf::from(t))); self.dirty = true; return Some(LRESULT(r as isize)); }
+            m if m == crate::win::note() => { if let Some(n) = crate::win::Note::read(wp.0, lp.0) { self.noted(n); } }
             WM_PAINT => unsafe { let _ = ValidateRect(Some(self.hwnd), None); self.dirty = true; },
             WM_ERASEBKGND => return Some(LRESULT(1)),
             _ => return None,
@@ -1456,22 +1548,25 @@ impl App {
         self.dirty = true;
     }
 
+    /// Ctrl and Shift
+    fn held(&self) -> (bool, bool) { let held = |v: VIRTUAL_KEY| unsafe { GetKeyState(v.0 as i32) } < 0; self.mods.unwrap_or_else(|| (held(VK_CONTROL), held(VK_SHIFT))) }
     fn key(&mut self, k: u16, lp: LPARAM) -> Option<LRESULT> {
-        let held = |v: VIRTUAL_KEY| unsafe { GetKeyState(v.0 as i32) } < 0;
-        let (ctrl, shift) = self.mods.unwrap_or_else(|| (held(VK_CONTROL), held(VK_SHIFT)));
-        let alt = held(VK_MENU);
-        if alt { return None; }
+        let (ctrl, shift) = self.held();
+        if unsafe { GetKeyState(VK_MENU.0 as i32) } < 0 { return None; }
         let repeat = lp.0 & (1 << 30) != 0;
         let v = VIRTUAL_KEY(k);
-        let open = self.menu.is_some() || self.ask_delete.is_some() || self.panels.settings || self.editor.as_ref().is_some_and(|e| e.asking);
+        let open = self.menu.is_some() || self.asking() || self.panels.settings || self.editor.as_ref().is_some_and(|e| e.asking);
+        if self.menu.is_none() && self.name_key(v, ctrl, shift) { return self.done(); }
         if self.ed_key(v, ctrl, shift, repeat) { return self.done(); }
         // Menus and questions take the keyboard.
         if v == VK_TAB || (open && matches!(v, VK_DOWN | VK_UP)) { self.ui.step(if v == VK_TAB { shift } else { v == VK_UP }); return self.done(); }
         if matches!(v, VK_RETURN | VK_SPACE) && self.ui.ring { if let Some(f) = self.ui.focus.clone() { if !repeat { self.press(f); } return self.done(); } }
+        if !open && self.grid_key(v, ctrl, shift, repeat) { return self.done(); }
         if v == VK_ESCAPE {
-            if self.menu.take().is_some() || self.ask_delete.take().is_some() || std::mem::take(&mut self.panels.settings) || self.editor.as_mut().is_some_and(|e| std::mem::take(&mut e.asking)) { self.ui.ring = false; self.ui.focus = None; }
+            if self.menu.take().is_some() || self.end_question() || std::mem::take(&mut self.panels.settings) || self.editor.as_mut().is_some_and(|e| std::mem::take(&mut e.asking)) { self.ui.ring = false; self.ui.focus = None; }
             else if self.panels.show_at.take().is_some() { self.loop_again(); if self.full.is_some() { self.fullscreen(); } }
             else if self.ui.ring { self.ui.ring = false; self.ui.focus = None; }
+            else if self.grid_back.is_some() && !self.editing() && !repeat { self.open_grid(); }
             else if self.full.is_some() { self.fullscreen(); } else { self.close(); }
             return self.done();
         }
@@ -1491,6 +1586,10 @@ impl App {
             (_, VK_0 | VK_NUMPAD0) => Act::Fit,
             (_, VK_1 | VK_NUMPAD1) => Act::Full100,
             (true, VK_O) => Act::Open,
+            (true, VK_N) if !repeat => Act::NewWindow,
+            (true, VK_T) if !repeat => Act::OnTop,
+            (true, VK_V) if !repeat => Act::Paste,
+            (true, VK_W) if !repeat => Act::Close,
             (true, VK_S) if !repeat => Act::SaveCopy,
             (true, VK_P) if !repeat => { if self.shown_doc().is_none_or(|d| d.w * d.h > 200_000_000) { return self.done(); } Act::Print }
             (true, VK_OEM_COMMA) => Act::Settings,
@@ -1505,7 +1604,13 @@ impl App {
             (_, VK_W) if self.has_sky() => { self.spot = self.spot_at(self.mouse); Act::WhatIs }
             (_, VK_E) => Act::Edit,
             (_, VK_T) => Act::Strip,
+            (_, VK_C) => Act::Compare,
+            (_, VK_L) => Act::KeepView,
             (_, VK_F5) => Act::Slideshow,
+            (_, VK_G) => Act::Grid,
+            (_, VK_F2) => Act::Rename,
+            (_, VK_F7) => Act::MoveTo(shift),
+            (_, VK_F8) => Act::CopyTo(shift),
             _ => return None,
         };
         self.run(a);
@@ -1522,18 +1627,24 @@ impl App {
                 // open <start time in QPC units or 0> <path>
                 let (t, p) = arg.split_once(' ').unwrap_or(("0", arg));
                 let t = t.parse::<f64>().ok().filter(|t| *t > 0.0).map(|t| t / self.freq);
-                self.open(PathBuf::from(p), t);
+                self.arrive(PathBuf::from(p), t);
                 "ok".into()
             }
             "show" => { self.show(); "ok".into() }
             "feeltest" => { self.start_feel_test(); "ok".into() }
-            "quit" => { self.quit = true; "ok".into() }
+            "quit" => { crate::win::post(&crate::win::others(self.hwnd), crate::win::Note::Quit); self.quit = true; "ok".into() }
+            "release" => if self.visible && self.owner { self.owner = false; std::thread::spawn(ipc::release); "ok".into() } else { "no".into() },
             // The rest is only there for tests.
             _ if !test => "error unknown".into(),
             "hide" => { self.hide(); "ok".into() }
             "hwnd" => format!("{}", self.hwnd.0 as usize),
+            "windows" => serde_json::json!({ "owner": self.owner, "linked": self.linked, "top": self.on_top, "second": self.second, "pid": std::process::id(), "others": crate::win::others(self.hwnd).iter().map(|h| h.0 as usize).collect::<Vec<_>>(), "list": self.list, "stand": self.view.stand() }).to_string(),
+            "grid" => self.grid_json().to_string(),
+            "cut" => { let v = crate::lang::cuts(); serde_json::json!(v).to_string() }
+            "carry" => { let (k, d) = arg.split_once(' ').unwrap_or_default(); let v = self.targets(); self.carry(k == "copy", v, d.into()); "ok".into() }
+            "drop" => { self.open_these(arg.split('|').map(PathBuf::from).collect()); "ok".into() }
             "feel" => { self.set.feel = match arg { "B" => 1, "C" => 2, _ => 0 }; self.apply_settings(); "ok".into() }
-            "set" => { let (k, v) = arg.split_once(' ').unwrap_or((arg, "")); let mut j = serde_json::to_value(&self.set).unwrap(); j[k] = serde_json::from_str(v).unwrap_or(v.into()); match serde_json::from_value(j) { Ok(s) => { self.set = s; self.theme_changed(); "ok".into() } Err(e) => format!("error {e}") } }
+            "set" => { let (k, v) = arg.split_once(' ').unwrap_or((arg, "")); let mut j = serde_json::to_value(&self.set).unwrap(); j[k] = serde_json::from_str(v).unwrap_or(v.into()); match serde_json::from_value(j) { Ok(s) => { self.set = s; self.set.save(&mut self.base); self.theme_changed(); "ok".into() } Err(e) => format!("error {e}") } }
             "larger" => { self.larger = arg.parse().unwrap_or(1.0); self.scale = self.dpi * self.larger; self.fonts = None; self.dirty = true; "ok".into() }
             "focus" => self.ui.focus.as_ref().and_then(|f| self.ui.find(f)).map(|w| w.name.clone()).unwrap_or_default(),
             "edit" => self.ed_json().to_string(),

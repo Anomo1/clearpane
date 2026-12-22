@@ -16,7 +16,8 @@ impl App {
     }
     /// Beside the picture there is only the general part.
     pub(super) fn spot_menu(&mut self, p: (f64, f64)) {
-        if self.ask_delete.is_some() || self.panels.settings || self.editing() { return; }
+        if self.asking() || self.panels.settings || self.editing() { return; }
+        if self.grid_on() { return self.grid_menu(p); }
         self.spot = self.spot_at(p);
         let mut items = vec![];
         self.media_spot = self.media_position(p);
@@ -32,7 +33,10 @@ impl App {
             let mut c = mi(if self.on_video() { "Copy this frame" } else { "Copy image" }, "Ctrl+C", Act::CopyImage);
             if let Some(c) = &mut c { c.enabled = self.shown_doc().is_some() || self.on_video(); }
             if !self.on_audio() { items.push(c); }
+            if self.shown_doc().is_some() { items.push(mi("Copy the text in it", "", Act::ReadText)); }
             items.push(mi("Show in folder", "", Act::ShowInFolder));
+            items.push(None);
+            items.extend(self.file_items());
         }
         self.open_menu((p.0 as f32, p.1 as f32), false, items);
     }

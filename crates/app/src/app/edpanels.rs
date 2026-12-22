@@ -38,14 +38,16 @@ impl App {
         for i in 0..=LOOKS.len() {
             let c = Rect::new(x + (i % 3) as f32 * (side + gap), y + (i / 3) as f32 * (side + p.px(28.0)), side, side);
             let name = if i == 0 { "None" } else { LOOKS[i - 1].name };
+            // "Clear" and "Film" mean something else elsewhere.
+            let shown = tr(&format!("look {name}")).trim_start_matches("look ").to_string();
             let on = now as usize == i;
-            let s = p.add(Widget { r: Rect::new(c.x, c.y, side, side + p.px(22.0)), act: Act::EdLook(i as u8), role: Role::Toggle, name: format!("Filter {name}"), key: "", enabled: true, tip: false, on, value: 0.0 });
+            let s = p.add(Widget { r: Rect::new(c.x, c.y, side, side + p.px(22.0)), act: Act::EdLook(i as u8), role: Role::Toggle, name: format!("Filter {shown}"), key: "", enabled: true, tip: false, on, value: 0.0 });
             p.fill(c, p.px(4.0), p.t.canvas);
             if let Some((b, t)) = e.looks.as_mut().and_then(|l| l.2.get_mut(i)) { let n = (b.len() / 4).isqrt(); if t.is_none() { *t = p.bitmap_raw(b, n, n).ok(); } if let Some(t) = t { p.photo_fast(c, t); } }
             let b = p.px(2.0);
             if on { p.stroke(c.inset(-b), p.px(4.0), b, p.t.accent); } else if s.hot { p.stroke(c.inset(-b / 2.0), p.px(4.0), p.px(1.0).max(1.0), p.t.quiet); }
             p.focus_ring(c.inset(-p.px(3.0)), 6.0, s);
-            p.text(Rect::new(c.x, c.bottom() + p.px(3.0), side, p.px(18.0)), name, Font::Small, if on { p.t.text } else { p.t.quiet }, Align::Center);
+            p.plain(Rect::new(c.x, c.bottom() + p.px(3.0), side, p.px(18.0)), &shown, Font::Small, if on { p.t.text } else { p.t.quiet }, Align::Center, false);
         }
         y += (LOOKS.len() / 3 + 1) as f32 * (side + p.px(28.0)) + p.px(4.0);
         if now > 0 { y = named(p, x, y, w, "Strength", &format!("{strength:.0}"), Act::EdStrength, strength / 100.0); }

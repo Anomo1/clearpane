@@ -451,7 +451,7 @@ impl App {
             let kinds = self.film_kinds();
             let Some(p) = self.editor.as_ref().map(|e| e.path.clone()) else { return };
             let name = format!("{} edited.{}", p.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default(), kinds[0]);
-            let (i, w, h, dir) = (self.inbox.clone(), self.wake, self.hwnd.0 as usize, p.parent().map(|d| d.to_path_buf()));
+            let (i, w, h, dir) = (self.inbox.clone(), self.wake, self.hwnd.0 as usize, self.home(&p));
             let own = self.editor.as_ref().map(|e| e.path.clone());
         shellops::on_shell_thread(move || if let Some(t) = shellops::pick_save(HWND(h as _), dir.as_deref(), &name, &kinds) { App::send(&i, w, Msg::EditTo(true_name(t, own))); });
             return;
@@ -466,7 +466,7 @@ impl App {
         kinds.dedup();
         if e.recipe.under > 0.0 { kinds = vec!["jpg".into()]; }
         let name = format!("{} edited.{}", p.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default(), kinds[0]);
-        let (i, w, h, dir) = (self.inbox.clone(), self.wake, self.hwnd.0 as usize, p.parent().map(|d| d.to_path_buf()));
+        let (i, w, h, dir) = (self.inbox.clone(), self.wake, self.hwnd.0 as usize, self.home(&p));
         let own = self.editor.as_ref().map(|e| e.path.clone());
         shellops::on_shell_thread(move || if let Some(t) = shellops::pick_save(HWND(h as _), dir.as_deref(), &name, &kinds) { App::send(&i, w, Msg::EditTo(true_name(t, own))); });
     }
@@ -668,11 +668,13 @@ impl App {
         for (i, (t, code, name)) in tools.iter().enumerate() {
             let b = Rect::new((tx + i as f32 * tw).round(), y, tw.floor(), th);
             let on = *t == tool;
-            let s = p.add(Widget { r: b, act: Act::EdTool(*t), role: Role::Toggle, name: (*name).into(), key: "", enabled: true, tip: false, on, value: 0.0 });
+            // Tabs are narrow and need the shortest word. The theme is called light too, which is another word in most languages.
+            let name = tr(&format!("tool {name}")).trim_start_matches("tool ").to_string();
+            let s = p.add(Widget { r: b, act: Act::EdTool(*t), role: Role::Toggle, name: name.clone(), key: "", enabled: true, tip: false, on, value: 0.0 });
             p.state(b, 4.0, s);
             let c = if on { p.t.text } else { p.t.quiet };
             p.icon(Rect::new(b.x, b.y + p.px(4.0), b.w, p.px(24.0)), *code, 18.0, c);
-            p.text(Rect::new(b.x - p.px(2.0), b.y + p.px(29.0), b.w + p.px(4.0), p.px(16.0)), name, Font::Small, c, Align::Center);
+            p.text(Rect::new(b.x - p.px(2.0), b.y + p.px(29.0), b.w + p.px(4.0), p.px(16.0)), &name, Font::Small, c, Align::Center);
             if on { p.fill(Rect::new(b.x + p.px(6.0), b.bottom(), b.w - p.px(12.0), p.px(2.0)), 0.0, p.t.accent); }
         }
         let top = y + th + p.px(8.0);

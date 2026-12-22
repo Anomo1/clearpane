@@ -1,4 +1,5 @@
 //! Tells Windows which files Clearpane can open, and takes all of that back again. Only for this user, never for the whole PC.
+use crate::lang::tr;
 use cp_core::decode::{AUDIO_EXT, IMAGE_EXT, VIDEO_EXT};
 use std::path::{Path, PathBuf};
 use windows::core::{w, Interface, Result, HSTRING, PCWSTR};
@@ -108,7 +109,8 @@ pub fn is_default() -> bool {
 pub fn uninstall() {
     use windows::Win32::UI::WindowsAndMessaging::*;
     let quiet = std::env::var_os("CLEARPANE_REG").is_some();
-    if !quiet && unsafe { MessageBoxW(None, w!("Remove Clearpane from this PC?\n\nYour photos, videos and music stay where they are."), w!("Clearpane"), MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2) } != IDYES { return; }
+    crate::lang::choose(&crate::settings::Settings::load().language);
+    if !quiet && unsafe { MessageBoxW(None, &windows::core::HSTRING::from(format!("{}\n\n{}", tr("Remove Clearpane from this PC?"), tr("Your photos, videos and music stay where they are."))), w!("Clearpane"), MB_YESNO | MB_ICONQUESTION | MB_DEFBUTTON2) } != IDYES { return; }
     crate::ipc::send("quit");
     unregister();
     if quiet { return; }

@@ -147,8 +147,7 @@ pub fn weight(p: &Path) -> Result<u64, OpenError> {
 }
 
 pub fn open(p: &Path) -> Result<Opened, OpenError> {
-    let f = FileSource::open(p)?;
-    if std::fs::metadata(p).is_ok_and(|m| m.is_dir()) { return Err(OpenError::Unsupported("Folder".into(), None)); }
+    let f = match FileSource::open(p) { Ok(f) => f, Err(_) if p.is_dir() => return Err(OpenError::Unsupported("Folder".into(), None)), Err(e) => return Err(e.into()) };
     let len = f.len();
     if len == 0 { return Err(OpenError::Damaged("The file is empty.".into())); }
     let head = f.read_vec(0, 8192)?;

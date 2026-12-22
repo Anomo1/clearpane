@@ -1,8 +1,8 @@
 # Clearpane
 
-**A fast, free photo, video and music viewer for Windows 11, with editors built in.** Open source (MIT).
+**A fast, free photo, video and music viewer for Windows 11, with editors built in.** Open source (MIT). In English, Español, Français, Deutsch, Nederlands, Português, 简体中文, 日本語 and Русский.
 
-Double click a photo and it is there. Arrow keys for the next one, scroll to zoom, drag to move. One Edit button to crop and fix photos, cut videos and trim songs. No account, no cloud, no ads.
+Double click a photo and it is there. Double click another and it gets its own window. Arrow keys for the next one, scroll to zoom, drag to move. One Edit button to crop and fix photos, cut videos and trim songs. No account, no cloud, no ads.
 
 **[Download ClearpaneSetup.exe](https://github.com/Anomo1/clearpane/releases/latest)** (Windows 11, 64-bit, 77 MB)
 
@@ -30,9 +30,15 @@ Also: about 300 kinds of photo, raw, video and music files in one app, video and
 
 **Photos, any kind, any size.** JPG, PNG, HEIC, AVIF, WebP, JPEG XL, camera raw, Photoshop, TIFF and more, recognised by what is in the file, not by its name. The controls fade away when you stop moving the mouse.
 
+**Every file in its own window.** Press C to put two photos side by side: they zoom and move together, so you can pick the sharper one. Prefer one window? That is a switch in Settings.
+
+![The overview: a folder of photos as large pictures in rows, three of them chosen, with buttons at the bottom to move, copy, rename, convert and delete them](docs/overview.jpg)
+
+**The whole folder at once** (press G). Choose a few or all, then rename, move, copy, convert, resize or delete them together. Ctrl+Z takes it back. ZIP files and comic books open the same way, without unpacking them first.
+
 ![The right click menu on a photo of a cat: the pixel position and its colour at the top, then Copy position, Copy colour, Copy image and Show in folder](docs/right-click.jpg)
 
-**Right click** copies the image, the exact pixel position or its colour, or shows the file in its folder.
+**Right click** copies the image, the text in it, the exact pixel position or its colour, or shows the file in its folder.
 
 ![The photo editor on a busy beach photo: the photo on the left, the Light panel on the right with sliders for exposure, contrast, highlights, shadows, whites, blacks, warmth, tint, saturation, vibrance and clarity](docs/photo-editor.jpg)
 
@@ -48,7 +54,18 @@ Also: about 300 kinds of photo, raw, video and music files in one app, video and
 
 ![The info panel next to a photo of a small white dog: size 5,755 by 3,836 pixels, 22 megapixels, 4.5 MB JPEG, camera Nikon D600, shutter 1/250 s, aperture f/1.8, ISO 1000, taken 2014-08-24, focal length 28 mm](docs/info.jpg)
 
-**Info** (press I): size, file, camera, shutter, aperture, ISO, date taken and folder.
+**Info** (press I): size, file, camera, shutter, aperture, ISO, date taken, folder, and the place on a map.
+
+### Keys worth knowing
+
+| Key | What it does | Key | What it does |
+|---|---|---|---|
+| G | All files of the folder | F2 | Rename |
+| C | Compare side by side | F7, F8 | Move, copy to a folder |
+| L | Keep zoom for the next photo | F5 | Slideshow |
+| E | Edit | F | Full screen |
+| R | Turn | Ctrl+T | Always on top |
+| Ctrl+V | Open what you copied | Ctrl+Z | Take back |
 
 ### Huge pictures
 
@@ -70,7 +87,10 @@ Pictures from NASA, ESA and many observatories carry sky coordinates. Right clic
 
 It installs for your user only, without administrator rights. `ClearpaneSetup.exe --quiet` installs without questions.
 
-**Private:** Clearpane sends nothing anywhere. The only network use is What is this? on space pictures, and only when you choose it: it sends the sky position you clicked, nothing else.
+**Private:** Clearpane never goes online by itself. Three things do when you click them:
+- **What is this?** on space pictures sends the sky position you clicked to astronomy catalogues.
+- **Show the place on a map** opens OpenStreetMap in your browser at the photo's position.
+- **Look for updates** asks GitHub for the newest version number.
 
 ## Building from source
 

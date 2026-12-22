@@ -5,6 +5,10 @@
 #[path = "../../app/src/ipc.rs"]
 #[allow(dead_code)]
 mod ipc;
+#[path = "../../app/src/lang.rs"]
+#[allow(dead_code)]
+mod lang;
+use lang::tr;
 use std::io::{Read, Seek, SeekFrom, Write};
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
@@ -76,7 +80,8 @@ fn install(quiet: bool) -> Result<(), String> {
     if let Err(x) = r { for p in &list { let _ = std::fs::remove_file(new(&p.name)); } return Err(x); }
     ipc::send("quit");
     for p in &list {
-        let mut left = 200;
+        // Several windows can be open, and each one finishes what it writes.
+        let mut left = 300;
         // The old version needs a moment to close.
         while let Err(x) = std::fs::rename(new(&p.name), dir.join(&p.name)) {
             left -= 1;
@@ -103,7 +108,7 @@ extern "system" fn dialog(h: HWND, m: TASKDIALOG_NOTIFICATIONS, wp: WPARAM, _: L
                 send(TDM_ENABLE_BUTTON, GO as usize, 0);
                 send(TDM_ENABLE_BUTTON, IDCANCEL.0 as usize, 0);
                 send(TDM_SET_PROGRESS_BAR_MARQUEE, 1, 30);
-                send(TDM_SET_ELEMENT_TEXT, TDE_CONTENT.0 as usize, w!("Installing").as_ptr() as isize);
+                send(TDM_SET_ELEMENT_TEXT, TDE_CONTENT.0 as usize, HSTRING::from(&*tr("Installing")).as_ptr() as isize);
                 std::thread::spawn(|| { let r = install(false); *DONE.lock().unwrap() = Some(r); });
                 return S_FALSE;
             }
@@ -113,18 +118,20 @@ extern "system" fn dialog(h: HWND, m: TASKDIALOG_NOTIFICATIONS, wp: WPARAM, _: L
         S_OK
     }
 }
-fn say(head: PCWSTR, text: &str) { let t = HSTRING::from(text); unsafe { let _ = TaskDialog(None, None, w!("Clearpane"), head, &t, TDCBF_CLOSE_BUTTON, TD_WARNING_ICON, None); } }
+fn say(head: &str, text: &str) { let (head, t) = (HSTRING::from(&*tr(head)), HSTRING::from(&*tr(text))); unsafe { let _ = TaskDialog(None, None, w!("Clearpane"), &head, &t, TDCBF_CLOSE_BUTTON, TD_WARNING_ICON, None); } }
 
 fn main() {
     // People start this from their Downloads folder, where anything can lie beside it.
     unsafe { use windows::Win32::System::LibraryLoader::*; let _ = SetDefaultDllDirectories(LOAD_LIBRARY_SEARCH_SYSTEM32); }
     if std::env::args().any(|a| a == "--quiet") { if let Err(e) = install(true) { eprintln!("{e}"); std::process::exit(1); } return; }
     unsafe {
-        let b = [TASKDIALOG_BUTTON { nButtonID: GO, pszButtonText: w!("Install") }];
-        let mut c = TASKDIALOGCONFIG { cbSize: size_of::<TASKDIALOGCONFIG>() as u32, dwFlags: TDF_SHOW_MARQUEE_PROGRESS_BAR | TDF_CALLBACK_TIMER | TDF_ALLOW_DIALOG_CANCELLATION | TDF_POSITION_RELATIVE_TO_WINDOW, dwCommonButtons: TDCBF_CANCEL_BUTTON, pszWindowTitle: w!("Clearpane"), pszMainInstruction: w!("Install Clearpane"), pszContent: w!("Opens photos, videos and sound at once. Needs 120 MB and no administrator. You can remove it in Windows' list of apps."), cButtons: 1, pButtons: b.as_ptr(), nDefaultButton: GO, pfCallback: Some(dialog), ..Default::default() };
+        lang::choose("");
+        let t = ["Install", "Install Clearpane", "Opens photos, videos and sound at once. Needs 120 MB and no administrator. You can remove it in Windows' list of apps."].map(|s| HSTRING::from(&*tr(s)));
+        let b = [TASKDIALOG_BUTTON { nButtonID: GO, pszButtonText: PCWSTR(t[0].as_ptr()) }];
+        let mut c = TASKDIALOGCONFIG { cbSize: size_of::<TASKDIALOGCONFIG>() as u32, dwFlags: TDF_SHOW_MARQUEE_PROGRESS_BAR | TDF_CALLBACK_TIMER | TDF_ALLOW_DIALOG_CANCELLATION | TDF_POSITION_RELATIVE_TO_WINDOW, dwCommonButtons: TDCBF_CANCEL_BUTTON, pszWindowTitle: w!("Clearpane"), pszMainInstruction: PCWSTR(t[1].as_ptr()), pszContent: PCWSTR(t[2].as_ptr()), cButtons: 1, pButtons: b.as_ptr(), nDefaultButton: GO, pfCallback: Some(dialog), ..Default::default() };
         if let Ok(i) = windows::Win32::System::LibraryLoader::GetModuleHandleW(None) { c.hInstance = i.into(); c.Anonymous1.pszMainIcon = PCWSTR(1 as _); }
         let mut hit = 0;
-        if let Err(e) = TaskDialogIndirect(&c, Some(&mut hit), None, None) { say(w!("Setup could not start"), &e.message()); return; }
-        if let Some(Err(e)) = &*DONE.lock().unwrap() { say(w!("Clearpane could not be installed"), e); std::process::exit(1); }
+        if let Err(e) = TaskDialogIndirect(&c, Some(&mut hit), None, None) { say("Setup could not start", &e.message()); return; }
+        if let Some(Err(e)) = &*DONE.lock().unwrap() { say("Clearpane could not be installed", e); std::process::exit(1); }
     }
 }

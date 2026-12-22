@@ -39,16 +39,23 @@ def check(d):
     return h
 
 
+def private(d):
+    """The compiler writes the folder of this user into the program. The name goes out, the length stays."""
+    n = Path.home().name
+    for c in ("utf8", "utf-16le"): d = d.replace(n.encode(c), ("x" * len(n)).encode(c))
+    return d
+
+
 def main():
     if "--nobuild" not in sys.argv: subprocess.run(["cargo", "build", "--release"], cwd=ROOT, check=True)
     n = licences(); DIST.mkdir(exist_ok=True)
     shutil.copy(ROOT / "third_party/mpv/libmpv-2.dll", REL / "libmpv-2.dll"); shutil.copy(ROOT / "third_party/ffmpeg/ffmpeg.exe", REL / "ffmpeg.exe")
     head, body = b"", b""; names = ["clearpane.exe", "clearpane-open.exe", "libmpv-2.dll", "ffmpeg.exe", "licences.txt"]
     for f in names:
-        d = (REL / f).read_bytes(); z = pack(d); e = f.encode()
+        d = private((REL / f).read_bytes()) if f.startswith("clearpane") else (REL / f).read_bytes(); z = pack(d); e = f.encode()
         head += struct.pack("<Q", len(e)) + e + struct.pack("<QQQ", len(d), check(d), len(z)); body += z
     blob = struct.pack("<Q", len(names)) + head + body
-    out = DIST / "ClearpaneSetup.exe"; out.write_bytes((REL / "clearpane-setup.exe").read_bytes() + blob + struct.pack("<Q", len(blob)) + b"CLRPANE1")
+    out = DIST / "ClearpaneSetup.exe"; out.write_bytes(private((REL / "clearpane-setup.exe").read_bytes()) + blob + struct.pack("<Q", len(blob)) + b"CLRPANE1")
     print(f"{out.name}: {out.stat().st_size / 1e6:.1f} MB, licences of {n} packages")
 
 

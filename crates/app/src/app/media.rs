@@ -151,7 +151,7 @@ impl App {
         let soft = self.soft_film.as_ref() == Some(&path);
         let now = self.now();
         let turns = quarter(self.items.get(&path));
-        if !audio && !self.set.seen_video { self.set.seen_video = true; self.set.save(); }
+        if !audio && !self.set.seen_video { self.set.seen_video = true; self.keep_settings(); }
         let r = (|| {
             let m = self.player()?;
             (m.file, m.audio, m.loaded, m.ready, m.pos, m.dur, m.eof, m.starving, m.cached, m.speed, m.size) = (Some(path.clone()), audio, false, false, start.unwrap_or(0.0), 0.0, false, false, 0.0, 1.0, (0.0, 0.0));
@@ -184,6 +184,8 @@ impl App {
             m.m.command_id(LOAD + m.load, &["loadfile", &path.to_string_lossy(), "replace", "-1", &o])
         })();
         if let Err(e) = r { self.media_failed(&path, says(&e)); return; }
+        // Two songs at once are noise. Films side by side were asked for.
+        if auto && !self.linked && !self.compare_soon { crate::win::post(&crate::win::others(self.hwnd), crate::win::Note::Pause); }
         if let Some(t) = start { self.say(&format!("Continues at {}", clock(t)), Some(("Start over", Act::StartOver)), 6.0); }
         if let Some(m) = &mut self.media { m.thumbs = None; }
         if audio { let s = self.px(320.0) as usize; self.small_player(path, s, s); }
@@ -217,6 +219,7 @@ impl App {
             std::thread::spawn(move || {
                 static ONE: Mutex<()> = Mutex::new(());
                 let _one = ONE.lock();
+                let _all = crate::win::lock();
                 let mut v = places();
                 v.retain(|x| !folder::same(&x.0, &f));
                 if p > 10.0 && p < d - 15.0 { v.push((f, p, 0)); }
@@ -466,6 +469,7 @@ impl App {
         if m.eof { if m.paused { m.paused = false; m.m.put("pause", "no"); } self.seek(0.0, true); return; }
         m.paused = !m.paused;
         let _ = m.m.command(&["set", "pause", if m.paused { "yes" } else { "no" }]);
+        if self.linked { crate::win::post(&crate::win::others(self.hwnd), crate::win::Note::Play(!m.paused)); }
         self.dirty = true;
     }
     pub(super) fn set_volume(&mut self, v: f64, say: bool) {
@@ -577,12 +581,12 @@ impl App {
     /// The frame on screen, without subtitles, to the clipboard.
     pub(super) fn copy_frame(&mut self) {
         let Some(m) = &self.media else { return };
-        let _ = m.m.command_id(FRAME, &["screenshot-to-file", &crate::settings::dir().join("frame.png").to_string_lossy(), "video"]);
+        let _ = m.m.command_id(FRAME, &["screenshot-to-file", &crate::settings::dir().join(format!("frame-{}.png", std::process::id())).to_string_lossy(), "video"]);
     }
     fn frame_saved(&mut self, ok: bool) {
         let (i, w) = (self.inbox.clone(), self.wake);
         std::thread::spawn(move || {
-            let f = crate::settings::dir().join("frame.png");
+            let f = crate::settings::dir().join(format!("frame-{}.png", std::process::id()));
             let p = std::fs::read(&f).ok().filter(|_| ok).and_then(|b| cp_core::decode::png_pixels(&b));
             let _ = std::fs::remove_file(&f);
             App::send(&i, w, match p { Some((px, pw, ph)) => Msg::Clipboard(shellops::prepare(&shellops::Clip { text: None, files: &[], image: Some((&px, pw, ph)) }), "Frame copied"), None => Msg::Say("This frame could not be copied.".into()) });
@@ -746,8 +750,8 @@ impl App {
         }
         let (t, q) = (p.t.text, p.t.quiet);
         let tr = Rect::new(p.px(48.0), y, w - p.px(96.0), p.px(28.0));
-        if room > p.px(28.0) { p.text(tr, if m.title.is_empty() { &name } else { &m.title }, Font::Title, t, Align::Center); }
-        if !m.by.is_empty() && room > p.px(60.0) { p.text(Rect::new(tr.x, y + p.px(30.0), tr.w, p.px(20.0)), &m.by, Font::Text, q, Align::Center); }
+        if room > p.px(28.0) { p.plain(tr, if m.title.is_empty() { &name } else { &m.title }, Font::Title, t, Align::Center, false); }
+        if !m.by.is_empty() && room > p.px(60.0) { p.plain(Rect::new(tr.x, y + p.px(30.0), tr.w, p.px(20.0)), &m.by, Font::Text, q, Align::Center, false); }
         // ---- the sound
         p.add(Widget { r: wr, act: Act::Seek, role: Role::Slider, name: "Position".into(), key: "", enabled: true, tip: false, on: false, value: if m.dur > 0.0 { (m.now(now) / m.dur) as f32 } else { 0.0 } });
         let (mid, half) = (wr.y + wr.h / 2.0, wr.h / 2.0 - 1.0);
@@ -833,7 +837,17 @@ const LOAD: u64 = 1 << 40;
 const NO_SOUND: i32 = -14;
 fn says(e: &str) -> OpenError { OpenError::Damaged(format!("The player says: {e}.")) }
 /// Files say "nld" or "nl". People say Dutch.
+/// What a language calls itself, for windows that do not speak English.
+fn own_name(code: &str) -> Option<String> {
+    const LONG: [(&str, &str); 26] = [("eng", "en"), ("nld", "nl"), ("dut", "nl"), ("fra", "fr"), ("fre", "fr"), ("deu", "de"), ("ger", "de"), ("spa", "es"), ("ita", "it"), ("por", "pt"), ("rus", "ru"), ("jpn", "ja"), ("kor", "ko"), ("zho", "zh"), ("chi", "zh"), ("pol", "pl"), ("lav", "lv"), ("lit", "lt"), ("est", "et"), ("swe", "sv"), ("ara", "ar"), ("hin", "hi"), ("tur", "tr"), ("ukr", "uk"), ("ces", "cs"), ("ell", "el")];
+    use windows::Win32::Globalization::{GetLocaleInfoEx, LOCALE_SNATIVELANGUAGENAME};
+    let c = LONG.iter().find(|l| l.0.eq_ignore_ascii_case(code)).map_or(code, |l| l.1);
+    let mut b = [0u16; 80];
+    let n = unsafe { GetLocaleInfoEx(&windows::core::HSTRING::from(c), LOCALE_SNATIVELANGUAGENAME, Some(&mut b)) };
+    (n > 1).then(|| String::from_utf16_lossy(&b[..n as usize - 1])).filter(|s| !s.starts_with("Unknown"))
+}
 fn language(code: &str) -> String {
+    if crate::lang::now() != "en" { if let Some(n) = own_name(code) { return n; } }
     const T: [(&str, &str); 44] = [("en", "English"), ("eng", "English"), ("nl", "Dutch"), ("nld", "Dutch"), ("dut", "Dutch"), ("fr", "French"), ("fra", "French"), ("fre", "French"), ("de", "German"), ("deu", "German"), ("ger", "German"), ("es", "Spanish"), ("spa", "Spanish"), ("it", "Italian"), ("ita", "Italian"), ("pt", "Portuguese"), ("por", "Portuguese"), ("ru", "Russian"), ("rus", "Russian"), ("ja", "Japanese"), ("jpn", "Japanese"), ("ko", "Korean"), ("kor", "Korean"), ("zh", "Chinese"), ("zho", "Chinese"), ("chi", "Chinese"), ("pl", "Polish"), ("pol", "Polish"), ("lv", "Latvian"), ("lav", "Latvian"), ("lt", "Lithuanian"), ("lit", "Lithuanian"), ("et", "Estonian"), ("est", "Estonian"), ("sv", "Swedish"), ("swe", "Swedish"), ("ar", "Arabic"), ("ara", "Arabic"), ("hi", "Hindi"), ("hin", "Hindi"), ("tr", "Turkish"), ("tur", "Turkish"), ("uk", "Ukrainian"), ("ukr", "Ukrainian")];
     let (main, rest) = code.split_once('-').map_or((code, ""), |x| x);
     T.iter().find(|t| t.0.eq_ignore_ascii_case(main)).map_or(code.to_string(), |t| if rest.is_empty() { t.1.into() } else { format!("{}, {rest}", t.1) })

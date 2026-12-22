@@ -1,0 +1,554 @@
+English¦Español¦Français¦Deutsch¦Nederlands¦Português¦简体中文¦日本語¦Русский
+Open¦Abrir¦Ouvrir¦Öffnen¦Openen¦Abrir¦打开¦開く¦Открыть
+New window¦Nueva ventana¦Nouvelle fenêtre¦Neues Fenster¦Nieuw venster¦Nova janela¦新建窗口¦新しいウィンドウ¦Новое окно
+Save a copy¦Guardar copia¦Créer une copie¦Kopie speichern¦Kopie opslaan¦Salvar uma cópia¦另存副本¦コピーを保存¦Создать копию
+Rename¦Cambiar nombre¦Renommer¦Umbenennen¦Naam wijzigen¦Renomear¦重命名¦名前の変更¦Переименовать
+Rename {} files¦Cambiar nombre a {} archivos¦Renommer {} fichiers¦{} Dateien umbenennen¦Naam van {} bestanden wijzigen¦Renomear {} arquivos¦重命名 {} 个文件¦{} 個のファイル名を変更¦Переименовать файлы ({})
+Move to a folder¦Mover a una carpeta¦Déplacer vers un dossier¦In Ordner verschieben¦Naar map verplaatsen¦Mover para uma pasta¦移动到文件夹¦フォルダーへ移動¦Переместить в папку
+Copy to a folder¦Copiar a una carpeta¦Copier vers un dossier¦In Ordner kopieren¦Naar map kopiëren¦Copiar para uma pasta¦复制到文件夹¦フォルダーへコピー¦Копировать в папку
+Move to another folder¦Mover a otra carpeta¦Déplacer vers un autre dossier¦In anderen Ordner verschieben¦Naar andere map verplaatsen¦Mover para outra pasta¦移动到其他文件夹¦別のフォルダーへ移動¦Переместить в другую папку
+Copy to another folder¦Copiar a otra carpeta¦Copier vers un autre dossier¦In anderen Ordner kopieren¦Naar andere map kopiëren¦Copiar para outra pasta¦复制到其他文件夹¦別のフォルダーへコピー¦Копировать в другую папку
+Move to {}¦Mover a {}¦Déplacer vers {}¦Verschieben nach {}¦Verplaatsen naar {}¦Mover para {}¦移动到 {}¦{} へ移動¦Переместить в {}
+Copy to {}¦Copiar a {}¦Copier vers {}¦Kopieren nach {}¦Kopiëren naar {}¦Copiar para {}¦复制到 {}¦{} へコピー¦Копировать в {}
+Move to¦Mover a¦Déplacer vers¦Verschieben nach¦Verplaatsen naar¦Mover para¦移动到¦移動先¦Переместить в
+Copy to¦Copiar a¦Copier vers¦Kopieren nach¦Kopiëren naar¦Copiar para¦复制到¦コピー先¦Копировать в
+Convert or resize¦Convertir o cambiar tamaño¦Convertir ou redimensionner¦Umwandeln oder verkleinern¦Omzetten of verkleinen¦Converter ou redimensionar¦转换或调整大小¦変換・サイズ変更¦Преобразовать или изменить размер
+Copy image¦Copiar imagen¦Copier l'image¦Bild kopieren¦Afbeelding kopiëren¦Copiar imagem¦复制图片¦画像をコピー¦Копировать изображение
+Copy path¦Copiar ruta¦Copier le chemin¦Pfad kopieren¦Pad kopiëren¦Copiar caminho¦复制路径¦パスをコピー¦Копировать путь
+Copy file¦Copiar archivo¦Copier le fichier¦Datei kopieren¦Bestand kopiëren¦Copiar arquivo¦复制文件¦ファイルをコピー¦Копировать файл
+Copy files¦Copiar archivos¦Copier les fichiers¦Dateien kopieren¦Bestanden kopiëren¦Copiar arquivos¦复制文件¦ファイルをコピー¦Копировать файлы
+Show in folder¦Mostrar en la carpeta¦Afficher dans le dossier¦Im Ordner zeigen¦In map tonen¦Mostrar na pasta¦在文件夹中显示¦フォルダーで表示¦Показать в папке
+Print¦Imprimir¦Imprimer¦Drucken¦Afdrukken¦Imprimir¦打印¦印刷¦Печать
+Set as wallpaper¦Usar como fondo¦Définir comme fond d'écran¦Als Hintergrundbild¦Als achtergrond instellen¦Usar como papel de parede¦设为壁纸¦壁紙に設定¦Сделать обоями
+Overview¦Vista general¦Vue d'ensemble¦Übersicht¦Overzicht¦Visão geral¦总览¦一覧¦Обзор
+Film strip¦Tira de miniaturas¦Bande de miniatures¦Filmstreifen¦Filmstrip¦Tira de miniaturas¦缩略图条¦サムネイル列¦Лента миниатюр
+Slideshow¦Presentación¦Diaporama¦Diashow¦Diavoorstelling¦Apresentação¦幻灯片¦スライドショー¦Слайд-шоу
+Compare side by side¦Comparar lado a lado¦Comparer côte à côte¦Nebeneinander vergleichen¦Naast elkaar vergelijken¦Comparar lado a lado¦并排比较¦並べて比較¦Сравнить рядом
+Keep zoom for the next photo¦Mantener el zoom¦Garder le zoom¦Zoom beibehalten¦Zoom behouden¦Manter o zoom¦保持缩放¦ズームを維持¦Сохранять масштаб
+Always on top¦Siempre visible¦Toujours au premier plan¦Immer im Vordergrund¦Altijd bovenop¦Sempre visível¦窗口置顶¦常に手前に表示¦Поверх всех окон
+With subfolders¦Con subcarpetas¦Avec les sous-dossiers¦Mit Unterordnern¦Met submappen¦Com subpastas¦包含子文件夹¦サブフォルダーも表示¦С вложенными папками
+Order¦Orden¦Ordre¦Reihenfolge¦Volgorde¦Ordem¦排序¦並び順¦Порядок
+Settings¦Ajustes¦Paramètres¦Einstellungen¦Instellingen¦Configurações¦设置¦設定¦Настройки
+Like Explorer¦Como el Explorador¦Comme l'Explorateur¦Wie im Explorer¦Zoals Verkenner¦Como no Explorador¦与资源管理器相同¦エクスプローラーと同じ¦Как в Проводнике
+By name¦Por nombre¦Par nom¦Nach Name¦Op naam¦Por nome¦按名称¦名前順¦По имени
+Newest first¦Más recientes primero¦Plus récents d'abord¦Neueste zuerst¦Nieuwste eerst¦Mais recentes primeiro¦最新优先¦新しい順¦Сначала новые
+Oldest first¦Más antiguos primero¦Plus anciens d'abord¦Älteste zuerst¦Oudste eerst¦Mais antigos primeiro¦最旧优先¦古い順¦Сначала старые
+Largest first¦Más grandes primero¦Plus gros d'abord¦Größte zuerst¦Grootste eerst¦Maiores primeiro¦最大优先¦大きい順¦Сначала большие
+Mixed¦Aleatorio¦Aléatoire¦Gemischt¦Willekeurig¦Aleatória¦随机¦ランダム¦Вперемешку
+Previous file¦Archivo anterior¦Fichier précédent¦Vorige Datei¦Vorig bestand¦Arquivo anterior¦上一个文件¦前のファイル¦Предыдущий файл
+Next file¦Archivo siguiente¦Fichier suivant¦Nächste Datei¦Volgend bestand¦Próximo arquivo¦下一个文件¦次のファイル¦Следующий файл
+Rotate right¦Girar a la derecha¦Tourner à droite¦Nach rechts drehen¦Rechtsom draaien¦Girar à direita¦向右旋转¦右に回転¦Повернуть вправо
+Rotate left¦Girar a la izquierda¦Tourner à gauche¦Nach links drehen¦Linksom draaien¦Girar à esquerda¦向左旋转¦左に回転¦Повернуть влево
+Delete¦Eliminar¦Supprimer¦Löschen¦Verwijderen¦Excluir¦删除¦削除¦Удалить
+Info¦Información¦Informations¦Info¦Info¦Informações¦信息¦情報¦Сведения
+Zoom out¦Alejar¦Zoom arrière¦Verkleinern¦Uitzoomen¦Diminuir zoom¦缩小¦縮小¦Уменьшить
+Zoom in¦Acercar¦Zoom avant¦Vergrößern¦Inzoomen¦Aumentar zoom¦放大¦拡大¦Увеличить
+Show at 100%¦Ver al 100 %¦Afficher à 100 %¦In 100 % zeigen¦Op 100% tonen¦Ver em 100%¦以 100% 显示¦100% で表示¦Показать 100%
+Fit to window¦Ajustar a la ventana¦Ajuster à la fenêtre¦An Fenster anpassen¦Passend in venster¦Ajustar à janela¦适应窗口¦ウィンドウに合わせる¦По размеру окна
+Edit¦Editar¦Modifier¦Bearbeiten¦Bewerken¦Editar¦编辑¦編集¦Изменить
+Full screen¦Pantalla completa¦Plein écran¦Vollbild¦Volledig scherm¦Tela cheia¦全屏¦全画面¦Во весь экран
+Leave full screen¦Salir de pantalla completa¦Quitter le plein écran¦Vollbild beenden¦Volledig scherm verlaten¦Sair da tela cheia¦退出全屏¦全画面を終了¦Выйти из полного экрана
+More¦Más¦Plus¦Mehr¦Meer¦Mais¦更多¦その他¦Ещё
+Minimise¦Minimizar¦Réduire¦Minimieren¦Minimaliseren¦Minimizar¦最小化¦最小化¦Свернуть
+Maximise¦Maximizar¦Agrandir¦Maximieren¦Maximaliseren¦Maximizar¦最大化¦最大化¦Развернуть
+Restore¦Restaurar¦Restaurer¦Wiederherstellen¦Herstellen¦Restaurar¦还原¦元に戻す¦Восстановить
+Close¦Cerrar¦Fermer¦Schließen¦Sluiten¦Fechar¦关闭¦閉じる¦Закрыть
+Undo¦Deshacer¦Annuler¦Rückgängig¦Ongedaan maken¦Desfazer¦撤销¦元に戻す¦Отменить
+Redo¦Rehacer¦Rétablir¦Wiederholen¦Opnieuw¦Refazer¦重做¦やり直し¦Повторить
+Show¦Mostrar¦Afficher¦Zeigen¦Tonen¦Mostrar¦显示¦表示¦Показать
+Cancel¦Cancelar¦Annuler¦Abbrechen¦Annuleren¦Cancelar¦取消¦キャンセル¦Отмена
+{#} of {#}¦{1} de {2}¦{1} sur {2}¦{1} von {2}¦{1} van {2}¦{1} de {2}¦{1} / {2}¦{1} / {2}¦{1} из {2}
+{#} files¦{} archivos¦{} fichiers¦{} Dateien¦{} bestanden¦{} arquivos¦{} 个文件¦{} 個のファイル¦Файлов: {}
+1 file¦1 archivo¦1 fichier¦1 Datei¦1 bestand¦1 arquivo¦1 个文件¦1 個のファイル¦1 файл
+{#} of {#} selected¦{1} de {2} seleccionados¦{1} sur {2} sélectionnés¦{1} von {2} ausgewählt¦{1} van {2} geselecteerd¦{1} de {2} selecionados¦已选 {1} / {2}¦{2} 個中 {1} 個を選択¦Выбрано {1} из {2}
+{}, selected¦{}, seleccionado¦{}, sélectionné¦{}, ausgewählt¦{}, geselecteerd¦{}, selecionado¦{}，已选¦{}、選択中¦{}, выбрано
+Select {}¦Seleccionar {}¦Sélectionner {}¦{} auswählen¦{} selecteren¦Selecionar {}¦选择 {}¦{} を選択¦Выбрать {}
+Your files¦Tus archivos¦Vos fichiers¦Deine Dateien¦Je bestanden¦Seus arquivos¦您的文件¦選んだファイル¦Ваши файлы
+Back to the photo¦Volver a la foto¦Retour à la photo¦Zurück zum Foto¦Terug naar de foto¦Voltar à foto¦返回照片¦写真に戻る¦Назад к фото
+Select all¦Seleccionar todo¦Tout sélectionner¦Alle auswählen¦Alles selecteren¦Selecionar tudo¦全选¦すべて選択¦Выбрать все
+Select none¦Quitar selección¦Tout désélectionner¦Auswahl aufheben¦Niets selecteren¦Limpar seleção¦取消全选¦選択を解除¦Снять выделение
+Smaller¦Más pequeño¦Plus petit¦Kleiner¦Kleiner¦Menor¦更小¦小さく¦Мельче
+Larger¦Más grande¦Plus grand¦Größer¦Groter¦Maior¦更大¦大きく¦Крупнее
+Open in a new window¦Abrir en otra ventana¦Ouvrir dans une nouvelle fenêtre¦In neuem Fenster öffnen¦In nieuw venster openen¦Abrir em nova janela¦在新窗口中打开¦新しいウィンドウで開く¦Открыть в новом окне
+Copy position¦Copiar posición¦Copier la position¦Position kopieren¦Positie kopiëren¦Copiar posição¦复制位置¦位置をコピー¦Копировать позицию
+Copy colour¦Copiar color¦Copier la couleur¦Farbe kopieren¦Kleur kopiëren¦Copiar cor¦复制颜色¦色をコピー¦Копировать цвет
+Copy this frame¦Copiar este fotograma¦Copier cette image¦Dieses Bild kopieren¦Dit beeld kopiëren¦Copiar este quadro¦复制此帧¦このコマをコピー¦Копировать кадр
+Copy the text in it¦Copiar el texto¦Copier le texte¦Text darin kopieren¦Tekst kopiëren¦Copiar o texto¦复制图中文字¦画像内の文字をコピー¦Копировать текст с картинки
+Open a photo, video or song¦Abre una foto, un vídeo o una canción¦Ouvrez une photo, une vidéo ou un morceau¦Öffne ein Foto, Video oder Lied¦Open een foto, video of nummer¦Abra uma foto, vídeo ou música¦打开照片、视频或歌曲¦写真・動画・音楽を開く¦Откройте фото, видео или музыку
+Press Ctrl+O, or drop a file here.¦Pulsa Ctrl+O o suelta un archivo aquí.¦Appuyez sur Ctrl+O ou déposez un fichier ici.¦Drücke Strg+O oder ziehe eine Datei hierher.¦Druk op Ctrl+O of sleep een bestand hierheen.¦Pressione Ctrl+O ou solte um arquivo aqui.¦按 Ctrl+O，或将文件拖到此处。¦Ctrl+O を押すか、ファイルをここにドロップしてください。¦Нажмите Ctrl+O или перетащите файл сюда.
+This file is no longer available¦Este archivo ya no está disponible¦Ce fichier n'est plus disponible¦Diese Datei ist nicht mehr da¦Dit bestand is er niet meer¦Este arquivo não está mais disponível¦此文件已不可用¦このファイルは見つかりません¦Файл больше недоступен
+{} was moved or deleted, or its drive is gone.¦{} se movió o se eliminó, o su unidad no está.¦{} a été déplacé ou supprimé, ou son lecteur est absent.¦{} wurde verschoben oder gelöscht, oder das Laufwerk fehlt.¦{} is verplaatst of verwijderd, of de schijf is weg.¦{} foi movido ou excluído, ou a unidade não está conectada.¦{} 已被移动或删除，或其驱动器已断开。¦{} は移動または削除されたか、ドライブがありません。¦{} перемещён или удалён, или диск отключён.
+This file is not what its name says¦Este archivo no es lo que dice su nombre¦Ce fichier n'est pas ce que son nom indique¦Diese Datei ist nicht, was ihr Name sagt¦Dit bestand is niet wat de naam zegt¦Este arquivo não é o que o nome diz¦文件内容与扩展名不符¦拡張子と中身が一致しません¦Содержимое файла не соответствует имени
+{} contains no photo or video that can be read.¦{} no contiene ninguna foto ni vídeo legible.¦{} ne contient ni photo ni vidéo lisible.¦{} enthält kein lesbares Foto oder Video.¦{} bevat geen leesbare foto of video.¦{} não contém foto ou vídeo legível.¦{} 中没有可读取的照片或视频。¦{} には読み取れる写真や動画がありません。¦В {} нет читаемого фото или видео.
+Clearpane cannot show {} files¦Clearpane no puede mostrar archivos {}¦Clearpane ne peut pas afficher les fichiers {}¦Clearpane kann {}-Dateien nicht zeigen¦Clearpane kan {}-bestanden niet tonen¦O Clearpane não consegue mostrar arquivos {}¦Clearpane 无法显示 {} 文件¦Clearpane は {} ファイルを表示できません¦Clearpane не может показать файлы {}
+Open with another app¦Abrir con otra aplicación¦Ouvrir avec une autre application¦Mit anderer App öffnen¦Met andere app openen¦Abrir com outro aplicativo¦用其他应用打开¦別のアプリで開く¦Открыть в другой программе
+{} needs an extension from Windows¦{} necesita una extensión de Windows¦{} nécessite une extension de Windows¦{} braucht eine Windows-Erweiterung¦{} heeft een Windows-extensie nodig¦{} precisa de uma extensão do Windows¦{} 需要 Windows 扩展¦{} には Windows の拡張機能が必要です¦Для {} нужно расширение Windows
+Install {} from the Microsoft Store, then open the file again.¦Instala {} desde Microsoft Store y vuelve a abrir el archivo.¦Installez {} depuis le Microsoft Store, puis rouvrez le fichier.¦Installiere {} aus dem Microsoft Store und öffne die Datei erneut.¦Installeer {} uit de Microsoft Store en open het bestand opnieuw.¦Instale {} pela Microsoft Store e abra o arquivo de novo.¦请从 Microsoft Store 安装 {}，然后重新打开文件。¦Microsoft Store から {} をインストールして、もう一度開いてください。¦Установите {} из Microsoft Store и откройте файл снова.
+This file is damaged¦Este archivo está dañado¦Ce fichier est endommagé¦Diese Datei ist beschädigt¦Dit bestand is beschadigd¦Este arquivo está danificado¦此文件已损坏¦このファイルは壊れています¦Файл повреждён
+Nothing in it could be read. {}¦No se pudo leer nada. {}¦Rien n'a pu être lu. {}¦Nichts darin war lesbar. {}¦Er kon niets uit gelezen worden. {}¦Nada pôde ser lido. {}¦无法读取任何内容。{}¦内容を読み取れませんでした。{}¦Ничего не удалось прочитать. {}
+This file could not be read¦No se pudo leer este archivo¦Ce fichier n'a pas pu être lu¦Diese Datei konnte nicht gelesen werden¦Dit bestand kon niet worden gelezen¦Não foi possível ler este arquivo¦无法读取此文件¦このファイルを読み取れませんでした¦Не удалось прочитать файл
+This file is damaged. Showing what could be read.¦Este archivo está dañado. Se muestra lo que se pudo leer.¦Fichier endommagé. Seule la partie lisible est affichée.¦Diese Datei ist beschädigt. Gezeigt wird, was lesbar ist.¦Dit bestand is beschadigd. Je ziet wat leesbaar was.¦Arquivo danificado. Mostrando o que foi possível ler.¦文件已损坏，仅显示可读取的部分。¦ファイルが壊れています。読み取れた部分を表示しています。¦Файл повреждён. Показано то, что удалось прочитать.
+There is no sound device¦No hay dispositivo de sonido¦Aucun périphérique audio¦Kein Audiogerät vorhanden¦Er is geen geluidsapparaat¦Nenhum dispositivo de som¦没有音频设备¦音声デバイスがありません¦Нет звукового устройства
+Connect speakers or headphones, then open the file again.¦Conecta altavoces o auriculares y vuelve a abrir el archivo.¦Branchez des enceintes ou un casque, puis rouvrez le fichier.¦Schließe Lautsprecher oder Kopfhörer an und öffne die Datei erneut.¦Sluit luidsprekers of een koptelefoon aan en open het bestand opnieuw.¦Conecte alto-falantes ou fones e abra o arquivo de novo.¦请连接扬声器或耳机，然后重新打开文件。¦スピーカーかヘッドホンを接続して、もう一度開いてください。¦Подключите колонки или наушники и откройте файл снова.
+Loading¦Cargando¦Chargement¦Wird geladen¦Laden¦Carregando¦正在加载¦読み込み中¦Загрузка
+Loading {}¦Cargando {}¦Chargement de {}¦{} wird geladen¦{} laden¦Carregando {}¦正在加载 {}¦{} を読み込み中¦Загрузка {}
+Opening {}¦Abriendo {}¦Ouverture de {}¦{} wird geöffnet¦{} openen¦Abrindo {}¦正在打开 {}¦{} を開いています¦Открывается {}
+Waiting for the drive {}¦Esperando a la unidad: {}¦En attente du lecteur : {}¦Warten auf das Laufwerk: {}¦Wachten op de schijf: {}¦Aguardando a unidade: {}¦正在等待驱动器：{}¦ドライブを待っています: {}¦Ожидание диска: {}
+Making the picture {}¦Creando la imagen: {}¦Création de l'image : {}¦Bild wird erstellt: {}¦Beeld maken: {}¦Criando a imagem: {}¦正在生成图像：{}¦画像を作成中: {}¦Построение изображения: {}
+This drive is slow.¦Esta unidad es lenta.¦Ce lecteur est lent.¦Dieses Laufwerk ist langsam.¦Deze schijf is traag.¦Esta unidade é lenta.¦此驱动器速度较慢。¦このドライブは低速です。¦Этот диск медленный.
+Getting sharper¦Ganando nitidez¦L'image se précise¦Wird schärfer¦Wordt scherper¦Ficando mais nítida¦正在变清晰¦鮮明にしています¦Уточняется
+Getting sharper, {}¦Ganando nitidez, {}¦L'image se précise, {}¦Wird schärfer, {}¦Wordt scherper, {}¦Ficando mais nítida, {}¦正在变清晰，{}¦鮮明にしています {}¦Уточняется, {}
+Delete for good?¦¿Eliminar para siempre?¦Supprimer définitivement ?¦Endgültig löschen?¦Definitief verwijderen?¦Excluir para sempre?¦永久删除？¦完全に削除しますか?¦Удалить навсегда?
+Delete for good¦Eliminar¦Supprimer¦Endgültig löschen¦Definitief wissen¦Excluir¦永久删除¦完全に削除¦Удалить
+Keep it¦Conservar¦Conserver¦Behalten¦Behouden¦Manter¦保留¦残す¦Оставить
+This drive has no recycle bin. {} files cannot be brought back.¦Esta unidad no tiene papelera. {} archivos no se podrán recuperar.¦Ce lecteur n'a pas de corbeille. {} fichiers ne pourront pas être récupérés.¦Dieses Laufwerk hat keinen Papierkorb. {} Dateien sind dann unwiederbringlich weg.¦Deze schijf heeft geen prullenbak. {} bestanden zijn dan voorgoed weg.¦Esta unidade não tem lixeira. {} arquivos não poderão ser recuperados.¦此驱动器没有回收站，{} 个文件将无法恢复。¦このドライブにはごみ箱がありません。{} 個のファイルは元に戻せません。¦На этом диске нет корзины. Файлы ({}) нельзя будет вернуть.
+This drive has no recycle bin. {} cannot be brought back.¦Esta unidad no tiene papelera. {} no se podrá recuperar.¦Ce lecteur n'a pas de corbeille. {} ne pourra pas être récupéré.¦Dieses Laufwerk hat keinen Papierkorb. {} ist dann unwiederbringlich weg.¦Deze schijf heeft geen prullenbak. {} is dan voorgoed weg.¦Esta unidade não tem lixeira. {} não poderá ser recuperado.¦此驱动器没有回收站，{} 将无法恢复。¦このドライブにはごみ箱がありません。{} は元に戻せません。¦На этом диске нет корзины. {} нельзя будет вернуть.
+{#} files are in the recycle bin¦{} archivos están en la papelera¦{} fichiers sont dans la corbeille¦{} Dateien sind im Papierkorb¦{} bestanden zitten in de prullenbak¦{} arquivos estão na lixeira¦{} 个文件已移至回收站¦{} 個のファイルをごみ箱に移しました¦Файлы в корзине: {}
+{} is in the recycle bin¦{} está en la papelera¦{} est dans la corbeille¦{} ist im Papierkorb¦{} zit in de prullenbak¦{} está na lixeira¦{} 已移至回收站¦{} をごみ箱に移しました¦{} в корзине
+{#} files are deleted¦{} archivos eliminados¦{} fichiers supprimés¦{} Dateien gelöscht¦{} bestanden verwijderd¦{} arquivos excluídos¦已删除 {} 个文件¦{} 個のファイルを削除しました¦Удалено файлов: {}
+{} is deleted¦{} eliminado¦{} supprimé¦{} ist gelöscht¦{} is verwijderd¦{} excluído¦已删除 {}¦{} を削除しました¦{} удалён
+{#} files are in {} now¦{1} archivos están ahora en {2}¦{1} fichiers sont maintenant dans {2}¦{1} Dateien sind jetzt in {2}¦{1} bestanden staan nu in {2}¦{1} arquivos estão agora em {2}¦{1} 个文件已移至 {2}¦{1} 個のファイルを {2} へ移動しました¦Файлы ({1}) теперь в {2}
+{} is in {} now¦{1} está ahora en {2}¦{1} est maintenant dans {2}¦{1} ist jetzt in {2}¦{1} staat nu in {2}¦{1} está agora em {2}¦{1} 已移至 {2}¦{1} を {2} へ移動しました¦{1} теперь в {2}
+{#} files are copied to {}¦{1} archivos copiados a {2}¦{1} fichiers copiés dans {2}¦{1} Dateien nach {2} kopiert¦{1} bestanden gekopieerd naar {2}¦{1} arquivos copiados para {2}¦已将 {1} 个文件复制到 {2}¦{1} 個のファイルを {2} へコピーしました¦Файлы ({1}) скопированы в {2}
+{} is copied to {}¦{1} copiado a {2}¦{1} copié dans {2}¦{1} nach {2} kopiert¦{1} gekopieerd naar {2}¦{1} copiado para {2}¦已将 {1} 复制到 {2}¦{1} を {2} へコピーしました¦{1} скопирован в {2}
+{#} files are renamed¦{} archivos con nombre nuevo¦{} fichiers renommés¦{} Dateien umbenannt¦Naam van {} bestanden gewijzigd¦{} arquivos renomeados¦已重命名 {} 个文件¦{} 個のファイル名を変更しました¦Переименовано файлов: {}
+Renamed to {}¦Ahora se llama {}¦Renommé en {}¦Umbenannt in {}¦Heet nu {}¦Renomeado para {}¦已重命名为 {}¦{} に名前を変更しました¦Новое имя: {}
+{#} photos are converted¦{} fotos convertidas¦{} photos converties¦{} Fotos umgewandelt¦{} foto's omgezet¦{} fotos convertidas¦已转换 {} 张照片¦{} 枚の写真を変換しました¦Преобразовано фото: {}
+{#} files are back¦{} archivos recuperados¦{} fichiers rétablis¦{} Dateien sind zurück¦{} bestanden zijn terug¦{} arquivos de volta¦已恢复 {} 个文件¦{} 個のファイルを戻しました¦Возвращено файлов: {}
+The old names are back¦Se recuperaron los nombres anteriores¦Les anciens noms sont rétablis¦Die alten Namen sind zurück¦De oude namen zijn terug¦Os nomes antigos voltaram¦已恢复原名¦元の名前に戻しました¦Прежние имена возвращены
+The copies are in the recycle bin¦Las copias están en la papelera¦Les copies sont dans la corbeille¦Die Kopien sind im Papierkorb¦De kopieën zitten in de prullenbak¦As cópias estão na lixeira¦副本已移至回收站¦コピーをごみ箱に移しました¦Копии в корзине
+Saved as {}¦Guardado como {}¦Enregistré sous {}¦Gespeichert als {}¦Opgeslagen als {}¦Salvo como {}¦已保存为 {}¦{} として保存しました¦Сохранено как {}
+Could not delete {}. {}¦No se pudo eliminar {1}. {2}¦Impossible de supprimer {1}. {2}¦{1} konnte nicht gelöscht werden. {2}¦Kon {1} niet verwijderen. {2}¦Não foi possível excluir {1}. {2}¦无法删除 {1}。{2}¦{1} を削除できませんでした。{2}¦Не удалось удалить {1}. {2}
+Could not move {}. {}¦No se pudo mover {1}. {2}¦Impossible de déplacer {1}. {2}¦{1} konnte nicht verschoben werden. {2}¦Kon {1} niet verplaatsen. {2}¦Não foi possível mover {1}. {2}¦无法移动 {1}。{2}¦{1} を移動できませんでした。{2}¦Не удалось переместить {1}. {2}
+Could not copy {}. {}¦No se pudo copiar {1}. {2}¦Impossible de copier {1}. {2}¦{1} konnte nicht kopiert werden. {2}¦Kon {1} niet kopiëren. {2}¦Não foi possível copiar {1}. {2}¦无法复制 {1}。{2}¦{1} をコピーできませんでした。{2}¦Не удалось скопировать {1}. {2}
+Could not rename {}. {}¦No se pudo cambiar el nombre de {1}. {2}¦Impossible de renommer {1}. {2}¦{1} konnte nicht umbenannt werden. {2}¦Kon de naam van {1} niet wijzigen. {2}¦Não foi possível renomear {1}. {2}¦无法重命名 {1}。{2}¦{1} の名前を変更できませんでした。{2}¦Не удалось переименовать {1}. {2}
+Could not convert {}. {}¦No se pudo convertir {1}. {2}¦Impossible de convertir {1}. {2}¦{1} konnte nicht umgewandelt werden. {2}¦Kon {1} niet omzetten. {2}¦Não foi possível converter {1}. {2}¦无法转换 {1}。{2}¦{1} を変換できませんでした。{2}¦Не удалось преобразовать {1}. {2}
+{#} of {#} files stayed as they were. {}: {}¦{1} de {2} archivos quedaron como estaban. {3}: {4}¦{1} fichiers sur {2} sont restés inchangés. {3} : {4}¦{1} von {2} Dateien blieben unverändert. {3}: {4}¦{1} van {2} bestanden bleven zoals ze waren. {3}: {4}¦{1} de {2} arquivos ficaram como estavam. {3}: {4}¦{2} 个文件中有 {1} 个未更改。{3}：{4}¦{2} 個中 {1} 個は変更されませんでした。{3}: {4}¦Без изменений осталось {1} из {2}. {3}: {4}
+Stopped. Nothing was changed.¦Detenido. No se cambió nada.¦Arrêté. Rien n'a été modifié.¦Angehalten. Nichts wurde geändert.¦Gestopt. Er is niets veranderd.¦Interrompido. Nada foi alterado.¦已停止，未作任何更改。¦停止しました。変更はありません。¦Остановлено. Ничего не изменено.
+Stopped after {} of {}¦Detenido tras {1} de {2}¦Arrêté après {1} sur {2}¦Angehalten nach {1} von {2}¦Gestopt na {1} van {2}¦Interrompido após {1} de {2}¦已停止，完成 {1} / {2}¦{2} 個中 {1} 個で停止しました¦Остановлено: {1} из {2}
+Only photos can be converted here. A film or a sound is saved in another kind with Edit.¦Aquí solo se convierten fotos. Usa Editar para vídeos y sonidos.¦Seules les photos sont converties ici. Pour une vidéo ou un son, utilisez Modifier.¦Hier lassen sich nur Fotos umwandeln. Für Videos und Ton gibt es Bearbeiten.¦Hier zet je alleen foto's om. Gebruik Bewerken voor video en geluid.¦Aqui só fotos são convertidas. Use Editar para vídeos e sons.¦此处只能转换照片。视频和音频请使用“编辑”。¦ここで変換できるのは写真だけです。動画や音声は「編集」を使ってください。¦Здесь преобразуются только фото. Для видео и звука нажмите «Изменить».
+{}. {#} films and sounds were left out.¦{1}. Se omitieron {2} vídeos y sonidos.¦{1}. {2} vidéos et sons ont été ignorés.¦{1}. {2} Videos und Töne wurden ausgelassen.¦{1}. {2} video's en geluiden zijn overgeslagen.¦{1}. {2} vídeos e sons foram ignorados.¦{1}。已跳过 {2} 个视频或音频。¦{1}。動画と音声 {2} 個は除きました。¦{1}. Пропущено видео и звуков: {2}.
+{} is not there any more. Choose another folder.¦{} ya no existe. Elige otra carpeta.¦{} n'existe plus. Choisissez un autre dossier.¦{} gibt es nicht mehr. Wähle einen anderen Ordner.¦{} bestaat niet meer. Kies een andere map.¦{} não existe mais. Escolha outra pasta.¦{} 已不存在，请选择其他文件夹。¦{} はもうありません。別のフォルダーを選んでください。¦Папки {} больше нет. Выберите другую.
+These pictures are inside an archive. Copy them to a folder first.¦Estas imágenes están en un archivo comprimido. Cópialas antes a una carpeta.¦Ces images sont dans une archive. Copiez-les d'abord dans un dossier.¦Diese Bilder sind in einem Archiv. Kopiere sie zuerst in einen Ordner.¦Deze foto's zitten in een archief. Kopieer ze eerst naar een map.¦Estas imagens estão em um arquivo compactado. Copie-as antes para uma pasta.¦这些图片在压缩包中，请先复制到文件夹。¦アーカイブ内の画像です。先にフォルダーへコピーしてください。¦Эти изображения в архиве. Сначала скопируйте их в папку.
+Could not bring it back. {}¦No se pudo recuperar. {}¦Impossible de rétablir. {}¦Konnte nicht zurückgeholt werden. {}¦Terughalen is niet gelukt. {}¦Não foi possível recuperar. {}¦无法恢复。{}¦元に戻せませんでした。{}¦Не удалось вернуть. {}
+There is already a file with this name.¦Ya existe un archivo con ese nombre.¦Un fichier porte déjà ce nom.¦Es gibt schon eine Datei mit diesem Namen.¦Er is al een bestand met die naam.¦Já existe um arquivo com esse nome.¦已存在同名文件。¦同じ名前のファイルがあります。¦Файл с таким именем уже есть.
+It is in that folder already.¦Ya está en esa carpeta.¦Il est déjà dans ce dossier.¦Sie ist schon in diesem Ordner.¦Het staat al in die map.¦Já está nessa pasta.¦文件已在该文件夹中。¦すでにそのフォルダーにあります。¦Он уже в этой папке.
+A name cannot contain \ / : * ? " < > |¦Un nombre no puede contener \ / : * ? " < > |¦Un nom ne peut pas contenir \ / : * ? " < > |¦Ein Name darf nicht enthalten: \ / : * ? " < > |¦Een naam mag geen \ / : * ? " < > | bevatten¦Um nome não pode conter \ / : * ? " < > |¦名称不能包含 \ / : * ? " < > |¦名前に \ / : * ? " < > | は使えません¦Имя не может содержать \ / : * ? " < > |
+Windows keeps this name for itself.¦Windows reserva este nombre.¦Windows réserve ce nom.¦Windows reserviert diesen Namen.¦Windows houdt deze naam voor zichzelf.¦O Windows reserva este nome.¦Windows 保留了此名称。¦この名前は Windows が使用します。¦Это имя зарезервировано Windows.
+This name is too long.¦Este nombre es demasiado largo.¦Ce nom est trop long.¦Dieser Name ist zu lang.¦Deze naam is te lang.¦Este nome é longo demais.¦名称过长。¦名前が長すぎます。¦Имя слишком длинное.
+Type a name.¦Escribe un nombre.¦Saisissez un nom.¦Gib einen Namen ein.¦Typ een naam.¦Digite um nome.¦请输入名称。¦名前を入力してください。¦Введите имя.
+Name¦Nombre¦Nom¦Name¦Naam¦Nome¦名称¦名前¦Имя
+Deleting {}¦Eliminando {}¦Suppression de {}¦Löschen: {}¦Verwijderen: {}¦Excluindo {}¦正在删除 {}¦{} を削除中¦Удаление: {}
+Moving {}¦Moviendo {}¦Déplacement de {}¦Verschieben: {}¦Verplaatsen: {}¦Movendo {}¦正在移动 {}¦{} を移動中¦Перемещение: {}
+Copying {}¦Copiando {}¦Copie de {}¦Kopieren: {}¦Kopiëren: {}¦Copiando {}¦正在复制 {}¦{} をコピー中¦Копирование: {}
+Renaming {}¦Cambiando nombre: {}¦Renommage de {}¦Umbenennen: {}¦Naam wijzigen: {}¦Renomeando {}¦正在重命名 {}¦{} の名前を変更中¦Переименование: {}
+Converting {}¦Convirtiendo {}¦Conversion de {}¦Umwandeln: {}¦Omzetten: {}¦Convertendo {}¦正在转换 {}¦{} を変換中¦Преобразование: {}
+{#} photos¦{} fotos¦{} photos¦{} Fotos¦{} foto's¦{} fotos¦{} 张照片¦写真 {} 枚¦фото: {}
+Convert¦Convertir¦Convertir¦Umwandeln¦Omzetten¦Converter¦转换¦変換¦Преобразовать
+Convert {}¦Convertir {}¦Convertir {}¦Umwandeln: {}¦Omzetten: {}¦Converter {}¦转换 {}¦{} を変換¦Преобразовать: {}
+Kind of file¦Tipo de archivo¦Type de fichier¦Dateityp¦Soort bestand¦Tipo de arquivo¦文件类型¦ファイル形式¦Тип файла
+Quality¦Calidad¦Qualité¦Qualität¦Kwaliteit¦Qualidade¦质量¦画質¦Качество
+Quality {#}¦Calidad {}¦Qualité {}¦Qualität {}¦Kwaliteit {}¦Qualidade {}¦质量 {}¦画質 {}¦Качество {}
+Longest side¦Lado más largo¦Plus grand côté¦Längste Seite¦Langste zijde¦Maior lado¦最长边¦長辺¦Длинная сторона
+Same¦Igual¦Idem¦Gleich¦Gelijk¦Igual¦不变¦同じ¦Как есть
+Save in¦Guardar en¦Enregistrer dans¦Speichern in¦Opslaan in¦Salvar em¦保存到¦保存先¦Сохранить в
+Same folder¦Misma carpeta¦Même dossier¦Gleicher Ordner¦Zelfde map¦Mesma pasta¦同一文件夹¦同じフォルダー¦Та же папка
+New folder¦Carpeta nueva¦Nouveau dossier¦Neuer Ordner¦Nieuwe map¦Nova pasta¦新文件夹¦新しいフォルダー¦Новая папка
+Leave out place, date and camera¦Quitar lugar, fecha y cámara¦Retirer lieu, date et appareil¦Ort, Datum und Kamera weglassen¦Plaats, datum en camera weglaten¦Remover local, data e câmera¦去除地点、日期和相机信息¦場所・日付・カメラ情報を除く¦Убрать место, дату и камеру
+Copied¦Copiado¦Copié¦Kopiert¦Gekopieerd¦Copiado¦已复制¦コピーしました¦Скопировано
+File copied¦Archivo copiado¦Fichier copié¦Datei kopiert¦Bestand gekopieerd¦Arquivo copiado¦已复制文件¦ファイルをコピーしました¦Файл скопирован
+Files copied¦Archivos copiados¦Fichiers copiés¦Dateien kopiert¦Bestanden gekopieerd¦Arquivos copiados¦已复制文件¦ファイルをコピーしました¦Файлы скопированы
+Image copied¦Imagen copiada¦Image copiée¦Bild kopiert¦Afbeelding gekopieerd¦Imagem copiada¦已复制图片¦画像をコピーしました¦Изображение скопировано
+Frame copied¦Fotograma copiado¦Image copiée¦Bild kopiert¦Beeld gekopieerd¦Quadro copiado¦已复制画面¦コマをコピーしました¦Кадр скопирован
+Path copied¦Ruta copiada¦Chemin copié¦Pfad kopiert¦Pad gekopieerd¦Caminho copiado¦已复制路径¦パスをコピーしました¦Путь скопирован
+Position copied¦Posición copiada¦Position copiée¦Position kopiert¦Positie gekopieerd¦Posição copiada¦已复制位置¦位置をコピーしました¦Позиция скопирована
+Colour copied¦Color copiado¦Couleur copiée¦Farbe kopiert¦Kleur gekopieerd¦Cor copiada¦已复制颜色¦色をコピーしました¦Цвет скопирован
+Text copied¦Texto copiado¦Texte copié¦Text kopiert¦Tekst gekopieerd¦Texto copiado¦已复制文字¦文字をコピーしました¦Текст скопирован
+Copied as a file. The image is too large to copy as a picture.¦Copiada como archivo. Es demasiado grande para copiarla como imagen.¦Copiée comme fichier. Elle est trop grande pour être copiée comme image.¦Als Datei kopiert. Als Bild ist es zu groß.¦Als bestand gekopieerd. Als afbeelding is het te groot.¦Copiada como arquivo. É grande demais para copiar como imagem.¦已作为文件复制。图片过大，无法作为图像复制。¦大きすぎるため、ファイルとしてコピーしました。¦Скопировано как файл: изображение слишком велико.
+Copying¦Copiando¦Copie en cours¦Wird kopiert¦Kopiëren¦Copiando¦正在复制¦コピー中¦Копирование
+Could not copy. {}¦No se pudo copiar. {}¦Copie impossible. {}¦Kopieren fehlgeschlagen. {}¦Kopiëren is niet gelukt. {}¦Não foi possível copiar. {}¦无法复制。{}¦コピーできませんでした。{}¦Не удалось скопировать. {}
+Reading the text¦Leyendo el texto¦Lecture du texte¦Text wird gelesen¦Tekst lezen¦Lendo o texto¦正在识别文字¦文字を読み取り中¦Чтение текста
+There is no text that can be read here¦Aquí no hay texto legible¦Aucun texte lisible ici¦Hier ist kein lesbarer Text¦Hier staat geen leesbare tekst¦Não há texto legível aqui¦此处没有可识别的文字¦読み取れる文字がありません¦Здесь нет читаемого текста
+Zoom in on the text first. The picture is too large to read all at once.¦Acerca primero el texto. La imagen es demasiado grande para leerla entera.¦Zoomez d'abord sur le texte. L'image est trop grande pour être lue en une fois.¦Zoome erst auf den Text. Das Bild ist zu groß, um es ganz zu lesen.¦Zoom eerst in op de tekst. De afbeelding is te groot om in één keer te lezen.¦Aproxime o texto primeiro. A imagem é grande demais para ler de uma vez.¦请先放大文字部分，图片过大，无法一次识别。¦先に文字の部分を拡大してください。画像が大きすぎます。¦Сначала приблизьте текст: изображение слишком велико.
+Windows cannot read text in your languages yet. Add a language with text recognition in the Windows settings.¦Windows aún no puede leer texto en tus idiomas. Añade un idioma con reconocimiento de texto en la configuración de Windows.¦Windows ne sait pas encore lire de texte dans vos langues. Ajoutez une langue avec reconnaissance de texte dans les paramètres de Windows.¦Windows kann in deinen Sprachen noch keinen Text lesen. Füge in den Windows-Einstellungen eine Sprache mit Texterkennung hinzu.¦Windows kan nog geen tekst lezen in jouw talen. Voeg in de Windows-instellingen een taal met tekstherkenning toe.¦O Windows ainda não lê texto nos seus idiomas. Adicione um idioma com reconhecimento de texto nas configurações do Windows.¦Windows 尚无法识别您的语言。请在 Windows 设置中添加支持文字识别的语言。¦お使いの言語の文字認識がありません。Windows の設定で文字認識付きの言語を追加してください。¦Windows пока не распознаёт текст на ваших языках. Добавьте язык с распознаванием текста в параметрах Windows.
+Saving¦Guardando¦Enregistrement¦Wird gespeichert¦Opslaan¦Salvando¦正在保存¦保存中¦Сохранение
+Saving {}¦Guardando {}¦Enregistrement de {}¦Speichern: {}¦Opslaan: {}¦Salvando {}¦正在保存 {}¦{} を保存中¦Сохранение: {}
+Saving, {}¦Guardando, {}¦Enregistrement, {}¦Wird gespeichert, {}¦Opslaan, {}¦Salvando, {}¦正在保存，{}¦保存中 {}¦Сохранение, {}
+Saved¦Guardado¦Enregistré¦Gespeichert¦Opgeslagen¦Salvo¦已保存¦保存しました¦Сохранено
+Could not save. {}¦No se pudo guardar. {}¦Enregistrement impossible. {}¦Speichern fehlgeschlagen. {}¦Opslaan is niet gelukt. {}¦Não foi possível salvar. {}¦无法保存。{}¦保存できませんでした。{}¦Не удалось сохранить. {}
+Could not save {}. {}¦No se pudo guardar {1}. {2}¦Impossible d'enregistrer {1}. {2}¦{1} konnte nicht gespeichert werden. {2}¦Kon {1} niet opslaan. {2}¦Não foi possível salvar {1}. {2}¦无法保存 {1}。{2}¦{1} を保存できませんでした。{2}¦Не удалось сохранить {1}. {2}
+Saving stopped. Nothing was written.¦Guardado detenido. No se escribió nada.¦Enregistrement arrêté. Rien n'a été écrit.¦Speichern angehalten. Nichts wurde geschrieben.¦Opslaan gestopt. Er is niets geschreven.¦Salvamento interrompido. Nada foi gravado.¦已停止保存，未写入任何内容。¦保存を中止しました。何も書き込まれていません。¦Сохранение остановлено. Ничего не записано.
+Saving the rotation¦Guardando el giro¦Enregistrement de la rotation¦Drehung wird gespeichert¦Draaiing opslaan¦Salvando a rotação¦正在保存旋转¦回転を保存中¦Сохранение поворота
+Rotation saved¦Giro guardado¦Rotation enregistrée¦Drehung gespeichert¦Draaiing opgeslagen¦Rotação salva¦已保存旋转¦回転を保存しました¦Поворот сохранён
+Clearpane remembers this rotation. The file itself has no place for it.¦Clearpane recuerda este giro. El archivo no puede guardarlo.¦Clearpane retient cette rotation. Le fichier ne peut pas la contenir.¦Clearpane merkt sich diese Drehung. Die Datei selbst hat keinen Platz dafür.¦Clearpane onthoudt deze draaiing. Het bestand zelf kan dat niet.¦O Clearpane lembra esta rotação. O arquivo não pode guardá-la.¦Clearpane 会记住此旋转，文件本身无法保存它。¦この回転は Clearpane が記憶します。ファイルには保存できません。¦Clearpane запомнит этот поворот: сам файл его не хранит.
+Setting the wallpaper¦Cambiando el fondo¦Changement du fond d'écran¦Hintergrundbild wird gesetzt¦Achtergrond instellen¦Definindo o papel de parede¦正在设置壁纸¦壁紙を設定中¦Установка обоев
+This is your wallpaper now¦Ahora es tu fondo de pantalla¦C'est maintenant votre fond d'écran¦Das ist jetzt dein Hintergrundbild¦Dit is nu je achtergrond¦Este é seu papel de parede agora¦已设为壁纸¦壁紙に設定しました¦Теперь это ваши обои
+Could not set the wallpaper. {}¦No se pudo cambiar el fondo. {}¦Impossible de changer le fond d'écran. {}¦Hintergrundbild konnte nicht gesetzt werden. {}¦Achtergrond instellen is niet gelukt. {}¦Não foi possível definir o papel de parede. {}¦无法设置壁纸。{}¦壁紙を設定できませんでした。{}¦Не удалось установить обои. {}
+Could not print. {}¦No se pudo imprimir. {}¦Impression impossible. {}¦Drucken fehlgeschlagen. {}¦Afdrukken is niet gelukt. {}¦Não foi possível imprimir. {}¦无法打印。{}¦印刷できませんでした。{}¦Не удалось напечатать. {}
+The windows zoom and move together. Press C to end that.¦Las ventanas se mueven juntas. Pulsa C para terminar.¦Les fenêtres bougent ensemble. Appuyez sur C pour arrêter.¦Die Fenster bewegen sich gemeinsam. Mit C beenden.¦De vensters bewegen samen. Druk op C om te stoppen.¦As janelas se movem juntas. Pressione C para parar.¦各窗口将同步缩放和移动。按 C 结束。¦ウィンドウが連動します。C キーで終了します。¦Окна двигаются вместе. Нажмите C, чтобы закончить.
+The windows move on their own again¦Las ventanas vuelven a moverse por separado¦Les fenêtres sont de nouveau indépendantes¦Die Fenster bewegen sich wieder einzeln¦De vensters bewegen weer los van elkaar¦As janelas voltaram a ser independentes¦各窗口已恢复独立¦ウィンドウの連動を解除しました¦Окна снова двигаются отдельно
+There is only one file in this folder. Open another one first.¦Solo hay un archivo en esta carpeta. Abre otro primero.¦Il n'y a qu'un fichier dans ce dossier. Ouvrez-en un autre d'abord.¦In diesem Ordner ist nur eine Datei. Öffne erst eine zweite.¦Er staat maar één bestand in deze map. Open eerst een ander.¦Só há um arquivo nesta pasta. Abra outro primeiro.¦此文件夹中只有一个文件，请先打开另一个。¦このフォルダーのファイルは 1 つだけです。先に別のファイルを開いてください。¦В этой папке только один файл. Сначала откройте другой.
+There is only one file in this folder¦Solo hay un archivo en esta carpeta¦Il n'y a qu'un fichier dans ce dossier¦In diesem Ordner ist nur eine Datei¦Er staat maar één bestand in deze map¦Só há um arquivo nesta pasta¦此文件夹中只有一个文件¦このフォルダーのファイルは 1 つだけです¦В этой папке только один файл
+Zoom and place stay for the next photo¦El zoom y la posición se mantienen¦Le zoom et la position sont conservés¦Zoom und Stelle bleiben beim nächsten Foto¦Zoom en plek blijven bij de volgende foto¦O zoom e a posição serão mantidos¦下一张照片将保持缩放和位置¦次の写真でもズームと位置を維持します¦Масштаб и место сохранятся
+Every photo starts fitted to the window¦Cada foto se ajusta a la ventana¦Chaque photo s'ajuste à la fenêtre¦Jedes Foto beginnt passend zum Fenster¦Elke foto begint passend in het venster¦Cada foto começa ajustada à janela¦每张照片将适应窗口显示¦写真ごとにウィンドウに合わせます¦Каждое фото вписывается в окно
+This window stays on top¦Esta ventana queda siempre visible¦Cette fenêtre reste au premier plan¦Dieses Fenster bleibt vorn¦Dit venster blijft bovenop¦Esta janela fica sempre visível¦此窗口已置顶¦このウィンドウを手前に固定しました¦Окно останется поверх остальных
+This window no longer stays on top¦Esta ventana ya no queda siempre visible¦Cette fenêtre ne reste plus au premier plan¦Dieses Fenster bleibt nicht mehr vorn¦Dit venster blijft niet meer bovenop¦Esta janela não fica mais sempre visível¦此窗口已取消置顶¦手前の固定を解除しました¦Окно больше не закреплено сверху
+Showing the subfolders too¦Se muestran también las subcarpetas¦Les sous-dossiers sont aussi affichés¦Unterordner werden mit gezeigt¦Submappen worden ook getoond¦Mostrando também as subpastas¦同时显示子文件夹¦サブフォルダーも表示しています¦Показаны и вложенные папки
+Unpacking¦Descomprimiendo¦Décompression¦Wird entpackt¦Uitpakken¦Descompactando¦正在解压¦展開中¦Распаковка
+There is nothing in this folder that Clearpane can show.¦En esta carpeta no hay nada que Clearpane pueda mostrar.¦Ce dossier ne contient rien que Clearpane puisse afficher.¦In diesem Ordner ist nichts, was Clearpane zeigen kann.¦In deze map staat niets dat Clearpane kan tonen.¦Não há nada nesta pasta que o Clearpane possa mostrar.¦此文件夹中没有 Clearpane 可显示的内容。¦このフォルダーに表示できるものはありません。¦В этой папке нет ничего, что может показать Clearpane.
+There are no pictures in this archive.¦No hay imágenes en este archivo comprimido.¦Aucune image dans cette archive.¦In diesem Archiv sind keine Bilder.¦Er zitten geen foto's in dit archief.¦Não há imagens neste arquivo compactado.¦此压缩包中没有图片。¦このアーカイブに画像はありません。¦В этом архиве нет изображений.
+There is no picture or file to paste¦No hay imagen ni archivo que pegar¦Aucune image ni aucun fichier à coller¦Kein Bild und keine Datei zum Einfügen¦Er is geen afbeelding of bestand om te plakken¦Não há imagem nem arquivo para colar¦没有可粘贴的图片或文件¦貼り付ける画像やファイルがありません¦Нет изображения или файла для вставки
+Slideshow stopped¦Presentación detenida¦Diaporama arrêté¦Diashow beendet¦Diavoorstelling gestopt¦Apresentação interrompida¦幻灯片已停止¦スライドショーを停止しました¦Слайд-шоу остановлено
+Open photos, videos and sound with Clearpane¦Abrir fotos, vídeos y sonido con Clearpane¦Ouvrir photos, vidéos et sons avec Clearpane¦Fotos, Videos und Ton mit Clearpane öffnen¦Foto's, video's en geluid openen met Clearpane¦Abrir fotos, vídeos e sons com o Clearpane¦用 Clearpane 打开照片、视频和音频¦写真・動画・音声を Clearpane で開く¦Открывать фото, видео и звук в Clearpane
+Make this my default viewer¦Usar como predeterminado¦Définir par défaut¦Als Standard festlegen¦Als standaard instellen¦Tornar padrão¦设为默认¦既定のアプリにする¦Сделать основным
+Size¦Tamaño¦Taille¦Größe¦Grootte¦Tamanho¦尺寸¦サイズ¦Размер
+File¦Archivo¦Fichier¦Datei¦Bestand¦Arquivo¦文件¦ファイル¦Файл
+Colours¦Colores¦Couleurs¦Farben¦Kleuren¦Cores¦色彩¦色空間¦Цвета
+Camera¦Cámara¦Appareil¦Kamera¦Camera¦Câmera¦相机¦カメラ¦Камера
+Shutter¦Obturador¦Vitesse¦Verschluss¦Sluiter¦Obturador¦快门¦シャッター¦Выдержка
+Aperture¦Apertura¦Ouverture¦Blende¦Diafragma¦Abertura¦光圈¦絞り¦Диафрагма
+Taken¦Tomada¦Prise le¦Aufnahme¦Genomen¦Tirada em¦拍摄时间¦撮影日時¦Снято
+Focal length¦Dist. focal¦Focale¦Brennweite¦Brandpunt¦Dist. focal¦焦距¦焦点距離¦Фокус
+Lens¦Objetivo¦Objectif¦Objektiv¦Lens¦Lente¦镜头¦レンズ¦Объектив
+Place¦Lugar¦Lieu¦Ort¦Plaats¦Local¦地点¦場所¦Место
+Changed¦Modificado¦Modifié¦Geändert¦Gewijzigd¦Modificado¦修改时间¦更新日時¦Изменён
+Folder¦Carpeta¦Dossier¦Ordner¦Map¦Pasta¦文件夹¦フォルダー¦Папка
+Length¦Duración¦Durée¦Länge¦Duur¦Duração¦时长¦長さ¦Длина
+Video¦Vídeo¦Vidéo¦Video¦Video¦Vídeo¦视频¦動画¦Видео
+Sound¦Sonido¦Son¦Ton¦Geluid¦Som¦声音¦音声¦Звук
+Bit rate¦Tasa de bits¦Débit¦Bitrate¦Bitrate¦Taxa de bits¦比特率¦ビットレート¦Битрейт
+Title¦Título¦Titre¦Titel¦Titel¦Título¦标题¦タイトル¦Название
+By¦De¦De¦Von¦Van¦De¦作者¦作者¦Автор
+Show the place on a map¦Ver el lugar en un mapa¦Voir le lieu sur une carte¦Ort auf der Karte zeigen¦Plaats op de kaart tonen¦Ver o local no mapa¦在地图上显示¦地図で場所を表示¦Показать место на карте
+{}, {#} megapixels¦{1}, {2} megapíxeles¦{1}, {2} mégapixels¦{1}, {2} Megapixel¦{1}, {2} megapixels¦{1}, {2} megapixels¦{1}，{2} 百万像素¦{1}、{2} メガピクセル¦{1}, {2} Мп
+{}, {#} gigapixels¦{1}, {2} gigapíxeles¦{1}, {2} gigapixels¦{1}, {2} Gigapixel¦{1}, {2} gigapixels¦{1}, {2} gigapixels¦{1}，{2} 十亿像素¦{1}、{2} ギガピクセル¦{1}, {2} Гп
+Look¦Aspecto¦Apparence¦Aussehen¦Uiterlijk¦Aparência¦外观¦外観¦Вид
+Dark¦Oscuro¦Sombre¦Dunkel¦Donker¦Escuro¦深色¦ダーク¦Тёмный
+Light¦Claro¦Clair¦Hell¦Licht¦Claro¦浅色¦ライト¦Светлый
+System¦Sistema¦Système¦System¦Systeem¦Sistema¦跟随系统¦システム¦Система
+Language¦Idioma¦Langue¦Sprache¦Taal¦Idioma¦语言¦言語¦Язык
+Like Windows¦Como Windows¦Comme Windows¦Wie Windows¦Zoals Windows¦Como o Windows¦与 Windows 相同¦Windows と同じ¦Как в Windows
+Mouse wheel on photos¦Rueda del ratón¦Molette de la souris¦Mausrad bei Fotos¦Muiswiel bij foto's¦Roda do mouse nas fotos¦照片上的鼠标滚轮¦写真でのホイール操作¦Колесо мыши
+Zooms¦Zoom¦Zoom¦Zoomt¦Zoomt¦Zoom¦缩放¦ズーム¦Масштаб
+Next photo¦Foto siguiente¦Photo suivante¦Nächstes Foto¦Volgende foto¦Próxima foto¦下一张¦次の写真¦Следующее
+Zoom speed¦Velocidad del zoom¦Vitesse du zoom¦Zoomtempo¦Zoomsnelheid¦Velocidade do zoom¦缩放速度¦ズーム速度¦Скорость масштаба
+Videos and sound¦Vídeos y sonido¦Vidéos et sons¦Videos und Ton¦Video en geluid¦Vídeos e sons¦视频和音频¦動画と音声¦Видео и звук
+Play as soon as they open¦Reproducir al abrir¦Lire dès l'ouverture¦Beim Öffnen abspielen¦Meteen afspelen¦Reproduzir ao abrir¦打开后立即播放¦開いたらすぐ再生¦Воспроизводить сразу
+Continue long ones where I stopped¦Seguir los largos donde los dejé¦Reprendre les longs où je me suis arrêté¦Lange dort fortsetzen, wo ich aufhörte¦Lange hervatten waar ik stopte¦Continuar os longos de onde parei¦长视频从上次位置继续¦長いものは続きから再生¦Продолжать длинные с места остановки
+Repeat videos under 30 seconds¦Repetir vídeos de menos de 30 segundos¦Répéter les vidéos de moins de 30 secondes¦Videos unter 30 Sekunden wiederholen¦Video's korter dan 30 seconden herhalen¦Repetir vídeos com menos de 30 segundos¦循环播放 30 秒以内的视频¦30 秒未満の動画を繰り返す¦Повторять видео короче 30 секунд
+Seconds for each photo¦Segundos por foto¦Secondes par photo¦Sekunden pro Foto¦Seconden per foto¦Segundos por foto¦每张照片的秒数¦1 枚あたりの秒数¦Секунд на фото
+Mixed order¦Orden aleatorio¦Ordre aléatoire¦Gemischte Reihenfolge¦Willekeurige volgorde¦Ordem aleatória¦随机顺序¦ランダム順¦Случайный порядок
+Saving a copy¦Guardar una copia¦Enregistrer une copie¦Kopie speichern¦Kopie opslaan¦Salvar uma cópia¦保存副本¦コピーの保存¦Сохранение копии
+Original¦Original¦Original¦Original¦Origineel¦Original¦原格式¦元の形式¦Исходный
+JPG quality¦Calidad JPG¦Qualité JPG¦JPG-Qualität¦JPG-kwaliteit¦Qualidade JPG¦JPG 质量¦JPG 画質¦Качество JPG
+JPG quality {#}¦Calidad JPG {}¦Qualité JPG {}¦JPG-Qualität {}¦JPG-kwaliteit {}¦Qualidade JPG {}¦JPG 质量 {}¦JPG 画質 {}¦Качество JPG {}
+Opening files¦Abrir archivos¦Ouverture des fichiers¦Dateien öffnen¦Bestanden openen¦Abrir arquivos¦打开文件¦ファイルを開くとき¦Открытие файлов
+Another file opens¦Otro archivo se abre¦Un autre fichier s'ouvre¦Weitere Datei öffnet sich¦Volgend bestand opent¦Outro arquivo abre¦打开另一个文件时¦別のファイルを開く場所¦Другой файл открывается
+In a new window¦En otra ventana¦Nouvelle fenêtre¦In neuem Fenster¦In nieuw venster¦Em nova janela¦在新窗口¦新しいウィンドウ¦В новом окне
+Here¦Aquí¦Ici¦Hier¦Hier¦Aqui¦在此窗口¦ここ¦Здесь
+Stay ready in the background¦Seguir listo en segundo plano¦Rester prêt en arrière-plan¦Im Hintergrund bereithalten¦Klaarstaan op de achtergrond¦Ficar pronto em segundo plano¦在后台保持就绪¦バックグラウンドで待機¦Быть наготове в фоне
+Clearpane opens your photos¦Clearpane abre tus fotos¦Clearpane ouvre vos photos¦Clearpane öffnet deine Fotos¦Clearpane opent je foto's¦O Clearpane abre suas fotos¦照片由 Clearpane 打开¦写真は Clearpane で開きます¦Clearpane открывает ваши фото
+Default app for photos, videos and sound¦Aplicación predeterminada¦Application par défaut¦Standard-App¦Standaardapp¦Aplicativo padrão¦默认应用¦既定のアプリ¦Программа по умолчанию
+Choose in Windows¦Elegir en Windows¦Choisir dans Windows¦In Windows wählen¦Kiezen in Windows¦Escolher no Windows¦在 Windows 中选择¦Windows で選ぶ¦Выбрать в Windows
+Overviews of huge images¦Vistas de imágenes enormes¦Aperçus des images géantes¦Übersichten riesiger Bilder¦Overzichten van enorme afbeeldingen¦Prévias de imagens enormes¦超大图片的预览缓存¦巨大画像のプレビュー¦Обзоры огромных изображений
+Use up to {} GB¦Usar hasta {} GB¦Jusqu'à {} Go¦Bis zu {} GB nutzen¦Tot {} GB gebruiken¦Usar até {} GB¦最多使用 {} GB¦最大 {} GB 使用¦Не более {} ГБ
+Do not keep them¦No conservarlas¦Ne pas les garder¦Nicht behalten¦Niet bewaren¦Não guardar¦不保留¦保存しない¦Не хранить
+Room for overviews¦Espacio para vistas¦Espace pour les aperçus¦Platz für Übersichten¦Ruimte voor overzichten¦Espaço para prévias¦缓存空间¦プレビューの容量¦Место для обзоров
+{} used¦{} en uso¦{} utilisés¦{} belegt¦{} in gebruik¦{} em uso¦已用 {}¦{} 使用中¦Занято {}
+Other folder¦Otra carpeta¦Autre dossier¦Anderer Ordner¦Andere map¦Outra pasta¦其他文件夹¦別の場所¦Другая папка
+Clear¦Vaciar¦Vider¦Leeren¦Leegmaken¦Limpar¦清除¦消去¦Очистить
+In {}¦En {}¦Dans {}¦In {}¦In {}¦Em {}¦位于 {}¦場所: {}¦В {}
+The drive has only {} free, so no new ones are kept. Huge images still open, the overview is just made again each time.¦A la unidad solo le quedan {}, así que no se guardan más. Las imágenes enormes se abren igual, pero la vista se crea cada vez.¦Il ne reste que {} sur le lecteur, donc aucun nouvel aperçu n'est gardé. Les images géantes s'ouvrent quand même.¦Auf dem Laufwerk sind nur {} frei, daher werden keine neuen behalten. Riesige Bilder öffnen sich trotzdem.¦Er is maar {} vrij, dus worden er geen nieuwe bewaard. Enorme afbeeldingen openen gewoon.¦A unidade só tem {} livres, então novas prévias não são guardadas. Imagens enormes ainda abrem.¦驱动器仅剩 {}，因此不再保留新的预览。超大图片仍可打开。¦空き容量が {} しかないため新しいプレビューは保存しません。巨大画像は開けます。¦Свободно только {}, поэтому новые обзоры не сохраняются. Огромные изображения всё равно открываются.
+Licences¦Licencias¦Licences¦Lizenzen¦Licenties¦Licenças¦许可证¦ライセンス¦Лицензии
+Look for updates¦Buscar actualizaciones¦Rechercher des mises à jour¦Nach Updates suchen¦Updates zoeken¦Buscar atualizações¦检查更新¦更新を確認¦Проверить обновления
+Get it¦Obtenerla¦L'obtenir¦Holen¦Ophalen¦Baixar¦获取¦入手¦Скачать
+Looking¦Buscando¦Recherche¦Suche läuft¦Zoeken¦Buscando¦正在检查¦確認中¦Проверка
+Version {} is out.¦La versión {} ya está disponible.¦La version {} est disponible.¦Version {} ist da.¦Versie {} is uit.¦A versão {} está disponível.¦版本 {} 已发布。¦バージョン {} が公開されています。¦Вышла версия {}.
+This is the newest version.¦Tienes la versión más reciente.¦Vous avez la dernière version.¦Das ist die neueste Version.¦Dit is de nieuwste versie.¦Esta é a versão mais recente.¦已是最新版本。¦最新バージョンです。¦Это последняя версия.
+Could not look for updates. {}¦No se pudo buscar actualizaciones. {}¦Recherche impossible. {}¦Die Suche nach Updates schlug fehl. {}¦Zoeken naar updates is niet gelukt. {}¦Não foi possível buscar atualizações. {}¦无法检查更新。{}¦更新を確認できませんでした。{}¦Не удалось проверить обновления. {}
+Play¦Reproducir¦Lire¦Abspielen¦Afspelen¦Reproduzir¦播放¦再生¦Воспроизвести
+Pause¦Pausa¦Pause¦Pause¦Pauze¦Pausar¦暂停¦一時停止¦Пауза
+Position¦Posición¦Position¦Position¦Positie¦Posição¦位置¦位置¦Позиция
+Volume¦Volumen¦Volume¦Lautstärke¦Volume¦Volume¦音量¦音量¦Громкость
+Volume {}¦Volumen {}¦Volume {}¦Lautstärke {}¦Volume {}¦Volume {}¦音量 {}¦音量 {}¦Громкость {}
+Mute¦Silenciar¦Couper le son¦Stumm¦Dempen¦Silenciar¦静音¦ミュート¦Без звука
+Sound on¦Activar sonido¦Rétablir le son¦Ton an¦Geluid aan¦Ativar som¦开启声音¦音を出す¦Включить звук
+Speed¦Velocidad¦Vitesse¦Tempo¦Snelheid¦Velocidade¦速度¦速度¦Скорость
+Subtitles and languages¦Subtítulos e idiomas¦Sous-titres et langues¦Untertitel und Sprachen¦Ondertitels en talen¦Legendas e idiomas¦字幕和语言¦字幕と言語¦Субтитры и языки
+No subtitles¦Sin subtítulos¦Sans sous-titres¦Keine Untertitel¦Geen ondertitels¦Sem legendas¦无字幕¦字幕なし¦Без субтитров
+Continues at {}¦Continúa en {}¦Reprise à {}¦Geht weiter bei {}¦Gaat verder op {}¦Continua em {}¦从 {} 继续¦{} から再開¦Продолжение с {}
+Start over¦Empezar de nuevo¦Depuis le début¦Von vorn¦Opnieuw beginnen¦Recomeçar¦从头开始¦最初から¦Сначала
+Editor¦Editor¦Éditeur¦Editor¦Editor¦Editor¦编辑器¦エディター¦Редактор
+Crop¦Recortar¦Recadrer¦Zuschneiden¦Bijsnijden¦Cortar¦裁剪¦切り抜き¦Обрезка
+Filters¦Filtros¦Filtres¦Filter¦Filters¦Filtros¦滤镜¦フィルター¦Фильтры
+Markup¦Marcar¦Annoter¦Markieren¦Markeren¦Marcar¦标注¦書き込み¦Пометки
+Retouch¦Retocar¦Retoucher¦Retusche¦Retoucheren¦Retocar¦修饰¦修整¦Ретушь
+Resize¦Tamaño¦Taille¦Größe¦Formaat¦Tamanho¦大小¦サイズ¦Размер
+Save as¦Guardar como¦Enregistrer sous¦Speichern als¦Opslaan als¦Salvar como¦另存为¦名前を付けて保存¦Сохранить как
+Replace original¦Sustituir el original¦Remplacer l'original¦Original ersetzen¦Origineel vervangen¦Substituir o original¦替换原文件¦元のファイルを置き換え¦Заменить оригинал
+Remove date, place and camera¦Quitar fecha, lugar y cámara¦Retirer date, lieu et appareil¦Datum, Ort und Kamera entfernen¦Datum, plaats en camera weglaten¦Remover data, local e câmera¦去除日期、地点和相机¦日付・場所・カメラ情報を削除¦Убрать дату, место и камеру
+More ways to save¦Más formas de guardar¦Autres façons d'enregistrer¦Weitere Speicherarten¦Meer manieren om op te slaan¦Mais formas de salvar¦更多保存方式¦その他の保存方法¦Другие способы сохранения
+Compare¦Comparar¦Comparer¦Vergleichen¦Vergelijken¦Comparar¦对比¦比較¦Сравнить
+Shape¦Forma¦Format¦Form¦Vorm¦Formato¦比例¦比率¦Формат
+Free¦Libre¦Libre¦Frei¦Vrij¦Livre¦自由¦自由¦Свободно
+Custom¦Otra¦Autre¦Eigene¦Eigen¦Outro¦自定义¦指定¦Своё
+Straighten¦Enderezar¦Redresser¦Ausrichten¦Rechtzetten¦Endireitar¦拉直¦傾き補正¦Выровнять
+Perspective¦Perspectiva¦Perspective¦Perspektive¦Perspectief¦Perspectiva¦透视¦遠近補正¦Перспектива
+Up and down¦Vertical¦Vertical¦Vertikal¦Verticaal¦Vertical¦垂直¦縦方向¦Вертикаль
+Sideways¦Horizontal¦Horizontal¦Horizontal¦Horizontaal¦Horizontal¦水平¦横方向¦Горизонталь
+Turn and mirror¦Girar y reflejar¦Pivoter et retourner¦Drehen und spiegeln¦Draaien en spiegelen¦Girar e espelhar¦旋转和镜像¦回転と反転¦Поворот и отражение
+Mirror sideways¦Reflejar en horizontal¦Retourner horizontalement¦Horizontal spiegeln¦Horizontaal spiegelen¦Espelhar na horizontal¦水平镜像¦左右反転¦Отразить по горизонтали
+Mirror upside down¦Reflejar en vertical¦Retourner verticalement¦Vertikal spiegeln¦Verticaal spiegelen¦Espelhar na vertical¦垂直镜像¦上下反転¦Отразить по вертикали
+Empty corners¦Esquinas vacías¦Coins vides¦Leere Ecken¦Lege hoeken¦Cantos vazios¦空白角落¦空いた角¦Пустые углы
+Cut off¦Cortar¦Couper¦Weg¦Weg¦Cortar¦裁掉¦切る¦Срезать
+White¦Blanco¦Blanc¦Weiß¦Wit¦Branco¦白色¦白¦Белый
+Black¦Negro¦Noir¦Schwarz¦Zwart¦Preto¦黑色¦黒¦Чёрный
+Reset¦Restablecer¦Réinitialiser¦Zurücksetzen¦Herstellen¦Redefinir¦重置¦リセット¦Сбросить
+Auto¦Auto¦Auto¦Auto¦Auto¦Auto¦自动¦自動¦Авто
+Curves and histogram¦Curvas e histograma¦Courbes et histogramme¦Kurven und Histogramm¦Curven en histogram¦Curvas e histograma¦曲线和直方图¦カーブとヒストグラム¦Кривые и гистограмма
+Hide curves¦Ocultar curvas¦Masquer les courbes¦Kurven ausblenden¦Curven verbergen¦Ocultar curvas¦隐藏曲线¦カーブを隠す¦Скрыть кривые
+All¦Todos¦Tout¦Alle¦Alle¦Todos¦全部¦すべて¦Все
+Red¦Rojo¦Rouge¦Rot¦Rood¦Vermelho¦红¦赤¦Красный
+Green¦Verde¦Vert¦Grün¦Groen¦Verde¦绿¦緑¦Зелёный
+Blue¦Azul¦Bleu¦Blau¦Blauw¦Azul¦蓝¦青¦Синий
+Click to add a point. Drag it out of the box to remove it.¦Haz clic para añadir un punto. Arrástralo fuera para quitarlo.¦Cliquez pour ajouter un point. Faites-le glisser dehors pour l'enlever.¦Klicke, um einen Punkt zu setzen. Ziehe ihn hinaus, um ihn zu entfernen.¦Klik om een punt toe te voegen. Sleep het eruit om het te verwijderen.¦Clique para adicionar um ponto. Arraste para fora para removê-lo.¦点击添加控制点，拖出方框可删除。¦クリックで点を追加、枠の外へドラッグで削除します。¦Щёлкните, чтобы добавить точку. Вытащите её за рамку, чтобы удалить.
+Save your changes?¦¿Guardar los cambios?¦Enregistrer les modifications ?¦Änderungen speichern?¦Wijzigingen opslaan?¦Salvar as alterações?¦保存更改？¦変更を保存しますか?¦Сохранить изменения?
+The original file is untouched.¦El archivo original no se ha tocado.¦Le fichier original est intact.¦Die Originaldatei ist unverändert.¦Het originele bestand is onaangeroerd.¦O arquivo original está intacto.¦原文件未被改动。¦元のファイルは変更されていません。¦Исходный файл не тронут.
+Discard¦Descartar¦Abandonner¦Verwerfen¦Weggooien¦Descartar¦放弃¦破棄¦Не сохранять
+Keep editing¦Seguir editando¦Continuer¦Weiter bearbeiten¦Verder bewerken¦Continuar¦继续编辑¦編集を続ける¦Продолжить
+Exposure¦Exposición¦Exposition¦Belichtung¦Belichting¦Exposição¦曝光¦露出¦Экспозиция
+Contrast¦Contraste¦Contraste¦Kontrast¦Contrast¦Contraste¦对比度¦コントラスト¦Контраст
+Highlights¦Luces altas¦Hautes lumières¦Lichter¦Hooglichten¦Realces¦高光¦ハイライト¦Света
+Shadows¦Sombras¦Ombres¦Schatten¦Schaduwen¦Sombras¦阴影¦シャドウ¦Тени
+Whites¦Blancos¦Blancs¦Weiß¦Wit¦Brancos¦白色色阶¦白レベル¦Белые
+Blacks¦Negros¦Noirs¦Schwarz¦Zwart¦Pretos¦黑色色阶¦黒レベル¦Чёрные
+Warmth¦Calidez¦Chaleur¦Wärme¦Warmte¦Calor¦色温¦色温度¦Теплота
+Tint¦Matiz¦Teinte¦Farbton¦Tint¦Matiz¦色调¦色かぶり¦Оттенок
+Saturation¦Saturación¦Saturation¦Sättigung¦Verzadiging¦Saturação¦饱和度¦彩度¦Насыщенность
+Vibrance¦Intensidad¦Vibrance¦Dynamik¦Levendigheid¦Vibração¦鲜艳度¦自然な彩度¦Сочность
+Sharpness¦Nitidez¦Netteté¦Schärfe¦Scherpte¦Nitidez¦锐度¦シャープ¦Резкость
+Clarity¦Claridad¦Clarté¦Klarheit¦Helderheid¦Claridade¦清晰度¦明瞭度¦Чёткость
+Less noise¦Menos ruido¦Moins de bruit¦Weniger Rauschen¦Minder ruis¦Menos ruído¦降噪¦ノイズ低減¦Меньше шума
+Vignette¦Viñeta¦Vignettage¦Vignette¦Vignet¦Vinheta¦暗角¦周辺減光¦Виньетка
+None¦Ninguno¦Aucun¦Keiner¦Geen¦Nenhum¦无¦なし¦Нет
+Strength¦Intensidad¦Intensité¦Stärke¦Sterkte¦Intensidade¦强度¦強さ¦Сила
+Colour¦Color¦Couleur¦Farbe¦Kleur¦Cor¦颜色¦色¦Цвет
+Thickness¦Grosor¦Épaisseur¦Dicke¦Dikte¦Espessura¦粗细¦太さ¦Толщина
+Pen¦Bolígrafo¦Stylo¦Stift¦Pen¦Caneta¦画笔¦ペン¦Ручка
+Highlighter¦Resaltador¦Surligneur¦Textmarker¦Markeerstift¦Marca-texto¦荧光笔¦蛍光ペン¦Маркер
+Arrow¦Flecha¦Flèche¦Pfeil¦Pijl¦Seta¦箭头¦矢印¦Стрелка
+Line¦Línea¦Ligne¦Linie¦Lijn¦Linha¦直线¦直線¦Линия
+Rectangle¦Rectángulo¦Rectangle¦Rechteck¦Rechthoek¦Retângulo¦矩形¦四角形¦Прямоугольник
+Ellipse¦Elipse¦Ellipse¦Ellipse¦Ellips¦Elipse¦椭圆¦楕円¦Эллипс
+Text¦Texto¦Texte¦Text¦Tekst¦Texto¦文字¦文字¦Текст
+Numbered steps¦Pasos numerados¦Étapes numérotées¦Nummerierte Schritte¦Genummerde stappen¦Passos numerados¦编号步骤¦番号¦Нумерация шагов
+Solid block¦Bloque sólido¦Bloc plein¦Fester Block¦Dicht blok¦Bloco sólido¦实心遮挡¦塗りつぶし¦Сплошной блок
+Blur¦Desenfocar¦Flou¦Weichzeichnen¦Vervagen¦Desfocar¦模糊¦ぼかし¦Размытие
+Yellow¦Amarillo¦Jaune¦Gelb¦Geel¦Amarelo¦黄¦黄¦Жёлтый
+Pink¦Rosa¦Rose¦Rosa¦Roze¦Rosa¦粉¦ピンク¦Розовый
+Draw with the mouse. Shift makes a straight line.¦Dibuja con el ratón. Mayús hace una línea recta.¦Dessinez avec la souris. Maj trace une ligne droite.¦Zeichne mit der Maus. Umschalt macht eine gerade Linie.¦Teken met de muis. Shift maakt een rechte lijn.¦Desenhe com o mouse. Shift faz uma linha reta.¦用鼠标绘制，按住 Shift 画直线。¦マウスで描きます。Shift で直線になります。¦Рисуйте мышью. Shift даёт прямую линию.
+Drag to draw. Shift keeps it straight or even.¦Arrastra para dibujar. Mayús lo mantiene recto o regular.¦Faites glisser pour dessiner. Maj garde des formes régulières.¦Ziehen zum Zeichnen. Umschalt hält es gerade oder gleichmäßig.¦Sleep om te tekenen. Shift houdt het recht of gelijk.¦Arraste para desenhar. Shift mantém reto ou regular.¦拖动绘制，按住 Shift 保持笔直或等比。¦ドラッグで描きます。Shift でまっすぐ・均等になります。¦Тяните, чтобы рисовать. Shift держит форму ровной.
+Drag to move it. Delete removes it.¦Arrastra para moverlo. Supr lo quita.¦Faites glisser pour déplacer. Suppr l'enlève.¦Ziehen zum Verschieben. Entf entfernt es.¦Sleep om te verplaatsen. Delete verwijdert het.¦Arraste para mover. Delete remove.¦拖动可移动，按 Delete 删除。¦ドラッグで移動、Delete で削除します。¦Тяните, чтобы сдвинуть. Delete удаляет.
+Click where the words should start.¦Haz clic donde deba empezar el texto.¦Cliquez là où le texte doit commencer.¦Klicke dorthin, wo der Text beginnen soll.¦Klik waar de tekst moet beginnen.¦Clique onde o texto deve começar.¦点击文字的起始位置。¦文字を始める場所をクリックしてください。¦Щёлкните там, где начать текст.
+Click to place the next number.¦Haz clic para poner el siguiente número.¦Cliquez pour placer le numéro suivant.¦Klicke, um die nächste Zahl zu setzen.¦Klik om het volgende nummer te plaatsen.¦Clique para pôr o próximo número.¦点击放置下一个编号。¦クリックで次の番号を置きます。¦Щёлкните, чтобы поставить следующий номер.
+Drag over what nobody should see. What lies below is not in the saved file.¦Arrastra sobre lo que nadie debe ver. Lo de debajo no queda en el archivo guardado.¦Couvrez ce que personne ne doit voir. Ce qui est dessous n'est pas dans le fichier enregistré.¦Ziehe über das, was niemand sehen soll. Was darunter liegt, ist nicht in der gespeicherten Datei.¦Sleep over wat niemand mag zien. Wat eronder zit, staat niet in het opgeslagen bestand.¦Arraste sobre o que ninguém deve ver. O que está embaixo não fica no arquivo salvo.¦拖动覆盖需要隐藏的内容，保存的文件中不会包含被覆盖的部分。¦見せたくない部分をドラッグします。下の内容は保存ファイルに残りません。¦Закройте то, что никто не должен видеть. Скрытое не попадёт в сохранённый файл.
+Drag over a face or a place. For passwords and addresses the solid block is safer.¦Arrastra sobre una cara o un lugar. Para contraseñas y direcciones es más seguro el bloque sólido.¦Couvrez un visage ou un lieu. Pour les mots de passe et adresses, le bloc plein est plus sûr.¦Ziehe über ein Gesicht oder einen Ort. Für Passwörter und Adressen ist der feste Block sicherer.¦Sleep over een gezicht of plek. Voor wachtwoorden en adressen is het dichte blok veiliger.¦Arraste sobre um rosto ou lugar. Para senhas e endereços, o bloco sólido é mais seguro.¦拖动覆盖人脸或地点。密码和地址请使用实心遮挡，更安全。¦顔や場所をドラッグします。パスワードや住所には塗りつぶしの方が安全です。¦Проведите по лицу или месту. Для паролей и адресов надёжнее сплошной блок.
+Remove all¦Quitar todo¦Tout enlever¦Alle entfernen¦Alles verwijderen¦Remover tudo¦全部移除¦すべて削除¦Убрать всё
+Remove spot¦Quitar mancha¦Enlever tache¦Fleck entfernen¦Vlek verwijderen¦Tirar mancha¦去除污点¦しみを消す¦Убрать пятно
+Copy¦Copiar¦Copier¦Kopieren¦Kopiëren¦Copiar¦复制¦コピー¦Копия
+Red eye¦Ojos rojos¦Yeux rouges¦Rote Augen¦Rode ogen¦Olho vermelho¦红眼¦赤目¦Красные глаза
+Repair¦Reparar¦Réparer¦Reparatur¦Herstellen¦Reparo¦修复¦修復¦Исправление
+Brush¦Pincel¦Pinceau¦Pinsel¦Penseel¦Pincel¦笔刷¦ブラシ¦Кисть
+Paint over a spot, a wire or a scratch. It is filled from what lies around it.¦Pinta sobre una mancha, un cable o un arañazo. Se rellena con lo que hay alrededor.¦Peignez une tache, un fil ou une rayure. La zone est remplie avec ce qui l'entoure.¦Male über einen Fleck, ein Kabel oder einen Kratzer. Er wird aus der Umgebung gefüllt.¦Verf over een vlek, draad of kras. Het wordt gevuld met wat eromheen ligt.¦Pinte sobre uma mancha, fio ou risco. A área é preenchida com o que há em volta.¦涂抹污点、电线或划痕，将用周围内容填充。¦しみ・電線・傷を塗ると、周りの絵柄で埋めます。¦Закрасьте пятно, провод или царапину: место заполнится тем, что вокруг.
+Remove all repairs¦Quitar los arreglos¦Annuler les retouches¦Reparaturen entfernen¦Alle herstellingen wissen¦Remover reparos¦移除所有修复¦修復をすべて取り消す¦Убрать исправления
+Size in pixels¦Tamaño en píxeles¦Taille en pixels¦Größe in Pixeln¦Formaat in pixels¦Tamanho em pixels¦像素尺寸¦ピクセル数¦Размер в пикселях
+Percent¦Porcentaje¦Pourcentage¦Prozent¦Procent¦Porcentagem¦百分比¦パーセント¦Проценты
+Now {} x {}. The shape always stays the same.¦Ahora {1} x {2}. La proporción se mantiene.¦Actuellement {1} x {2}. Les proportions sont gardées.¦Jetzt {1} x {2}. Das Seitenverhältnis bleibt gleich.¦Nu {1} x {2}. De verhouding blijft gelijk.¦Agora {1} x {2}. A proporção é mantida.¦当前 {1} x {2}，始终保持比例。¦現在 {1} x {2}。縦横比は変わりません。¦Сейчас {1} x {2}. Пропорции сохраняются.
+Largest file¦Archivo máximo¦Taille maximale¦Größte Datei¦Grootste bestand¦Arquivo máximo¦文件大小上限¦最大ファイルサイズ¦Предел размера файла
+Any¦Libre¦Libre¦Egal¦Vrij¦Livre¦不限¦自由¦Любой
+Saves as JPG. The quality goes down first, then the number of pixels.¦Se guarda como JPG. Primero baja la calidad y luego los píxeles.¦Enregistre en JPG. La qualité baisse d'abord, puis le nombre de pixels.¦Speichert als JPG. Erst sinkt die Qualität, dann die Pixelzahl.¦Slaat op als JPG. Eerst daalt de kwaliteit, dan het aantal pixels.¦Salva como JPG. Primeiro cai a qualidade, depois os pixels.¦保存为 JPG，先降低质量，再减少像素。¦JPG で保存します。先に画質、次にピクセル数を下げます。¦Сохраняется как JPG: сначала снижается качество, затем число пикселей.
+Speed, sound¦Velocidad, sonido¦Vitesse, son¦Tempo, Ton¦Snelheid, geluid¦Velocidade, som¦速度、声音¦速度・音¦Скорость, звук
+Split¦Dividir¦Diviser¦Teilen¦Splitsen¦Dividir¦分割¦分割¦Разделить
+Start here¦Empezar aquí¦Commencer ici¦Hier beginnen¦Hier beginnen¦Começar aqui¦从此开始¦ここから¦Начать здесь
+End here¦Terminar aquí¦Finir ici¦Hier enden¦Hier eindigen¦Terminar aqui¦到此结束¦ここまで¦Закончить здесь
+Take out¦Quitar¦Retirer¦Herausnehmen¦Eruit halen¦Remover¦移除¦取り除く¦Вырезать
+Put back¦Volver a poner¦Remettre¦Zurücklegen¦Terugzetten¦Repor¦放回¦戻す¦Вернуть
+Result {}¦Resultado {}¦Résultat {}¦Ergebnis {}¦Resultaat {}¦Resultado {}¦结果 {}¦結果 {}¦Итог {}
+Start¦Inicio¦Début¦Anfang¦Begin¦Início¦开始¦開始¦Начало
+End¦Fin¦Fin¦Ende¦Einde¦Fim¦结束¦終了¦Конец
+Voices keep their height¦Mantener el tono de voz¦Garder la hauteur des voix¦Stimmlage beibehalten¦Toonhoogte behouden¦Manter o tom da voz¦保持音高¦声の高さを保つ¦Сохранять высоту голоса
+Fade in¦Aparecer¦Fondu d'entrée¦Einblenden¦Infaden¦Surgir¦淡入¦フェードイン¦Нарастание
+Fade out¦Desvanecer¦Fondu de sortie¦Ausblenden¦Uitfaden¦Sumir¦淡出¦フェードアウト¦Затухание
+Even out the loudness¦Igualar el volumen¦Égaliser le volume¦Lautstärke angleichen¦Volume gelijkmaken¦Nivelar o volume¦均衡响度¦音量をそろえる¦Выровнять громкость
+No sound¦Sin sonido¦Sans son¦Kein Ton¦Geen geluid¦Sem som¦无声音¦音なし¦Без звука
+Only the sound¦Solo el sonido¦Le son seulement¦Nur der Ton¦Alleen het geluid¦Só o som¦仅音频¦音声のみ¦Только звук
+Film¦Vídeo¦Vidéo¦Video¦Video¦Vídeo¦视频¦動画¦Видео
+Picture¦Imagen¦Image¦Bild¦Beeld¦Imagem¦图片¦画像¦Кадр
+How¦Modo¦Méthode¦Methode¦Methode¦Modo¦方式¦方法¦Способ
+Fast¦Rápido¦Rapide¦Schnell¦Snel¦Rápido¦快速¦高速¦Быстро
+Exact¦Exacto¦Exact¦Genau¦Exact¦Exato¦精确¦正確¦Точно
+Plays everywhere: browsers, phones, chats.¦Funciona en todas partes: navegadores, móviles, chats.¦Lisible partout : navigateurs, téléphones, messageries.¦Läuft überall: Browser, Handys, Chats.¦Speelt overal af: browsers, telefoons, chats.¦Funciona em tudo: navegadores, celulares, chats.¦处处可播放：浏览器、手机、聊天软件。¦ブラウザー・スマホ・チャットなど、どこでも再生できます。¦Работает везде: браузеры, телефоны, чаты.
+Starts exactly where you want. The film is compressed again.¦Empieza justo donde quieres. El vídeo se vuelve a comprimir.¦Commence exactement où vous voulez. La vidéo est recompressée.¦Beginnt genau, wo du willst. Das Video wird neu komprimiert.¦Begint precies waar je wilt. De video wordt opnieuw gecomprimeerd.¦Começa exatamente onde você quer. O vídeo é recomprimido.¦从指定位置精确开始，视频会重新压缩。¦指定した位置から正確に始まります。動画は再圧縮されます。¦Начинается точно там, где нужно. Видео сжимается заново.
+No loss, done in seconds. It starts exactly where you want.¦Sin pérdida y en segundos. Empieza justo donde quieres.¦Sans perte, en quelques secondes. Commence exactement où vous voulez.¦Ohne Verlust, in Sekunden fertig. Beginnt genau, wo du willst.¦Zonder verlies, klaar in seconden. Begint precies waar je wilt.¦Sem perda, em segundos. Começa exatamente onde você quer.¦无损，几秒完成，从指定位置精确开始。¦劣化なしで数秒で完了。指定した位置から始まります。¦Без потерь, за секунды. Начинается точно там, где нужно.
+The sound is copied as it is, without any loss.¦El sonido se copia tal cual, sin pérdida.¦Le son est copié tel quel, sans perte.¦Der Ton wird unverändert und verlustfrei kopiert.¦Het geluid wordt zonder verlies gekopieerd.¦O som é copiado como está, sem perda.¦声音按原样复制，无损。¦音声はそのまま劣化なしでコピーされます。¦Звук копируется как есть, без потерь.
+{} needs {} from the Microsoft Store.¦{1} necesita {2} de Microsoft Store.¦{1} nécessite {2} du Microsoft Store.¦{1} braucht {2} aus dem Microsoft Store.¦{1} heeft {2} uit de Microsoft Store nodig.¦{1} precisa de {2} da Microsoft Store.¦{1} 需要 Microsoft Store 中的 {2}。¦{1} には Microsoft Store の {2} が必要です。¦Для {1} нужно {2} из Microsoft Store.
+{} files cannot be converted.¦Los archivos {} no se pueden convertir.¦Les fichiers {} ne peuvent pas être convertis.¦{}-Dateien lassen sich nicht umwandeln.¦{}-bestanden kunnen niet worden omgezet.¦Arquivos {} não podem ser convertidos.¦无法转换 {} 文件。¦{} ファイルは変換できません。¦Файлы {} нельзя преобразовать.
+The file is gone.¦El archivo ya no está.¦Le fichier n'est plus là.¦Die Datei ist weg.¦Het bestand is weg.¦O arquivo não existe mais.¦文件已不存在。¦ファイルがありません。¦Файла больше нет.
+The file is damaged.¦El archivo está dañado.¦Le fichier est endommagé.¦Die Datei ist beschädigt.¦Het bestand is beschadigd.¦O arquivo está danificado.¦文件已损坏。¦ファイルが壊れています。¦Файл повреждён.
+The file is empty.¦El archivo está vacío.¦Le fichier est vide.¦Die Datei ist leer.¦Het bestand is leeg.¦O arquivo está vazio.¦文件为空。¦ファイルが空です。¦Файл пуст.
+It could not be read.¦No se pudo leer.¦Lecture impossible.¦Sie konnte nicht gelesen werden.¦Het kon niet worden gelezen.¦Não foi possível ler.¦无法读取。¦読み取れませんでした。¦Не удалось прочитать.
+No picture data could be read.¦No se pudo leer ningún dato de imagen.¦Aucune donnée d'image lisible.¦Keine Bilddaten lesbar.¦Er zijn geen beeldgegevens leesbaar.¦Nenhum dado de imagem pôde ser lido.¦无法读取图像数据。¦画像データを読み取れませんでした。¦Не удалось прочитать данные изображения.
+Converted¦Convertidas¦Converties¦Umgewandelt¦Omgezet¦Convertidas¦已转换¦変換済み¦Преобразованные
+All numbers are taken.¦Todos los números están ocupados.¦Tous les numéros sont pris.¦Alle Nummern sind vergeben.¦Alle nummers zijn bezet.¦Todos os números já estão em uso.¦所有编号均已被占用。¦使える番号がありません。¦Все номера заняты.
+{#} of {#} files could not be deleted. {}: {}¦No se pudieron eliminar {1} de {2} archivos. {3}: {4}¦{1} fichiers sur {2} n'ont pas pu être supprimés. {3} : {4}¦{1} von {2} Dateien konnten nicht gelöscht werden. {3}: {4}¦{1} van {2} bestanden konden niet worden verwijderd. {3}: {4}¦{1} de {2} arquivos não puderam ser excluídos. {3}: {4}¦{2} 个文件中有 {1} 个无法删除。{3}：{4}¦{2} 個中 {1} 個を削除できませんでした。{3}: {4}¦Не удалось удалить {1} из {2}. {3}: {4}
+{#} of {#} files could not be moved. {}: {}¦No se pudieron mover {1} de {2} archivos. {3}: {4}¦{1} fichiers sur {2} n'ont pas pu être déplacés. {3} : {4}¦{1} von {2} Dateien konnten nicht verschoben werden. {3}: {4}¦{1} van {2} bestanden konden niet worden verplaatst. {3}: {4}¦{1} de {2} arquivos não puderam ser movidos. {3}: {4}¦{2} 个文件中有 {1} 个无法移动。{3}：{4}¦{2} 個中 {1} 個を移動できませんでした。{3}: {4}¦Не удалось переместить {1} из {2}. {3}: {4}
+{#} of {#} files could not be copied. {}: {}¦No se pudieron copiar {1} de {2} archivos. {3}: {4}¦{1} fichiers sur {2} n'ont pas pu être copiés. {3} : {4}¦{1} von {2} Dateien konnten nicht kopiert werden. {3}: {4}¦{1} van {2} bestanden konden niet worden gekopieerd. {3}: {4}¦{1} de {2} arquivos não puderam ser copiados. {3}: {4}¦{2} 个文件中有 {1} 个无法复制。{3}：{4}¦{2} 個中 {1} 個をコピーできませんでした。{3}: {4}¦Не удалось скопировать {1} из {2}. {3}: {4}
+{#} of {#} files could not be renamed. {}: {}¦No se pudo cambiar el nombre de {1} de {2} archivos. {3}: {4}¦{1} fichiers sur {2} n'ont pas pu être renommés. {3} : {4}¦{1} von {2} Dateien konnten nicht umbenannt werden. {3}: {4}¦De naam van {1} van {2} bestanden kon niet worden gewijzigd. {3}: {4}¦{1} de {2} arquivos não puderam ser renomeados. {3}: {4}¦{2} 个文件中有 {1} 个无法重命名。{3}：{4}¦{2} 個中 {1} 個の名前を変更できませんでした。{3}: {4}¦Не удалось переименовать {1} из {2}. {3}: {4}
+{#} of {#} files could not be converted. {}: {}¦No se pudieron convertir {1} de {2} archivos. {3}: {4}¦{1} fichiers sur {2} n'ont pas pu être convertis. {3} : {4}¦{1} von {2} Dateien konnten nicht umgewandelt werden. {3}: {4}¦{1} van {2} bestanden konden niet worden omgezet. {3}: {4}¦{1} de {2} arquivos não puderam ser convertidos. {3}: {4}¦{2} 个文件中有 {1} 个无法转换。{3}：{4}¦{2} 個中 {1} 個を変換できませんでした。{3}: {4}¦Не удалось преобразовать {1} из {2}. {3}: {4}
+The drive has no recycle bin, so the copies stay.¦La unidad no tiene papelera, así que las copias se quedan.¦Le lecteur n'a pas de corbeille, les copies restent.¦Das Laufwerk hat keinen Papierkorb, die Kopien bleiben.¦De schijf heeft geen prullenbak, dus de kopieën blijven.¦A unidade não tem lixeira, então as cópias ficam.¦驱动器没有回收站，副本将保留。¦ごみ箱がないため、コピーは残ります。¦На диске нет корзины, поэтому копии остаются.
+That folder has too many files with this name.¦Esa carpeta tiene demasiados archivos con ese nombre.¦Ce dossier contient trop de fichiers portant ce nom.¦In dem Ordner gibt es zu viele Dateien mit diesem Namen.¦Die map heeft te veel bestanden met deze naam.¦Essa pasta tem arquivos demais com esse nome.¦该文件夹中同名文件过多。¦同じ名前のファイルが多すぎます。¦В папке слишком много файлов с этим именем.
+{} to {}¦{1} a {2}¦{1} à {2}¦{1} bis {2}¦{1} t/m {2}¦{1} a {2}¦{1} 至 {2}¦{1} ～ {2}¦от {1} до {2}
+Holiday¦Vacaciones¦Vacances¦Urlaub¦Vakantie¦Férias¦假期¦休暇¦Отпуск
+Convert {#} photos¦Convertir {} fotos¦Convertir {} photos¦{} Fotos umwandeln¦{} foto's omzetten¦Converter {} fotos¦转换 {} 张照片¦写真 {} 枚を変換¦Преобразовать фото: {}
+{#} files selected¦{} archivos seleccionados¦{} fichiers sélectionnés¦{} Dateien ausgewählt¦{} bestanden geselecteerd¦{} arquivos selecionados¦已选 {} 个文件¦{} 個を選択¦Выбрано файлов: {}
+This file is damaged, so it cannot be edited.¦Este archivo está dañado y no se puede editar.¦Ce fichier est endommagé et ne peut pas être modifié.¦Diese Datei ist beschädigt und lässt sich nicht bearbeiten.¦Dit bestand is beschadigd en kan niet worden bewerkt.¦Este arquivo está danificado e não pode ser editado.¦文件已损坏，无法编辑。¦ファイルが壊れているため編集できません。¦Файл повреждён, изменить его нельзя.
+The image could not be read.¦No se pudo leer la imagen.¦L'image n'a pas pu être lue.¦Das Bild konnte nicht gelesen werden.¦De afbeelding kon niet worden gelezen.¦Não foi possível ler a imagem.¦无法读取图片。¦画像を読み取れませんでした。¦Не удалось прочитать изображение.
+The picture could not be read.¦No se pudo leer la imagen.¦L'image n'a pas pu être lue.¦Das Bild konnte nicht gelesen werden.¦De afbeelding kon niet worden gelezen.¦Não foi possível ler a imagem.¦无法读取图片。¦画像を読み取れませんでした。¦Не удалось прочитать изображение.
+This image cannot be edited. {}¦Esta imagen no se puede editar. {}¦Cette image ne peut pas être modifiée. {}¦Dieses Bild lässt sich nicht bearbeiten. {}¦Deze afbeelding kan niet worden bewerkt. {}¦Esta imagem não pode ser editada. {}¦无法编辑此图片。{}¦この画像は編集できません。{}¦Это изображение нельзя изменить. {}
+Still saving. Cancel that first, or wait a moment.¦Aún se está guardando. Cancélalo o espera un momento.¦Enregistrement en cours. Annulez-le ou patientez.¦Es wird noch gespeichert. Brich das ab oder warte kurz.¦Er wordt nog opgeslagen. Annuleer dat of wacht even.¦Ainda salvando. Cancele ou aguarde um momento.¦仍在保存，请先取消或稍候。¦まだ保存中です。中止するか、少しお待ちください。¦Ещё идёт сохранение. Отмените его или подождите.
+Remove title, date and place¦Quitar título, fecha y lugar¦Retirer titre, date et lieu¦Titel, Datum und Ort entfernen¦Titel, datum en plaats weglaten¦Remover título, data e local¦去除标题、日期和地点¦タイトル・日付・場所を削除¦Убрать название, дату и место
+Replace original (8 bits per colour)¦Sustituir el original (8 bits por color)¦Remplacer l'original (8 bits par couleur)¦Original ersetzen (8 Bit pro Farbe)¦Origineel vervangen (8 bits per kleur)¦Substituir o original (8 bits por cor)¦替换原文件（每色 8 位）¦元のファイルを置き換え (各色 8 ビット)¦Заменить оригинал (8 бит на цвет)
+Cannot replace: would lose the animation¦No se puede sustituir: se perdería la animación¦Remplacement impossible : l'animation serait perdue¦Ersetzen geht nicht: Animation ginge verloren¦Vervangen kan niet: de animatie zou verdwijnen¦Não dá para substituir: a animação seria perdida¦无法替换：动画将丢失¦置き換え不可: アニメーションが失われます¦Заменить нельзя: пропадёт анимация
+Cannot replace: would lose the other pages¦No se puede sustituir: se perderían las otras páginas¦Remplacement impossible : les autres pages seraient perdues¦Ersetzen geht nicht: andere Seiten gingen verloren¦Vervangen kan niet: andere pagina's zouden verdwijnen¦Não dá para substituir: as outras páginas seriam perdidas¦无法替换：其他页面将丢失¦置き換え不可: 他のページが失われます¦Заменить нельзя: пропадут другие страницы
+Replacing this file would lose the animation. Choose another name.¦Al sustituirlo se perdería la animación. Elige otro nombre.¦Le remplacement ferait perdre l'animation. Choisissez un autre nom.¦Beim Ersetzen ginge die Animation verloren. Wähle einen anderen Namen.¦Bij vervangen verdwijnt de animatie. Kies een andere naam.¦Substituir faria perder a animação. Escolha outro nome.¦替换会丢失动画，请使用其他名称。¦置き換えるとアニメーションが失われます。別の名前にしてください。¦При замене пропадёт анимация. Выберите другое имя.
+Replacing this file would lose the other pages. Choose another name.¦Al sustituirlo se perderían las otras páginas. Elige otro nombre.¦Le remplacement ferait perdre les autres pages. Choisissez un autre nom.¦Beim Ersetzen gingen die anderen Seiten verloren. Wähle einen anderen Namen.¦Bij vervangen verdwijnen de andere pagina's. Kies een andere naam.¦Substituir faria perder as outras páginas. Escolha outro nome.¦替换会丢失其他页面，请使用其他名称。¦置き換えると他のページが失われます。別の名前にしてください。¦При замене пропадут другие страницы. Выберите другое имя.
+Turned by {} degrees¦Girada {} grados¦Pivotée de {} degrés¦Um {} Grad gedreht¦{} graden gedraaid¦Girada {} graus¦已旋转 {} 度¦{} 度回転しました¦Повёрнуто на {} градусов
+No clear lines found. Use the slider.¦No hay líneas claras. Usa el control deslizante.¦Aucune ligne nette. Utilisez le curseur.¦Keine klaren Linien gefunden. Nimm den Regler.¦Geen duidelijke lijnen gevonden. Gebruik de schuif.¦Nenhuma linha clara. Use o controle deslizante.¦未找到清晰的线条，请使用滑块。¦はっきりした線がありません。スライダーを使ってください。¦Чётких линий нет. Используйте ползунок.
+Please save as JPG, PNG or TIFF.¦Guárdala como JPG, PNG o TIFF.¦Enregistrez en JPG, PNG ou TIFF.¦Bitte als JPG, PNG oder TIFF speichern.¦Sla op als JPG, PNG of TIFF.¦Salve como JPG, PNG ou TIFF.¦请保存为 JPG、PNG 或 TIFF。¦JPG・PNG・TIFF で保存してください。¦Сохраните как JPG, PNG или TIFF.
+Something went wrong while saving.¦Algo falló al guardar.¦Un problème est survenu à l'enregistrement.¦Beim Speichern ging etwas schief.¦Er ging iets mis bij het opslaan.¦Algo deu errado ao salvar.¦保存时出错。¦保存中に問題が発生しました。¦При сохранении что-то пошло не так.
+Something went wrong.¦Algo falló.¦Un problème est survenu.¦Etwas ging schief.¦Er ging iets mis.¦Algo deu errado.¦出错了。¦問題が発生しました。¦Что-то пошло не так.
+Saved as {}, with 8 bits per colour¦Guardado como {}, con 8 bits por color¦Enregistré sous {}, 8 bits par couleur¦Gespeichert als {}, mit 8 Bit pro Farbe¦Opgeslagen als {}, met 8 bits per kleur¦Salvo como {}, com 8 bits por cor¦已保存为 {}（每色 8 位）¦{} として保存しました (各色 8 ビット)¦Сохранено как {}, 8 бит на цвет
+The preview could not be made. {}¦No se pudo crear la vista previa. {}¦L'aperçu n'a pas pu être créé. {}¦Die Vorschau konnte nicht erstellt werden. {}¦Het voorbeeld kon niet worden gemaakt. {}¦Não foi possível criar a prévia. {}¦无法生成预览。{}¦プレビューを作成できませんでした。{}¦Не удалось создать предпросмотр. {}
+Getting the photo ready¦Preparando la foto¦Préparation de la photo¦Foto wird vorbereitet¦Foto voorbereiden¦Preparando a foto¦正在准备照片¦写真を準備中¦Фото подготавливается
+Checking the new file¦Comprobando el archivo nuevo¦Vérification du nouveau fichier¦Neue Datei wird geprüft¦Nieuw bestand controleren¦Verificando o novo arquivo¦正在检查新文件¦新しいファイルを確認中¦Проверка нового файла
+hold Space¦mantén Espacio¦maintenir Espace¦Leertaste halten¦spatie ingedrukt¦segure Espaço¦按住空格¦Space を長押し¦удерживайте пробел
+Straighten automatically¦Enderezar automáticamente¦Redresser automatiquement¦Automatisch ausrichten¦Automatisch rechtzetten¦Endireitar automaticamente¦自动拉直¦自動で傾き補正¦Выровнять автоматически
+Shape, width¦Forma, ancho¦Format, largeur¦Form, Breite¦Vorm, breedte¦Formato, largura¦比例，宽¦比率、幅¦Формат, ширина
+Shape, height¦Forma, alto¦Format, hauteur¦Form, Höhe¦Vorm, hoogte¦Formato, altura¦比例，高¦比率、高さ¦Формат, высота
+Width in pixels¦Ancho en píxeles¦Largeur en pixels¦Breite in Pixeln¦Breedte in pixels¦Largura em pixels¦宽度（像素）¦幅 (ピクセル)¦Ширина в пикселях
+Height in pixels¦Alto en píxeles¦Hauteur en pixels¦Höhe in Pixeln¦Hoogte in pixels¦Altura em pixels¦高度（像素）¦高さ (ピクセル)¦Высота в пикселях
+New width¦Ancho nuevo¦Nouvelle largeur¦Neue Breite¦Nieuwe breedte¦Nova largura¦新宽度¦新しい幅¦Новая ширина
+New height¦Alto nuevo¦Nouvelle hauteur¦Neue Höhe¦Nieuwe hoogte¦Nova altura¦新高度¦新しい高さ¦Новая высота
+Angle in degrees¦Ángulo en grados¦Angle en degrés¦Winkel in Grad¦Hoek in graden¦Ângulo em graus¦角度（度）¦角度 (度)¦Угол в градусах
+Angle¦Ángulo¦Angle¦Winkel¦Hoek¦Ângulo¦角度¦角度¦Угол
+Curve¦Curva¦Courbe¦Kurve¦Curve¦Curva¦曲线¦カーブ¦Кривая
+{#} percent¦{} por ciento¦{} pour cent¦{} Prozent¦{} procent¦{} por cento¦百分之 {}¦{} パーセント¦{} процентов
+Any file size¦Cualquier tamaño de archivo¦Toute taille de fichier¦Beliebige Dateigröße¦Elke bestandsgrootte¦Qualquer tamanho de arquivo¦不限文件大小¦ファイルサイズ制限なし¦Любой размер файла
+At most {} MB¦Como máximo {} MB¦{} Mo au plus¦Höchstens {} MB¦Hoogstens {} MB¦No máximo {} MB¦最多 {} MB¦最大 {} MB¦Не более {} МБ
+Own limit in MB¦Límite propio en MB¦Limite en Mo¦Eigene Grenze in MB¦Eigen limiet in MB¦Limite próprio em MB¦自定义上限 (MB)¦上限を指定 (MB)¦Свой предел в МБ
+Type your words. Click beside them or press Esc when you are done.¦Escribe el texto. Al terminar, haz clic fuera o pulsa Esc.¦Saisissez le texte. Cliquez à côté ou appuyez sur Échap pour finir.¦Schreibe den Text. Klicke daneben oder drücke Esc, wenn du fertig bist.¦Typ je tekst. Klik ernaast of druk op Esc als je klaar bent.¦Digite o texto. Clique fora ou pressione Esc ao terminar.¦输入文字，完成后点击旁边或按 Esc。¦文字を入力し、終わったら外側をクリックするか Esc を押します。¦Введите текст. Закончив, щёлкните рядом или нажмите Esc.
+Double click to change the words. Delete removes it.¦Doble clic para cambiar el texto. Supr lo quita.¦Double-cliquez pour modifier le texte. Suppr l'enlève.¦Doppelklick ändert den Text. Entf entfernt ihn.¦Dubbelklik om de tekst te wijzigen. Delete verwijdert hem.¦Clique duas vezes para mudar o texto. Delete remove.¦双击可修改文字，按 Delete 删除。¦ダブルクリックで文字を変更、Delete で削除します。¦Двойной щелчок меняет текст. Delete удаляет.
+Text on the picture¦Texto en la imagen¦Texte sur l'image¦Text auf dem Bild¦Tekst op de afbeelding¦Texto na imagem¦图片上的文字¦画像上の文字¦Текст на изображении
+Make the brush a little larger than the pupil and click on it.¦Haz el pincel algo mayor que la pupila y haz clic en ella.¦Prenez un pinceau un peu plus grand que la pupille et cliquez dessus.¦Mach den Pinsel etwas größer als die Pupille und klicke darauf.¦Maak het penseel iets groter dan de pupil en klik erop.¦Deixe o pincel um pouco maior que a pupila e clique nela.¦将笔刷调得比瞳孔略大，然后点击瞳孔。¦ブラシを瞳より少し大きくして、瞳をクリックします。¦Сделайте кисть чуть больше зрачка и щёлкните по нему.
+First click on the place to copy from.¦Primero haz clic en el lugar que quieres copiar.¦Cliquez d'abord sur l'endroit à copier.¦Klicke zuerst auf die Stelle, die kopiert werden soll.¦Klik eerst op de plek om van te kopiëren.¦Primeiro clique no lugar de onde copiar.¦请先点击要复制的来源位置。¦まずコピー元の場所をクリックします。¦Сначала щёлкните место, откуда копировать.
+Now paint where it should appear.¦Ahora pinta donde deba aparecer.¦Peignez maintenant là où il doit apparaître.¦Male jetzt dort, wo es erscheinen soll.¦Verf nu waar het moet verschijnen.¦Agora pinte onde deve aparecer.¦现在涂抹要显示的位置。¦次に、表示したい場所を塗ります。¦Теперь закрасьте место, где это должно появиться.
+Copy from another place¦Copiar de otro lugar¦Copier un autre endroit¦Von anderer Stelle kopieren¦Van andere plek kopiëren¦Copiar de outro lugar¦从其他位置复制¦別の場所からコピー¦Копировать из другого места
+The brush covers too much of this large image. Zoom in first.¦El pincel cubre demasiado de esta imagen grande. Acércate primero.¦Le pinceau couvre trop de cette grande image. Zoomez d'abord.¦Der Pinsel deckt zu viel von diesem großen Bild ab. Zoome zuerst hinein.¦Het penseel bedekt te veel van deze grote afbeelding. Zoom eerst in.¦O pincel cobre demais desta imagem grande. Aproxime primeiro.¦笔刷覆盖范围过大，请先放大图片。¦ブラシが大きすぎます。先に拡大してください。¦Кисть закрывает слишком много. Сначала приблизьте.
+Could not drag this. {}¦No se pudo arrastrar. {}¦Impossible de faire glisser. {}¦Ziehen ging nicht. {}¦Slepen is niet gelukt. {}¦Não foi possível arrastar. {}¦无法拖动。{}¦ドラッグできませんでした。{}¦Не удалось перетащить. {}
+GitHub answered with {}. Try again later.¦GitHub respondió {}. Inténtalo más tarde.¦GitHub a répondu {}. Réessayez plus tard.¦GitHub antwortete mit {}. Versuche es später.¦GitHub antwoordde met {}. Probeer het later opnieuw.¦O GitHub respondeu {}. Tente mais tarde.¦GitHub 返回 {}，请稍后再试。¦GitHub の応答は {} でした。後でもう一度お試しください。¦GitHub ответил {}. Попробуйте позже.
+GitHub's answer could not be understood.¦No se entendió la respuesta de GitHub.¦La réponse de GitHub est incompréhensible.¦Die Antwort von GitHub war unverständlich.¦Het antwoord van GitHub was onbegrijpelijk.¦Não foi possível entender a resposta do GitHub.¦无法解析 GitHub 的响应。¦GitHub の応答を理解できませんでした。¦Не удалось разобрать ответ GitHub.
+The image is too large for that.¦La imagen es demasiado grande para eso.¦L'image est trop grande pour cela.¦Das Bild ist dafür zu groß.¦De afbeelding is daarvoor te groot.¦A imagem é grande demais para isso.¦图片过大，无法执行此操作。¦画像が大きすぎてできません。¦Изображение слишком велико для этого.
+The rotation of {} could not be saved. {}¦No se pudo guardar el giro de {1}. {2}¦La rotation de {1} n'a pas pu être enregistrée. {2}¦Die Drehung von {1} konnte nicht gespeichert werden. {2}¦De draaiing van {1} kon niet worden opgeslagen. {2}¦Não foi possível salvar a rotação de {1}. {2}¦无法保存 {1} 的旋转。{2}¦{1} の回転を保存できませんでした。{2}¦Не удалось сохранить поворот {1}. {2}
+A turned copy can be saved as JPG or PNG, not as {}.¦Una copia girada se guarda como JPG o PNG, no como {}.¦Une copie pivotée s'enregistre en JPG ou PNG, pas en {}.¦Eine gedrehte Kopie geht als JPG oder PNG, nicht als {}.¦Een gedraaide kopie kan als JPG of PNG, niet als {}.¦Uma cópia girada pode ser JPG ou PNG, não {}.¦旋转后的副本只能保存为 JPG 或 PNG，不能保存为 {}。¦回転したコピーは JPG か PNG で保存できます。{} では保存できません。¦Повёрнутую копию можно сохранить как JPG или PNG, но не как {}.
+Another program changed the file meanwhile.¦Otro programa cambió el archivo mientras tanto.¦Un autre programme a modifié le fichier entre-temps.¦Ein anderes Programm hat die Datei inzwischen geändert.¦Een ander programma heeft het bestand intussen gewijzigd.¦Outro programa alterou o arquivo nesse meio-tempo.¦其他程序已更改此文件。¦別のプログラムがファイルを変更しました。¦Другая программа тем временем изменила файл.
+Another program is using the clipboard. Try again.¦Otro programa usa el portapapeles. Inténtalo de nuevo.¦Un autre programme utilise le presse-papiers. Réessayez.¦Ein anderes Programm nutzt die Zwischenablage. Versuche es noch einmal.¦Een ander programma gebruikt het klembord. Probeer het opnieuw.¦Outro programa está usando a área de transferência. Tente de novo.¦其他程序正在使用剪贴板，请重试。¦別のプログラムがクリップボードを使用中です。もう一度お試しください。¦Буфер обмена занят другой программой. Попробуйте ещё раз.
+A file with this name exists again.¦Vuelve a existir un archivo con ese nombre.¦Un fichier porte de nouveau ce nom.¦Es gibt wieder eine Datei mit diesem Namen.¦Er is weer een bestand met deze naam.¦Já existe de novo um arquivo com esse nome.¦又出现了同名文件。¦同じ名前のファイルがまたあります。¦Файл с таким именем снова существует.
+Windows did not delete the file.¦Windows no eliminó el archivo.¦Windows n'a pas supprimé le fichier.¦Windows hat die Datei nicht gelöscht.¦Windows heeft het bestand niet verwijderd.¦O Windows não excluiu o arquivo.¦Windows 未能删除文件。¦Windows がファイルを削除しませんでした。¦Windows не удалил файл.
+Windows did not restore the file.¦Windows no restauró el archivo.¦Windows n'a pas restauré le fichier.¦Windows hat die Datei nicht wiederhergestellt.¦Windows heeft het bestand niet teruggezet.¦O Windows não restaurou o arquivo.¦Windows 未能还原文件。¦Windows がファイルを復元しませんでした。¦Windows не восстановил файл.
+This is being saved right now. It can be edited when that is done.¦Se está guardando ahora. Podrás editarlo al terminar.¦Enregistrement en cours. Vous pourrez le modifier ensuite.¦Das wird gerade gespeichert. Danach lässt es sich bearbeiten.¦Dit wordt nu opgeslagen. Daarna kun je het bewerken.¦Está sendo salvo agora. Depois poderá ser editado.¦正在保存，完成后即可编辑。¦保存中です。終わると編集できます。¦Сейчас идёт сохранение. Потом можно будет изменить.
+This has no length, so it cannot be edited.¦No tiene duración y no se puede editar.¦Sans durée, impossible à modifier.¦Das hat keine Länge und lässt sich nicht bearbeiten.¦Dit heeft geen duur en kan niet worden bewerkt.¦Não tem duração e não pode ser editado.¦没有时长信息，无法编辑。¦長さがないため編集できません。¦Нет длительности, изменить нельзя.
+This is all there is. Split it first, then take a part out.¦Esto es todo lo que hay. Divide primero y luego quita una parte.¦Il n'y a que cela. Divisez d'abord, puis retirez une partie.¦Mehr gibt es nicht. Teile zuerst und nimm dann ein Stück heraus.¦Dit is alles. Splits eerst en haal er dan een deel uit.¦Isto é tudo. Divida primeiro e depois remova uma parte.¦只有这一段。请先分割，再移除部分内容。¦これで全部です。先に分割してから取り除いてください。¦Это всё, что есть. Сначала разделите, потом вырежьте часть.
+Please save it as .{}.¦Guárdalo como .{}.¦Enregistrez-le en .{}.¦Bitte als .{} speichern.¦Sla het op als .{}.¦Salve como .{}.¦请保存为 .{}。¦.{} で保存してください。¦Сохраните как .{}.
+Edit again¦Editar de nuevo¦Modifier encore¦Erneut bearbeiten¦Opnieuw bewerken¦Editar de novo¦重新编辑¦もう一度編集¦Изменить снова
+{#} s left¦quedan {} s¦{} s restantes¦noch {} s¦nog {} s¦faltam {} s¦剩余 {} 秒¦残り {} 秒¦осталось {} с
+{#} min left¦quedan {} min¦{} min restantes¦noch {} min¦nog {} min¦faltam {} min¦剩余 {} 分钟¦残り {} 分¦осталось {} мин
+This film has no sound.¦Este vídeo no tiene sonido.¦Cette vidéo n'a pas de son.¦Dieses Video hat keinen Ton.¦Deze video heeft geen geluid.¦Este vídeo não tem som.¦此视频没有声音。¦この動画には音声がありません。¦В этом видео нет звука.
+A moving picture without sound, at most 640 pixels wide. Best for a few seconds.¦Imagen animada sin sonido, de 640 píxeles de ancho como máximo. Ideal para pocos segundos.¦Image animée sans son, 640 pixels de large au plus. Idéal pour quelques secondes.¦Bewegtes Bild ohne Ton, höchstens 640 Pixel breit. Gut für ein paar Sekunden.¦Bewegend beeld zonder geluid, hoogstens 640 pixels breed. Goed voor een paar seconden.¦Imagem animada sem som, com até 640 pixels de largura. Boa para poucos segundos.¦无声动图，最宽 640 像素，适合几秒的片段。¦音のない動く画像です。幅は最大 640 ピクセル。数秒の長さに向いています。¦Движущаяся картинка без звука, не шире 640 пикселей. Для нескольких секунд.
+The single picture at the playhead.¦La imagen en la posición actual.¦L'image à la position actuelle.¦Das einzelne Bild an der aktuellen Stelle.¦Het ene beeld op de huidige plek.¦A imagem na posição atual.¦当前位置的单帧画面。¦現在位置の 1 コマです。¦Один кадр в текущей позиции.
+Small and good. Plays everywhere.¦Pequeño y bueno. Funciona en todas partes.¦Petit et bon. Lisible partout.¦Klein und gut. Läuft überall.¦Klein en goed. Speelt overal af.¦Pequeno e bom. Funciona em tudo.¦体积小、音质好，处处可播放。¦小さくて高音質。どこでも再生できます。¦Маленький и хороший. Работает везде.
+The best known kind. Plays everywhere.¦El más conocido. Funciona en todas partes.¦Le plus connu. Lisible partout.¦Die bekannteste Art. Läuft überall.¦De bekendste soort. Speelt overal af.¦O mais conhecido. Funciona em tudo.¦最常见的格式，处处可播放。¦最も有名な形式。どこでも再生できます。¦Самый известный. Работает везде.
+Nothing is lost. Large files, for music programs.¦No se pierde nada. Archivos grandes, para programas de música.¦Rien n'est perdu. Gros fichiers, pour les logiciels de musique.¦Nichts geht verloren. Große Dateien, für Musikprogramme.¦Er gaat niets verloren. Grote bestanden, voor muziekprogramma's.¦Nada se perde. Arquivos grandes, para programas de música.¦完全无损，文件较大，适合音乐软件。¦劣化なし。ファイルは大きめで、音楽ソフト向けです。¦Без потерь. Большие файлы, для музыкальных программ.
+Nothing is lost and about half as large as WAV.¦No se pierde nada y ocupa la mitad que WAV.¦Rien n'est perdu, et moitié moins gros que WAV.¦Nichts geht verloren, etwa halb so groß wie WAV.¦Er gaat niets verloren, ongeveer half zo groot als WAV.¦Nada se perde e ocupa cerca de metade do WAV.¦完全无损，约为 WAV 的一半大小。¦劣化なしで、WAV の約半分のサイズです。¦Без потерь и примерно вдвое меньше WAV.
+The smallest for the same quality. Not every old player knows it.¦El más pequeño con la misma calidad. Algún reproductor antiguo no lo conoce.¦Le plus petit à qualité égale. Certains vieux lecteurs l'ignorent.¦Am kleinsten bei gleicher Qualität. Nicht jeder alte Player kennt es.¦Het kleinst bij dezelfde kwaliteit. Niet elke oude speler kent het.¦O menor com a mesma qualidade. Alguns players antigos não o conhecem.¦同等音质下体积最小，部分旧播放器不支持。¦同じ音質で最小。古いプレーヤーでは再生できないことがあります。¦Самый маленький при том же качестве. Старые плееры могут его не знать.
+A cover is not kept in this kind of file.¦Este tipo de archivo no guarda la carátula.¦Ce type de fichier ne garde pas la pochette.¦Diese Dateiart behält kein Cover.¦Dit soort bestand bewaart geen hoes.¦Este tipo de arquivo não guarda a capa.¦此类文件不保留封面。¦この形式ではジャケット画像は残りません。¦Обложка в таком файле не сохраняется.
+Looking for the nearest place to cut.¦Buscando el punto de corte más cercano.¦Recherche du point de coupe le plus proche.¦Nächste Schnittstelle wird gesucht.¦Dichtstbijzijnde knippunt zoeken.¦Procurando o ponto de corte mais próximo.¦正在查找最近的剪切点。¦最も近い切れ目を探しています。¦Поиск ближайшего места для разреза.
+No loss, done in seconds. It starts at {} instead of {}.¦Sin pérdida y en segundos. Empieza en {1} en vez de {2}.¦Sans perte, en quelques secondes. Commence à {1} au lieu de {2}.¦Ohne Verlust, in Sekunden fertig. Beginnt bei {1} statt {2}.¦Zonder verlies, klaar in seconden. Begint op {1} in plaats van {2}.¦Sem perda, em segundos. Começa em {1} em vez de {2}.¦无损，几秒完成，从 {1} 而不是 {2} 开始。¦劣化なしで数秒で完了。{2} ではなく {1} から始まります。¦Без потерь, за секунды. Начало в {1} вместо {2}.
+No loss, done in seconds. The part from {} starts at {}, so a little of what you took out comes back.¦Sin pérdida y en segundos. La parte de {1} empieza en {2}, así que vuelve un poco de lo quitado.¦Sans perte, en quelques secondes. La partie de {1} commence à {2}, un peu de ce qui était retiré revient donc.¦Ohne Verlust, in Sekunden fertig. Der Teil ab {1} beginnt bei {2}, etwas vom Entfernten kommt also zurück.¦Zonder verlies, klaar in seconden. Het deel vanaf {1} begint op {2}, dus een stukje komt terug.¦Sem perda, em segundos. A parte de {1} começa em {2}, então volta um pouco do que foi removido.¦无损，几秒完成。{1} 处的片段从 {2} 开始，因此会保留少量已移除内容。¦劣化なしで数秒で完了。{1} からの部分は {2} から始まるため、除いた部分が少し残ります。¦Без потерь, за секунды. Часть с {1} начнётся в {2}, немного вырезанного вернётся.
+The film is compressed again. Fast would give the same cut without loss.¦El vídeo se vuelve a comprimir. Rápido daría el mismo corte sin pérdida.¦La vidéo est recompressée. Rapide donnerait la même coupe sans perte.¦Das Video wird neu komprimiert. Schnell gäbe denselben Schnitt ohne Verlust.¦De video wordt opnieuw gecomprimeerd. Snel geeft dezelfde knip zonder verlies.¦O vídeo é recomprimido. Rápido daria o mesmo corte sem perda.¦视频会重新压缩。“快速”可无损得到相同剪辑。¦動画は再圧縮されます。「高速」なら同じ切り出しが劣化なしでできます。¦Видео сжимается заново. «Быстро» даст тот же разрез без потерь.
+Subtitles are left out too. They can hold the place.¦También se quitan los subtítulos: pueden contener el lugar.¦Les sous-titres sont aussi retirés : ils peuvent contenir le lieu.¦Auch Untertitel entfallen. Sie können den Ort enthalten.¦Ondertitels vallen ook weg. Daar kan de plaats in staan.¦As legendas também saem. Elas podem conter o local.¦字幕也会去除，其中可能包含地点。¦字幕も除きます。場所が含まれることがあるためです。¦Субтитры тоже убираются: в них может быть место.
+Full¦Completo¦Entière¦Voll¦Volledig¦Total¦完整¦元のまま¦Полный
+The second window could not start¦No se pudo abrir la segunda ventana¦La deuxième fenêtre n'a pas pu s'ouvrir¦Das zweite Fenster konnte nicht starten¦Het tweede venster kon niet starten¦A segunda janela não pôde abrir¦无法打开第二个窗口¦2 つ目のウィンドウを開けませんでした¦Не удалось открыть второе окно
+The new window could not start¦No se pudo abrir la ventana nueva¦La nouvelle fenêtre n'a pas pu s'ouvrir¦Das neue Fenster konnte nicht starten¦Het nieuwe venster kon niet starten¦A nova janela não pôde abrir¦无法打开新窗口¦新しいウィンドウを開けませんでした¦Не удалось открыть новое окно
+Track {}¦Pista {}¦Piste {}¦Spur {}¦Spoor {}¦Faixa {}¦轨道 {}¦トラック {}¦Дорожка {}
+This frame could not be copied.¦No se pudo copiar este fotograma.¦Cette image n'a pas pu être copiée.¦Dieses Bild konnte nicht kopiert werden.¦Dit beeld kon niet worden gekopieerd.¦Não foi possível copiar este quadro.¦无法复制此帧。¦このコマをコピーできませんでした。¦Не удалось скопировать кадр.
+The picture of this film is damaged. Only its sound plays.¦La imagen de este vídeo está dañada. Solo se oye el sonido.¦L'image de cette vidéo est endommagée. Seul le son est lu.¦Das Bild dieses Videos ist beschädigt. Nur der Ton läuft.¦Het beeld van deze video is beschadigd. Alleen het geluid speelt.¦A imagem deste vídeo está danificada. Só o som toca.¦视频画面已损坏，仅播放声音。¦映像が壊れているため、音声だけ再生します。¦Изображение в видео повреждено. Звучит только звук.
+What is this?¦¿Qué es esto?¦Qu'est-ce que c'est ?¦Was ist das?¦Wat is dit?¦O que é isto?¦这是什么？¦これは何?¦Что это?
+Sky¦Cielo¦Ciel¦Himmel¦Hemel¦Céu¦天空¦空¦Небо
+Sky coordinates¦Coordenadas celestes¦Coordonnées célestes¦Himmelskoordinaten¦Hemelcoördinaten¦Coordenadas celestes¦天球坐标¦天球座標¦Небесные координаты
+Has sky coordinates (AVM). Right click a spot and choose What is this?¦Tiene coordenadas celestes (AVM). Clic derecho en un punto y elige ¿Qué es esto?¦Contient des coordonnées célestes (AVM). Clic droit sur un point, puis Qu'est-ce que c'est ?¦Hat Himmelskoordinaten (AVM). Rechtsklick auf eine Stelle, dann Was ist das?¦Heeft hemelcoördinaten (AVM). Klik rechts op een plek en kies Wat is dit?¦Tem coordenadas celestes (AVM). Clique com o botão direito num ponto e escolha O que é isto?¦包含天球坐标 (AVM)。右键点击某处并选择“这是什么？”¦天球座標 (AVM) があります。場所を右クリックして「これは何?」を選んでください。¦Есть небесные координаты (AVM). Щёлкните место правой кнопкой и выберите «Что это?»
+Saved. You can change it in Settings.¦Guardado. Puedes cambiarlo en Ajustes.¦Enregistré. Modifiable dans Paramètres.¦Gespeichert. In den Einstellungen änderbar.¦Opgeslagen. Je kunt het wijzigen in Instellingen.¦Salvo. Você pode mudar em Configurações.¦已保存，可在设置中更改。¦保存しました。設定で変更できます。¦Сохранено. Изменить можно в настройках.
+JPG, small files¦JPG, archivos pequeños¦JPG, petits fichiers¦JPG, kleine Dateien¦JPG, kleine bestanden¦JPG, arquivos pequenos¦JPG，文件小¦JPG、小さいファイル¦JPG, маленькие файлы
+PNG, nothing lost¦PNG, sin pérdida¦PNG, sans perte¦PNG, ohne Verlust¦PNG, zonder verlies¦PNG, sem perda¦PNG，无损¦PNG、劣化なし¦PNG, без потерь
+TIFF, nothing lost, large¦TIFF, sin pérdida, grande¦TIFF, sans perte, volumineux¦TIFF, ohne Verlust, groß¦TIFF, zonder verlies, groot¦TIFF, sem perda, grande¦TIFF，无损，文件大¦TIFF、劣化なし、大きい¦TIFF, без потерь, большой
+{}, like the original¦{}, como el original¦{}, comme l'original¦{}, wie das Original¦{}, zoals het origineel¦{}, como o original¦{}，与原文件相同¦{}、元と同じ¦{}, как оригинал
+Photos, videos and sound¦Fotos, vídeos y sonido¦Photos, vidéos et sons¦Fotos, Videos und Ton¦Foto's, video's en geluid¦Fotos, vídeos e sons¦照片、视频和音频¦写真・動画・音声¦Фото, видео и звук
+All files¦Todos los archivos¦Tous les fichiers¦Alle Dateien¦Alle bestanden¦Todos os arquivos¦所有文件¦すべてのファイル¦Все файлы
+There is not enough room on the drive.¦No hay espacio suficiente en la unidad.¦Il n'y a pas assez de place sur le lecteur.¦Auf dem Laufwerk ist nicht genug Platz.¦Er is niet genoeg ruimte op de schijf.¦Não há espaço suficiente na unidade.¦驱动器空间不足。¦ドライブの空き容量が足りません。¦На диске недостаточно места.
+Nothing was written.¦No se escribió nada.¦Rien n'a été écrit.¦Es wurde nichts geschrieben.¦Er is niets geschreven.¦Nada foi gravado.¦未写入任何内容。¦何も書き込まれませんでした。¦Ничего не записано.
+There is no sound to save.¦No hay sonido que guardar.¦Aucun son à enregistrer.¦Es gibt keinen Ton zum Speichern.¦Er is geen geluid om op te slaan.¦Não há som para salvar.¦没有可保存的声音。¦保存する音声がありません。¦Нет звука для сохранения.
+The limit is too small for a film of this length.¦El límite es demasiado pequeño para un vídeo de esta duración.¦La limite est trop basse pour une vidéo de cette durée.¦Die Grenze ist zu klein für ein Video dieser Länge.¦De limiet is te klein voor een video van deze duur.¦O limite é pequeno demais para um vídeo desta duração.¦上限过小，不适合此时长的视频。¦この長さの動画には上限が小さすぎます。¦Предел слишком мал для видео такой длины.
+The limit is too small for a sound of this length.¦El límite es demasiado pequeño para un sonido de esta duración.¦La limite est trop basse pour un son de cette durée.¦Die Grenze ist zu klein für einen Ton dieser Länge.¦De limiet is te klein voor een geluid van deze duur.¦O limite é pequeno demais para um som desta duração.¦上限过小，不适合此时长的音频。¦この長さの音声には上限が小さすぎます。¦Предел слишком мал для звука такой длины.
+It does not fit under this size.¦No cabe en este tamaño.¦Impossible de tenir sous cette taille.¦Es passt nicht unter diese Größe.¦Het past niet onder deze grootte.¦Não cabe nesse tamanho.¦无法压缩到此大小以下。¦このサイズには収まりません。¦Не помещается в этот размер.
+This film has no places where it can be cut without recompressing.¦Este vídeo no se puede cortar sin volver a comprimir.¦Cette vidéo ne peut pas être coupée sans recompression.¦Dieses Video lässt sich nur mit Neukomprimierung schneiden.¦Deze video kan niet worden geknipt zonder opnieuw te comprimeren.¦Este vídeo não pode ser cortado sem recomprimir.¦此视频无法在不重新压缩的情况下剪切。¦この動画は再圧縮なしでは切れません。¦Это видео нельзя разрезать без повторного сжатия.
+This computer has no way to write H.264 films.¦Este equipo no puede crear vídeos H.264.¦Cet ordinateur ne peut pas créer de vidéos H.264.¦Dieser Computer kann keine H.264-Videos schreiben.¦Deze computer kan geen H.264-video's maken.¦Este computador não consegue gravar vídeos H.264.¦此电脑无法写入 H.264 视频。¦このパソコンでは H.264 動画を書き出せません。¦Этот компьютер не может создавать видео H.264.
+A JPG can be at most 65,500 pixels wide or high. Save it as TIFF or PNG.¦Un JPG admite como máximo 65 500 píxeles por lado. Usa TIFF o PNG.¦Un JPG est limité à 65 500 pixels de côté. Utilisez TIFF ou PNG.¦Ein JPG kann höchstens 65.500 Pixel breit oder hoch sein. Nimm TIFF oder PNG.¦Een JPG is hoogstens 65.500 pixels breed of hoog. Kies TIFF of PNG.¦Um JPG pode ter no máximo 65.500 pixels de lado. Use TIFF ou PNG.¦JPG 的宽高最多为 65,500 像素，请保存为 TIFF 或 PNG。¦JPG は一辺 65,500 ピクセルまでです。TIFF か PNG で保存してください。¦Сторона JPG не больше 65 500 пикселей. Сохраните как TIFF или PNG.
+A WebP can be at most 16,383 pixels wide or high. Choose a smaller size or another kind.¦Un WebP admite como máximo 16 383 píxeles por lado. Elige menos tamaño u otro tipo.¦Un WebP est limité à 16 383 pixels de côté. Choisissez une taille plus petite ou un autre type.¦Ein WebP kann höchstens 16.383 Pixel breit oder hoch sein. Nimm eine kleinere Größe oder andere Art.¦Een WebP is hoogstens 16.383 pixels breed of hoog. Kies kleiner of een andere soort.¦Um WebP pode ter no máximo 16.383 pixels de lado. Escolha um tamanho menor ou outro tipo.¦WebP 的宽高最多为 16,383 像素，请选择更小尺寸或其他格式。¦WebP は一辺 16,383 ピクセルまでです。小さくするか別の形式にしてください。¦Сторона WebP не больше 16 383 пикселей. Выберите размер меньше или другой тип.
+This archive is damaged or not a zip.¦Este archivo comprimido está dañado o no es un zip.¦Cette archive est endommagée ou n'est pas un zip.¦Dieses Archiv ist beschädigt oder kein Zip.¦Dit archief is beschadigd of geen zip.¦Este arquivo está danificado ou não é um zip.¦压缩包已损坏或不是 zip 文件。¦アーカイブが壊れているか、zip ではありません。¦Архив повреждён или это не zip.
+This archive has a password. Unpack it first.¦Este archivo comprimido tiene contraseña. Descomprímelo antes.¦Cette archive a un mot de passe. Décompressez-la d'abord.¦Dieses Archiv hat ein Passwort. Entpacke es zuerst.¦Dit archief heeft een wachtwoord. Pak het eerst uit.¦Este arquivo tem senha. Descompacte antes.¦压缩包有密码，请先解压。¦パスワード付きのアーカイブです。先に展開してください。¦Архив с паролем. Сначала распакуйте его.
+This archive is too large to look into. Unpack it first.¦Este archivo comprimido es demasiado grande. Descomprímelo antes.¦Cette archive est trop grande. Décompressez-la d'abord.¦Dieses Archiv ist zu groß. Entpacke es zuerst.¦Dit archief is te groot. Pak het eerst uit.¦Este arquivo é grande demais. Descompacte antes.¦压缩包过大，请先解压。¦アーカイブが大きすぎます。先に展開してください。¦Архив слишком велик. Сначала распакуйте его.
+This archive is packed in a way that Clearpane does not know. Unpack it first.¦Clearpane no conoce este tipo de compresión. Descomprímelo antes.¦Clearpane ne connaît pas cette compression. Décompressez-la d'abord.¦Clearpane kennt diese Packart nicht. Entpacke das Archiv zuerst.¦Clearpane kent deze compressie niet. Pak het archief eerst uit.¦O Clearpane não conhece esta compactação. Descompacte antes.¦Clearpane 不支持此压缩方式，请先解压。¦この圧縮方式には対応していません。先に展開してください。¦Clearpane не знает этот способ сжатия. Сначала распакуйте архив.
+Remove Clearpane from this PC?¦¿Quitar Clearpane de este PC?¦Supprimer Clearpane de ce PC ?¦Clearpane von diesem PC entfernen?¦Clearpane van deze pc verwijderen?¦Remover o Clearpane deste PC?¦从此电脑中删除 Clearpane？¦この PC から Clearpane を削除しますか?¦Удалить Clearpane с этого компьютера?
+Your photos, videos and music stay where they are.¦Tus fotos, vídeos y música se quedan donde están.¦Vos photos, vidéos et musiques restent en place.¦Deine Fotos, Videos und Musik bleiben, wo sie sind.¦Je foto's, video's en muziek blijven waar ze zijn.¦Suas fotos, vídeos e músicas ficam onde estão.¦您的照片、视频和音乐不受影响。¦写真・動画・音楽はそのまま残ります。¦Ваши фото, видео и музыка останутся на месте.
+Install¦Instalar¦Installer¦Installieren¦Installeren¦Instalar¦安装¦インストール¦Установить
+Installing¦Instalando¦Installation¦Wird installiert¦Installeren¦Instalando¦正在安装¦インストール中¦Установка
+Install Clearpane¦Instalar Clearpane¦Installer Clearpane¦Clearpane installieren¦Clearpane installeren¦Instalar o Clearpane¦安装 Clearpane¦Clearpane をインストール¦Установить Clearpane
+Opens photos, videos and sound at once. Needs 120 MB and no administrator. You can remove it in Windows' list of apps.¦Abre fotos, vídeos y sonido al instante. Ocupa 120 MB y no necesita administrador. Puedes quitarlo en la lista de aplicaciones de Windows.¦Ouvre photos, vidéos et sons instantanément. 120 Mo, sans administrateur. Se supprime depuis la liste des applications de Windows.¦Öffnet Fotos, Videos und Ton sofort. Braucht 120 MB und keinen Administrator. Entfernen geht über die App-Liste von Windows.¦Opent foto's, video's en geluid meteen. Neemt 120 MB in en vraagt geen beheerder. Verwijderen kan via de app-lijst van Windows.¦Abre fotos, vídeos e sons na hora. Ocupa 120 MB e não precisa de administrador. Você pode removê-lo na lista de aplicativos do Windows.¦即刻打开照片、视频和音频。需要 120 MB 空间，无需管理员权限。可在 Windows 应用列表中卸载。¦写真・動画・音声をすぐに開きます。120 MB 必要で、管理者権限は不要です。Windows のアプリ一覧から削除できます。¦Сразу открывает фото, видео и звук. Нужно 120 МБ, без прав администратора. Удалить можно в списке приложений Windows.
+Clearpane could not be installed¦No se pudo instalar Clearpane¦Clearpane n'a pas pu être installé¦Clearpane konnte nicht installiert werden¦Clearpane kon niet worden geïnstalleerd¦Não foi possível instalar o Clearpane¦无法安装 Clearpane¦Clearpane をインストールできませんでした¦Не удалось установить Clearpane
+Shape {*}¦Forma {*}¦Format {*}¦Form {*}¦Vorm {*}¦Formato {*}¦比例 {*}¦比率 {*}¦Формат {*}
+Size {*}¦Tamaño {*}¦Taille {*}¦Größe {*}¦Formaat {*}¦Tamanho {*}¦大小 {*}¦サイズ {*}¦Размер {*}
+Save as {*}¦Guardar como {*}¦Enregistrer sous {*}¦Speichern als {*}¦Opslaan als {*}¦Salvar como {*}¦另存为 {*}¦{*} として保存¦Сохранить как {*}
+Filter {}¦Filtro {}¦Filtre {}¦Filter {}¦Filter {}¦Filtro {}¦滤镜 {}¦フィルター {}¦Фильтр {}
+{*}, number¦{*}, número¦{*}, valeur¦{*}, Zahl¦{*}, getal¦{*}, número¦{*}，数值¦{*}、数値¦{*}, число
+{*} at {#}¦{*} en {#}¦{*} à {#}¦{*} bei {#}¦{*} op {#}¦{*} em {#}¦{*}：{#}¦{*} {#}¦{*} в {#}
+Perspective, up and down¦Perspectiva, vertical¦Perspective, verticale¦Perspektive, vertikal¦Perspectief, verticaal¦Perspectiva, vertical¦透视，垂直¦遠近補正、縦方向¦Перспектива, по вертикали
+Perspective, sideways¦Perspectiva, horizontal¦Perspective, horizontale¦Perspektive, horizontal¦Perspectief, horizontaal¦Perspectiva, horizontal¦透视，水平¦遠近補正、横方向¦Перспектива, по горизонтали
+Keep overviews in¦Guardar las vistas en¦Garder les aperçus dans¦Übersichten behalten in¦Overzichten bewaren in¦Guardar prévias em¦预览保存到¦プレビューの保存先¦Хранить обзоры в
+look None¦Ninguno¦Aucun¦Keiner¦Geen¦Nenhum¦无¦なし¦Нет
+look Clear¦Nítido¦Net¦Klar¦Helder¦Nítido¦清透¦クリア¦Чистый
+look Cool¦Frío¦Froid¦Kühl¦Koel¦Frio¦冷色¦クール¦Холодный
+look Deep¦Profundo¦Profond¦Tief¦Diep¦Profundo¦浓郁¦ディープ¦Глубокий
+look Faded¦Desvaído¦Délavé¦Verblasst¦Verbleekt¦Desbotado¦褪色¦フェード¦Выцветший
+look Film¦Película¦Argentique¦Analog¦Analoog¦Filme¦胶片¦フィルム¦Плёнка
+look Ink¦Tinta¦Encre¦Tusche¦Inkt¦Tinta¦水墨¦インク¦Тушь
+look Mono¦Mono¦Mono¦Mono¦Mono¦Mono¦单色¦モノクロ¦Моно
+look Sepia¦Sepia¦Sépia¦Sepia¦Sepia¦Sépia¦棕褐¦セピア¦Сепия
+look Soft¦Suave¦Doux¦Weich¦Zacht¦Suave¦柔和¦ソフト¦Мягкий
+look Warm¦Cálido¦Chaud¦Warm¦Warm¦Quente¦暖色¦ウォーム¦Тёплый
+tool Light¦Luz¦Lumière¦Licht¦Licht¦Luz¦光线¦明るさ¦Свет
+tool Crop¦Recortar¦Recadrer¦Schnitt¦Bijsnijden¦Cortar¦裁剪¦切り抜き¦Обрезка
+tool Markup¦Marcar¦Notes¦Notizen¦Markeren¦Marcar¦标注¦書き込み¦Пометки
+tool Retouch¦Retocar¦Retouche¦Retusche¦Retouche¦Retocar¦修饰¦修整¦Ретушь
+tool Save as¦Formato¦Exporter¦Speichern als¦Opslaan als¦Salvar como¦另存为¦保存形式¦Формат
+tool Speed, sound¦Ajustes¦Vitesse, son¦Tempo, Ton¦Geluid¦Ajustes¦速度、声音¦速度・音¦Звук
+tool Filters¦Filtros¦Filtres¦Filter¦Filters¦Filtros¦滤镜¦フィルター¦Фильтры
+tool Resize¦Tamaño¦Taille¦Größe¦Formaat¦Tamanho¦大小¦サイズ¦Размер

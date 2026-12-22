@@ -27,7 +27,8 @@ pub struct Film {
     sent: Option<Recipe>,
     look: u64,
 }
-pub struct Saving { pub name: String, target: PathBuf, share: Arc<AtomicU32>, stop: Arc<AtomicBool>, since: f64 }
+pub struct Saving { pub name: String, pub target: PathBuf, pub share: Arc<AtomicU32>, pub stop: Arc<AtomicBool>, pub since: f64, /// Usually over at once: only shown when it takes longer.
+    pub quiet: bool }
 /// Which kinds can be chosen, with a name for people.
 const KINDS: [(Out, &str); 8] = [(Out::Mp4, "Film"), (Out::Gif, "GIF"), (Out::Png, "Picture"), (Out::M4a, "M4A"), (Out::Mp3, "MP3"), (Out::Wav, "WAV"), (Out::Flac, "FLAC"), (Out::Opus, "Opus")];
 const SIZES: [u32; 4] = [0, 1080, 720, 480];
@@ -94,7 +95,7 @@ impl App {
             let (n, q) = (f.look, r.clone());
             std::thread::spawn(move || {
                 if cp_core::tone::Tone::new(&q).plain { App::send(&inbox, wake, Msg::Look(n, String::new())); return; }
-                let p = crate::settings::dir().join(format!("look-{}.cube", n % 4));
+                let p = crate::settings::dir().join(format!("look-{}-{}.cube", std::process::id(), n % 4));
                 if std::fs::write(&p, clip::cube(&q)).is_ok() { App::send(&inbox, wake, Msg::Look(n, p.to_string_lossy().into_owned())); }
             });
         }
@@ -287,7 +288,7 @@ impl App {
         self.saves += 1;
         let id = self.saves;
         let name = t.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
-        self.savings.insert(id, Saving { name, target: t.clone(), share: share.clone(), stop: stop.clone(), since: now });
+        self.savings.insert(id, Saving { name, target: t.clone(), share: share.clone(), stop: stop.clone(), since: now, quiet: false });
         let (i, wake, ours) = (self.inbox.clone(), self.wake, self.ours.clone());
         self.writing(move || {
             unsafe { let _ = windows::Win32::System::Com::CoInitializeEx(None, windows::Win32::System::Com::COINIT_APARTMENTTHREADED); SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED); }
@@ -339,12 +340,13 @@ impl App {
         for (id, s) in &self.savings {
             let k = s.share.load(Ordering::Relaxed) as f64 / 1000.0;
             let went = p.now - s.since;
-            let left = if k > 0.02 && went > 1.5 { let l = went / k * (1.0 - k); if l < 60.0 { format!(", {:.0} s left", l.max(1.0)) } else { format!(", {:.0} min left", (l / 60.0).ceil()) } } else { String::new() };
+            if s.quiet && went < 0.6 { p.again = true; continue; }
+            let left = if k > 0.02 && went > 1.5 { let l = went / k * (1.0 - k); if l < 60.0 { format!(", {}", tr(&format!("{:.0} s left", l.max(1.0)))) } else { format!(", {}", tr(&format!("{:.0} min left", (l / 60.0).ceil()))) } } else { String::new() };
             let (bw, bh) = (p.px(320.0).min(w - p.px(24.0)), p.px(60.0));
             let b = Rect::new(p.px(12.0), y, bw, bh);
             p.panel(b, 8.0);
-            p.label(b, &format!("Saving {}", s.name));
-            p.text(Rect::new(b.x + p.px(12.0), b.y + p.px(6.0), bw - p.px(104.0), p.px(20.0)), &s.name, Font::Strong, p.t.text, Align::Left);
+            p.label(b, &if s.quiet { s.name.clone() } else { format!("Saving {}", s.name) });
+            p.plain(Rect::new(b.x + p.px(12.0), b.y + p.px(6.0), bw - p.px(104.0), p.px(20.0)), &s.name, Font::Strong, p.t.text, Align::Left, false);
             p.text(Rect::new(b.x + p.px(12.0), b.y + p.px(25.0), bw - p.px(104.0), p.px(18.0)), &format!("{:.0}%{left}", k * 100.0), Font::Small, p.t.quiet, Align::Left);
             p.button(Rect::new(b.right() - p.px(84.0), b.y + p.px(8.0), p.px(72.0), p.px(32.0)), "Cancel", Act::StopSave(*id), "", false, true);
             let l = Rect::new(b.x + p.px(12.0), b.bottom() - p.px(10.0), bw - p.px(24.0), p.px(4.0));

@@ -77,6 +77,21 @@ impl View {
         self.off = self.clamped(self.off, self.zoom);
         self.off = (self.off.0.round(), self.off.1.round());
     }
+    /// Zoom as a share of the fitted size, and which point is in the middle as a share of the picture. The same for pictures of any size.
+    pub fn stand(&self) -> (f64, f64, f64) { let c = self.to_img(self.center()); (self.zoom / self.fit_zoom(), c.0 / self.iw, c.1 / self.ih) }
+    /// Goes where another view stands. A movement of our own ends.
+    pub fn stand_at(&mut self, s: (f64, f64, f64)) {
+        self.stop();
+        self.drag = None;
+        let f = self.fit_zoom();
+        let z = (f * s.0).clamp(self.least(), MAX_ZOOM);
+        self.below = z < f * 0.9999;
+        self.fitted = (z / f - 1.0).abs() < 1e-4;
+        self.zoom = if self.fitted { f } else { z };
+        self.target = self.zoom;
+        let c = self.center();
+        self.off = self.clamped((c.0 - s.1 * self.iw * self.zoom, c.1 - s.2 * self.ih * self.zoom), self.zoom);
+    }
     pub fn set_viewport(&mut self, w: f64, h: f64) {
         if (w, h) == (self.vw, self.vh) { return; }
         let c = self.to_img(self.center());
