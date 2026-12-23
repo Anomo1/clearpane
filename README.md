@@ -30,7 +30,7 @@ Also: about 300 kinds of photo, raw, video and music files in one app, video and
 
 **Photos, any kind, any size.** JPG, PNG, HEIC, AVIF, WebP, JPEG XL, camera raw, Photoshop, TIFF and more, recognised by what is in the file, not by its name. The controls fade away when you stop moving the mouse.
 
-**Every file in its own window.** Press C to put two photos side by side: they zoom and move together, so you can pick the sharper one. Prefer one window? That is a switch in Settings.
+**Every photo in its own window, one player for music and films.** The next song or video you open takes the place of the one that plays. Press C to put two photos side by side: they zoom and move together, so you can pick the sharper one. Want it another way? Both are switches in Settings.
 
 ![The overview: a folder of photos as large pictures in rows, three of them chosen, with buttons at the bottom to move, copy, rename, convert and delete them](docs/overview.jpg)
 

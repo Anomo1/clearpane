@@ -31,6 +31,8 @@ pub struct Settings {
     pub seen_video: bool,
     /// Another file opens in the window that is there, instead of one of its own.
     pub one_window: bool,
+    /// Songs and films take the place of the one that plays, like in other players.
+    pub one_player: bool,
     /// Zoom and place stay when the next photo comes.
     pub keep_view: bool,
     /// "explorer", "name", "newest", "oldest", "largest" or "mixed"
@@ -58,7 +60,7 @@ pub struct Convert { /// "jpg", "png" or "webp"
     pub strip: bool, /// into a folder of their own
     pub sub: bool }
 impl Default for Convert { fn default() -> Self { Convert { kind: "jpg".into(), side: 0, strip: false, sub: false } } }
-impl Default for Settings { fn default() -> Self { Settings { theme: "dark".into(), stay_ready: true, wheel_next: false, feel: 0, zoom_speed: 1.0, cache_gb: 3.0, cache_dir: None, volume: 80.0, autoplay: true, resume: true, loop_short: true, save_as: "same".into(), save_quality: 92.0, info: false, strip: false, asked_default: false, seen_video: false, one_window: false, keep_view: false, order: "explorer".into(), show_secs: 5.0, show_mixed: false, move_to: None, copy_to: None, grid: 180.0, convert: Convert::default(), language: String::new(), window: None } } }
+impl Default for Settings { fn default() -> Self { Settings { theme: "dark".into(), stay_ready: true, wheel_next: false, feel: 0, zoom_speed: 1.0, cache_gb: 3.0, cache_dir: None, volume: 80.0, autoplay: true, resume: true, loop_short: true, save_as: "same".into(), save_quality: 92.0, info: false, strip: false, asked_default: false, seen_video: false, one_window: false, one_player: true, keep_view: false, order: "explorer".into(), show_secs: 5.0, show_mixed: false, move_to: None, copy_to: None, grid: 180.0, convert: Convert::default(), language: String::new(), window: None } } }
 
 pub fn dir() -> PathBuf {
     let d = std::env::var_os("CLEARPANE_DATA").map(PathBuf::from).unwrap_or_else(|| PathBuf::from(std::env::var_os("LOCALAPPDATA").unwrap_or_default()).join("Clearpane"));

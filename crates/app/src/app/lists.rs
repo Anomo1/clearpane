@@ -19,7 +19,17 @@ impl App {
         let name = p.to_string_lossy().into_owned();
         // Open already: that window comes to the front.
         if all.iter().any(|h| win::ask(*h, win::HAS, &name)) { return; }
-        if self.set_now().one_window {
+        let set = self.set_now();
+        let played = cp_core::decode::is_played(&p);
+        // A song or film goes to the player that is there, the front one first. Photos stay as they are.
+        if played && set.one_player {
+            for h in win::others(HWND::default()) {
+                if h == self.hwnd { if self.is_player() { return self.open(p, t); } } else if win::ask(h, win::PLAY, &name) { return; }
+            }
+            // The player may still be starting: several songs opened at once belong in one window.
+            if self.now() < self.player_by { self.song = Some((p, self.now() + 0.05)); return; }
+        }
+        if set.one_window && (!played || set.one_player) {
             let front = if self.visible { unsafe { GetForegroundWindow() } } else { HWND::default() };
             if self.visible && (front == self.hwnd || all.is_empty()) { return self.open(p, t); }
             if all.first().is_some_and(|h| win::ask(*h, win::OPEN, &name)) { return; }
@@ -27,16 +37,20 @@ impl App {
         }
         // An empty window is as good as a new one.
         if !self.visible || self.cur.is_none() { return self.open(p, t); }
-        if !win::start(&["--window"], Some(&p)) { self.open(p, t); }
+        if !win::start(&["--window"], Some(&p)) { return self.open(p, t); }
+        if played { self.player_by = self.now() + 3.0; }
     }
-    /// A hidden one has old settings, the file has the new ones.
-    fn set_now(&self) -> Settings { if self.visible { self.set.clone() } else { Settings::load() } }
+    /// Another window may have changed the settings since. A change of our own that is not in the file yet counts more.
+    fn set_now(&self) -> Settings { if self.visible && self.save_settings_at < f64::MAX { self.set.clone() } else { Settings::load() } }
+    /// Shows a song or film that may make place for the next one. Not while it is edited, compared or showing the overview.
+    fn is_player(&self) -> bool { self.visible && !self.linked && !self.editing() && !self.grid_on() && !self.asking() && self.cur.as_ref().is_some_and(|c| cp_core::decode::is_played(c)) }
     /// Another window asks.
     pub(super) fn answer(&mut self, what: usize, p: PathBuf) -> bool {
         if !self.visible { return false; }
         match what {
             win::HAS if self.cur.as_ref().is_some_and(|c| folder::same(c, &p)) => { self.show(); true }
             win::OPEN => { self.open(p, None); true }
+            win::PLAY if self.is_player() => { self.open(p, None); true }
             _ => false,
         }
     }
@@ -68,6 +82,7 @@ impl App {
     }
     pub(super) fn windows_tick(&mut self, now: f64) {
         if self.compare_soon && self.visible && !self.waiting_sharp { self.compare_soon = false; self.compare(); }
+        if self.song.as_ref().is_some_and(|s| now >= s.1) { let p = self.song.take().unwrap().0; self.arrive(p, None); }
         if now < self.spare_at { return; }
         self.spare_at = f64::MAX;
         // While a file is being read, the PC has better things to do.
@@ -164,7 +179,7 @@ impl App {
                 self.open_menu((r.x, r.y - self.px(8.0)), true, v);
             }
             Act::Order(i) => { let o = ORDERS[i as usize % ORDERS.len()]; self.set.order = o.0.into(); self.save_settings_at = self.now() + 0.3; if let Some(c) = self.cur.clone() { self.relist(c); } }
-            Act::SetOne(_) => self.set_act(a),
+            Act::SetOne(_) | Act::SetPlayer(_) => self.set_act(a),
             Act::Paste => {
                 let (i, w, h) = (self.inbox.clone(), self.wake, self.hwnd.0 as usize);
                 shellops::on_shell_thread(move || { let r = shellops::pasted(HWND(h as _)); App::send(&i, w, Msg::Pasted(r)); });

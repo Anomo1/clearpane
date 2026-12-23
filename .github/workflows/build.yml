@@ -1,0 +1,51 @@
+# Builds the programs on GitHub's computers. The compiler needs about 3 GB of memory, which this PC often does not have free.
+name: build
+on:
+  workflow_dispatch:
+  push:
+    branches: [build]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: libjpeg-turbo
+        shell: bash
+        run: |
+          curl -sSfLo jt.exe https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.2.1/libjpeg-turbo-3.2.1-vc-x64.exe
+          7z x -y -bso0 -othird_party/libjpeg-turbo jt.exe
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: build-${{ hashFiles('Cargo.lock') }}-${{ github.sha }}
+          restore-keys: build-${{ hashFiles('Cargo.lock') }}-
+      - run: cargo build --release --examples --bins
+      - uses: actions/upload-artifact@v4
+        with:
+          name: programs
+          path: |
+            target/release/*.exe
+            target/release/examples/*.exe
+      - name: installer
+        shell: bash
+        run: |
+          gh release download --repo Anomo1/clearpane --pattern ClearpaneSetup.exe --dir old v0.7.0
+          CLEARPANE_DIR="$(cygpath -w "$PWD/old/files")" CLEARPANE_REG='Software\ClearpaneBuild' CLEARPANE_INSTANCE=-build CLEARPANE_TEST=1 ./old/ClearpaneSetup.exe --quiet
+          taskkill //F //IM clearpane.exe || true
+          mkdir -p third_party/mpv third_party/ffmpeg third_party/licences
+          mv old/files/libmpv-2.dll third_party/mpv/; mv old/files/ffmpeg.exe third_party/ffmpeg/
+          curl -sSfL https://raw.githubusercontent.com/libjpeg-turbo/libjpeg-turbo/3.2.1/LICENSE.md -o third_party/libjpeg-turbo/LICENSE.md
+          for l in lgpl-2.1:LGPL-2.1 lgpl-3.0:LGPL-3.0 gpl-3.0:GPL-3.0; do gh api licenses/${l%%:*} --jq .body > third_party/licences/${l##*:}.txt; done
+          python tools/release.py --nobuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer
+          path: dist/ClearpaneSetup.exe
+      - run: cargo test --release

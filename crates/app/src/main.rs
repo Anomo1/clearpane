@@ -98,7 +98,7 @@ fn main() -> Result<()> {
         let args: Vec<std::ffi::OsString> = std::env::args_os().skip(1).collect();
         let flag = |n: &str| args.iter().any(|a| a == n);
         let files: Vec<PathBuf> = args.iter().filter(|a| !a.to_string_lossy().starts_with("--")).map(|a| std::path::absolute(a).unwrap_or(PathBuf::from(a))).collect();
-        let file = files.first().cloned();
+        let mut file = files.first().cloned();
         // Standing in the photo's folder would keep the user from renaming it.
         if let Some(d) = std::env::current_exe().ok().and_then(|e| e.parent().map(|d| d.to_path_buf())) { let _ = std::env::set_current_dir(d); }
         if flag("--register") { return install::register(settings::Settings::load().stay_ready); }
@@ -112,19 +112,29 @@ fn main() -> Result<()> {
         let mut tries = 0;
         while !own && ipc::serve({ let i = inbox.clone(); move |r| { i.lock().unwrap().push(Msg::Request(r)); wake.set(); } }).is_err() {
             // The process we replace needs a moment to leave.
-            if replaces && tries < 100 { tries += 1; std::thread::sleep(std::time::Duration::from_millis(30)); continue; }
+            if replaces && tries < 500 { tries += 1; std::thread::sleep(std::time::Duration::from_millis(30)); continue; }
             // The window that has the pipe gives it away once we are here to take it, so nobody ever knocks in vain.
             if spare && tries < 60 { if tries % 10 == 0 && ipc::send("release").as_deref() == Some("no") { return Ok(()); } tries += 1; std::thread::sleep(std::time::Duration::from_millis(15)); continue; }
             if replaces || spare || flag("--ready") { return Ok(()); }
             let _ = AllowSetForegroundWindow(ASFW_ANY);
             // Nobody of ours answers: another account took the name, or that window hangs. A window of its own is better than nothing.
-            if ipc::send(&match &file { Some(p) => format!("open 0 {}", p.display()), None => "show".into() }).is_none() { own = true; break; }
+            if ipc::send(&match &file { Some(p) => format!("open 0 {}", p.display()), None => "show".into() }).as_deref() != Some("ok") { own = true; break; }
             if flag("--feel") { ipc::send("feeltest"); }
             return Ok(());
         }
         // Reading the file and starting the graphics card take about equally long, so do both at once.
         let set = settings::Settings::load();
         lang::choose(&set.language);
+        // The name still belongs to one that has died. A hidden one waits until Windows gives it free.
+        if own && set.stay_ready && !flag("--window") && files.len() < 2 { win::start(&["--ready", "--replace"], None); }
+        let mut handed = false;
+        if let Some(p) = file.as_ref().filter(|_| !flag("--window") && files.len() == 1 && (std::env::var_os("CLEARPANE_TEST").is_none() || std::env::var_os("CLEARPANE_WINDOWS").is_some())) {
+            if win::hand_over(p, set.one_player, set.one_window) {
+                if own || !set.stay_ready { return Ok(()); }
+                // This one has the pipe now, so it waits out of sight for the next file.
+                (file, handed) = (None, true);
+            }
+        }
         let opener = store::Opener::new({ let i = inbox.clone(); move |n| { i.lock().unwrap().push(Msg::News(n)); wake.set(); } });
         *opener.overviews.write().unwrap() = (set.cache_gb > 0.0).then(|| set.overviews());
         if let Some(p) = &file { opener.want(vec![(p.clone(), false)]); }
@@ -150,7 +160,7 @@ fn main() -> Result<()> {
         // Now that the window procedure works, let Windows ask for the frame again.
         let _ = SetWindowPos(hwnd, None, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED);
         if files.len() > 1 { app.from = folder::From::Only(files); }
-        match file { Some(p) => { app.open(p, Some(t0)); app.mark("started"); } None if !flag("--ready") && !replaces && !spare && std::env::var_os("CLEARPANE_TEST").is_none() => app.show(), None => {} }
+        match file { Some(p) => { app.open(p, Some(t0)); app.mark("started"); } None if !handed && !flag("--ready") && !replaces && !spare && std::env::var_os("CLEARPANE_TEST").is_none() => app.show(), None => {} }
         if flag("--feel") { app.start_feel_test(); }
         let _ = SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_ABOVE_NORMAL);
         let mut msg = MSG::default();
@@ -161,8 +171,10 @@ fn main() -> Result<()> {
                 DispatchMessageW(&msg);
             }
             app.take_messages();
-            if app.quit { SetWindowLongPtrW(hwnd, GWLP_USERDATA, 0); app.leave(); end_for_sure(); return Ok(()); }
+            // Nobody may leave a file with one that goes: the name is free for the next one at once.
+            if app.quit { if app.owner { ipc::release(); } SetWindowLongPtrW(hwnd, GWLP_USERDATA, 0); app.leave(); end_for_sure(); return Ok(()); }
             if app.refresh_due() {
+                if app.owner { ipc::release(); }
                 if let Ok(e) = std::env::current_exe() { let _ = std::process::Command::new(e).args(["--ready", "--replace"]).spawn(); }
                 end_for_sure();
                 return Ok(());

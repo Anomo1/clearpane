@@ -102,6 +102,9 @@ pub struct App {
     pub owner: bool,
     /// Start a hidden one for the next file at this time.
     spare_at: f64,
+    /// A window for a song was started and will be there by this time. A song that arrives before that waits here.
+    player_by: f64,
+    song: Option<(PathBuf, f64)>,
     /// Another window was there before this one.
     second: bool,
     /// moves together with the other windows
@@ -243,7 +246,7 @@ impl App {
         let threads = std::thread::available_parallelism().map_or(8, |n| n.get());
         let loader = Loader::new(threads.saturating_sub(3).clamp(2, 13), Box::new(move || wake.set()));
         let mut a = App {
-            hwnd, gfx, comp, view: View::new(), loader, opener, inbox, wake, base: set.clone(), set, owner: true, unpacking: None, undo_soon: false, spare_at: f64::MAX, second: false, linked: false, stood: (0.0, 0.0, 0.0), compare_soon: false, on_top: false, from: Default::default(), unpacked: None, asked_list: 0, seed: qpc() as u64, fonts: None, ui: Ui::default(), items: HashMap::new(), list: vec![], idx: 0, cur: None, shown: None, forward: true, slow: false, watch: None, building: 0, anim: None, anim_drawn: false,
+            hwnd, gfx, comp, view: View::new(), loader, opener, inbox, wake, base: set.clone(), set, owner: true, unpacking: None, undo_soon: false, spare_at: f64::MAX, player_by: 0.0, song: None, second: false, linked: false, stood: (0.0, 0.0, 0.0), compare_soon: false, on_top: false, from: Default::default(), unpacked: None, asked_list: 0, seed: qpc() as u64, fonts: None, ui: Ui::default(), items: HashMap::new(), list: vec![], idx: 0, cur: None, shown: None, forward: true, slow: false, watch: None, building: 0, anim: None, anim_drawn: false,
             tried: HashMap::new(), soft_tiles: vec![], freq, dirty: false, last_frame: 0.0, period: 1.0 / 60.0, seen_version: 0, log: vec![], marks: vec![], t_open: 0.0, t_select: 0.0, waiting_first: false, waiting_sharp: false, visible: false, scale: 1.0,
             mouse: (0.0, 0.0), inside: false, last_move: 0.0, alpha: 0.0, turning: Arc::default(), wrote: HashMap::new(), toast: None, undo: vec![], grid: None, grid_back: None, grid_soon: false, naming: None, converting: None, dragged: 0.0, retry_at: f64::MAX, saved: vec![], menu: None, ask_delete: None, full: None, feel_test: false, pressed_at: None, hidden_since: 0.0, quit: false, capture: None, rough: 0, tip_shown: false, media: None, edit_soon: None, savings: Default::default(), saves: 0, saved_at: None, unsaved: vec![], quit_later: false, pace: Pace::default(), stuck: false, soft_film: None, held_off: None, keys: None, muted: false, ui_more: false, save_settings_at: f64::MAX, media_spot: None, back_to: None, warm_at: 0.0, spot: None, mods: None, panels: Default::default(), sky: Default::default(), editor: None, thumb_queue: None, uia: None, contrast: None, larger: 1.0, dpi: 1.0, save_turns: std::env::var_os("CLEARPANE_TEST").is_none(), writers: vec![], turn_at: None, ours: Arc::default(), default_seen: false,
         };
@@ -258,7 +261,7 @@ impl App {
     fn send(inbox: &Inbox, wake: Wake, m: Msg) { inbox.lock().unwrap().push(m); wake.set(); }
     pub fn start_feel_test(&mut self) { self.feel_test = true; self.show(); self.dirty = true; }
     /// The last thing before the process ends.
-    pub fn leave(&mut self) { self.stop_savings(); self.write_turn(); if self.save_settings_at < f64::MAX { self.keep_settings(); } self.stop_media(); if self.visible { self.remember_window(); self.hide(); } for w in self.writers.drain(..) { let _ = w.join(); } self.loader.shutdown(); }
+    pub fn leave(&mut self) { if let Some((p, _)) = self.song.take() { crate::win::start(&["--window"], Some(&p)); } self.stop_savings(); self.write_turn(); if self.save_settings_at < f64::MAX { self.keep_settings(); } self.stop_media(); if self.visible { self.remember_window(); self.hide(); } for w in self.writers.drain(..) { let _ = w.join(); } self.loader.shutdown(); }
     pub fn apply_settings(&mut self) {
         let mut f = [Feel::A, Feel::B, Feel::C][self.set.feel.min(2) as usize];
         f.step = f.step.powf(self.set.zoom_speed.clamp(0.25, 3.0));
@@ -744,6 +747,7 @@ impl App {
             if let Some((_, a)) = &self.anim { t = t.min(a.due().max(now + 0.002)); }
             if self.cur != self.shown && self.cur_item().is_some_and(|i| i.opened.is_some()) { t = t.min(now + 0.02); }
         } else if self.set.stay_ready { t = now + if self.set.seen_video && self.media.is_none() { 2.0 } else { 21.0 }; }
+        if let Some((_, d)) = &self.song { t = t.min(d.max(now + 0.005)); }
         if let Some(d) = self.player_due() { t = t.min(d.max(now + 0.005)); }
         (t - now).clamp(0.0, 1e6)
     }
@@ -1305,7 +1309,7 @@ impl App {
                 if let Some(m) = &mut self.menu { m.split = split; }
             }
             Act::Open => self.pick_file(),
-            Act::NewWindow | Act::CellWindow(_) | Act::Compare | Act::KeepView | Act::OnTop | Act::Subfolders | Act::OrderMenu | Act::Order(_) | Act::SetOne(_) | Act::Paste => self.list_act(a),
+            Act::NewWindow | Act::CellWindow(_) | Act::Compare | Act::KeepView | Act::OnTop | Act::Subfolders | Act::OrderMenu | Act::Order(_) | Act::SetOne(_) | Act::SetPlayer(_) | Act::Paste => self.list_act(a),
             Act::CopyPath => if let Some(p) = self.targets().first() { let s = p.to_string_lossy().into_owned(); self.copy_text(&s, "Path copied"); },
             Act::CopyPosition => self.copy_position(),
             Act::CopyColor => self.copy_color(),

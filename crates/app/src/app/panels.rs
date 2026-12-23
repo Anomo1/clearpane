@@ -242,6 +242,7 @@ impl App {
             Act::SetTheme(i) => { self.set.theme = ["dark", "light", "system"][i as usize % 3].into(); self.theme_changed(); }
             Act::SetLang(i) => { self.set.language = if i == 0 { String::new() } else { crate::lang::LANGS[(i as usize - 1) % 9].0.into() }; self.theme_changed(); }
             Act::SetWheel(n) => self.set.wheel_next = n,
+            Act::SetPlayer(n) => self.set.one_player = n,
             Act::SetOne(n) => { self.set.one_window = n; self.spare_at = self.now() + 1.0; }
             Act::SetSave(i) => self.set.save_as = ["same", "jpg", "png"][i as usize % 3].into(),
             Act::Flip(i) => match i {
@@ -334,7 +335,8 @@ impl App {
         line!("Kind of file", |p: &mut Painter, c| p.segments(c, &[("Original", Act::SetSave(0), s.save_as == "same"), ("JPG", Act::SetSave(1), s.save_as == "jpg"), ("PNG", Act::SetSave(2), s.save_as == "png")], "Kind of file"));
         line!(&format!("JPG quality {:.0}", s.save_quality), |p: &mut Painter, c: Rect| { p.slider(c, Act::SetQuality, "JPG quality", ((s.save_quality - 60.0) / 40.0) as f32); });
         head(p, &mut y, "Opening files");
-        line!("Another file opens", |p: &mut Painter, c| p.segments(c, &[("In a new window", Act::SetOne(false), !s.one_window), ("Here", Act::SetOne(true), s.one_window)], "Another file opens"));
+        line!("Another photo opens", |p: &mut Painter, c| p.segments(c, &[("In a new window", Act::SetOne(false), !s.one_window), ("Here", Act::SetOne(true), s.one_window)], "Another photo opens"));
+        line!("Another video or song opens", |p: &mut Painter, c| p.segments(c, &[("In a new window", Act::SetPlayer(false), !s.one_player), ("Here", Act::SetPlayer(true), s.one_player)], "Another video or song opens"));
         line!(true, "Stay ready in the background", |p: &mut Painter, c| p.toggle(c, Act::Flip(3), "Stay ready in the background", s.stay_ready));
         let def = self.panels.is_default;
         line!(if def { "Clearpane opens your photos" } else { "Default app for photos, videos and sound" }, |p: &mut Painter, c: Rect| { let bw = p.px(160.0).min(c.w); p.button(Rect::new(c.right() - bw, c.y, bw, c.h), "Choose in Windows", Act::MakeDefault, "", false, true) });

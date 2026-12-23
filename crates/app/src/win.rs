@@ -20,6 +20,8 @@ pub fn note() -> u32 { static N: OnceLock<u32> = OnceLock::new(); *N.get_or_init
 pub const HAS: usize = 1;
 /// Open this file in your window.
 pub const OPEN: usize = 2;
+/// Are you the player? Then play this song or film.
+pub const PLAY: usize = 3;
 
 /// Posted. Four small numbers fit into one message.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -68,7 +70,7 @@ pub fn ask(h: HWND, what: usize, text: &str) -> bool {
     let b = text.as_bytes();
     let c = COPYDATASTRUCT { dwData: what, cbData: b.len() as u32, lpData: b.as_ptr() as _ };
     let mut r = 0usize;
-    unsafe { SendMessageTimeoutW(h, WM_COPYDATA, WPARAM(0), LPARAM(&c as *const _ as isize), SMTO_ABORTIFHUNG, 400, Some(&mut r)).0 != 0 && r == 1 }
+    unsafe { SendMessageTimeoutW(h, WM_COPYDATA, WPARAM(0), LPARAM(&c as *const _ as isize), SMTO_ABORTIFHUNG, if what == PLAY { 1500 } else { 400 }, Some(&mut r)).0 != 0 && r == 1 }
 }
 /// What another window asks, as it arrives in the message.
 /// # Safety
@@ -77,6 +79,14 @@ pub unsafe fn asked(l: LPARAM) -> Option<(usize, String)> {
     let c = (l.0 as *const COPYDATASTRUCT).as_ref()?;
     if c.lpData.is_null() || c.cbData > 1 << 17 { return None; }
     Some((c.dwData, String::from_utf8(std::slice::from_raw_parts(c.lpData as *const u8, c.cbData as usize).to_vec()).ok()?))
+}
+
+/// A process that was just started looks for a window that wants its file, like `arrive` does for one that runs already.
+/// That happens when the one with the pipe is gone and other windows are still there.
+pub fn hand_over(p: &Path, one_player: bool, one_window: bool) -> bool {
+    let (all, name) = (others(HWND::default()), p.to_string_lossy().into_owned());
+    let played = cp_core::decode::is_played(p);
+    all.iter().any(|h| ask(*h, HAS, &name)) || played && one_player && all.iter().any(|h| ask(*h, PLAY, &name)) || one_window && (!played || one_player) && all.first().is_some_and(|h| ask(*h, OPEN, &name))
 }
 
 /// Starts another window for a file.

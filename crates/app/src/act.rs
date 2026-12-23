@@ -13,7 +13,7 @@ pub enum Act {
     DeleteForever, CloseDialog,
     Feel(u8), FeelKeep,
     // windows and lists
-    NewWindow, Compare, KeepView, OnTop, Subfolders, OrderMenu, Order(u8), SetOne(bool), Paste,
+    NewWindow, Compare, KeepView, OnTop, Subfolders, OrderMenu, Order(u8), SetOne(bool), SetPlayer(bool), Paste,
     // the overview, and things done to one or many files; `true` asks for the folder
     Grid, Cell(usize), CellWindow(usize), Pick(usize), PickAll, GridSize(bool), MoveTo(bool), CopyTo(bool), CopyFiles, Rename, NameField, NameOk, Convert, ConvKind(u8), ConvSide(u8), ConvSub(bool), ConvStrip, ConvGo,
     ReadText, Map, SlideSecs(u8), SlideMixed, CheckUpdate, GetUpdate,

@@ -101,15 +101,18 @@ fn client(h: HANDLE, on: impl Fn(Request)) {
     unsafe { let _ = DisconnectNamedPipe(h); let _ = CloseHandle(h); }
 }
 
-/// Another account could have made a pipe with our name first.
+/// Another account could have made a pipe with our name first. And Windows can need ten seconds to clear away a process
+/// that has ended: its pipe still takes visitors then, but nobody answers.
 fn ours(h: HANDLE) -> bool {
     unsafe {
         let mut pid = 0;
         if GetNamedPipeServerProcessId(h, &mut pid).is_err() { return false; }
         let Ok(p) = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, pid) else { return false };
+        let mut code = 0;
+        let lives = GetExitCodeProcess(p, &mut code).is_ok() && code == STILL_ACTIVE.0 as u32;
         let s = sid_of(p);
         let _ = CloseHandle(p);
-        matches!((s, user_sid()), (Ok(a), Ok(b)) if a == b)
+        lives && matches!((s, user_sid()), (Ok(a), Ok(b)) if a == b)
     }
 }
 
@@ -121,8 +124,9 @@ pub fn send(line: &str) -> Option<String> {
         let h = loop {
             match CreateFileW(PCWSTR(name.as_ptr()), GENERIC_READ.0 | GENERIC_WRITE.0, FILE_SHARE_NONE, None, OPEN_EXISTING, FILE_FLAGS_AND_ATTRIBUTES(SECURITY_SQOS_PRESENT.0 | SECURITY_IDENTIFICATION.0), None) {
                 Ok(h) => break h,
-                // Someone else is just being served (several files opened at once).
-                Err(e) if e.code() == ERROR_PIPE_BUSY.to_hresult() && tries < 50 => { tries += 1; let _ = WaitNamedPipeW(PCWSTR(name.as_ptr()), 100); }
+                // Someone else is just being served (several files opened at once). A dead process stays busy, so not for long:
+                // whoever gives up here still finds the open windows by himself (`win::hand_over`).
+                Err(e) if e.code() == ERROR_PIPE_BUSY.to_hresult() && tries < 6 => { tries += 1; let _ = WaitNamedPipeW(PCWSTR(name.as_ptr()), 100); }
                 Err(_) => return None,
             }
         };

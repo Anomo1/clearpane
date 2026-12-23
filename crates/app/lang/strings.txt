@@ -243,7 +243,8 @@ Original¦Original¦Original¦Original¦Origineel¦Original¦原格式¦元の�
 JPG quality¦Calidad JPG¦Qualité JPG¦JPG-Qualität¦JPG-kwaliteit¦Qualidade JPG¦JPG 质量¦JPG 画質¦Качество JPG
 JPG quality {#}¦Calidad JPG {}¦Qualité JPG {}¦JPG-Qualität {}¦JPG-kwaliteit {}¦Qualidade JPG {}¦JPG 质量 {}¦JPG 画質 {}¦Качество JPG {}
 Opening files¦Abrir archivos¦Ouverture des fichiers¦Dateien öffnen¦Bestanden openen¦Abrir arquivos¦打开文件¦ファイルを開くとき¦Открытие файлов
-Another file opens¦Otro archivo se abre¦Un autre fichier s'ouvre¦Weitere Datei öffnet sich¦Volgend bestand opent¦Outro arquivo abre¦打开另一个文件时¦別のファイルを開く場所¦Другой файл открывается
+Another photo opens¦Otra foto se abre¦Une autre photo s'ouvre¦Weiteres Foto öffnet sich¦Volgende foto opent¦Outra foto abre¦打开另一张照片时¦別の写真を開く場所¦Другое фото открывается
+Another video or song opens¦Otro vídeo o canción se abre¦Un autre film ou son s'ouvre¦Weiteres Video oder Lied öffnet sich¦Volgende video of nummer opent¦Outro vídeo ou música abre¦打开另一个视频或歌曲时¦別の動画や曲を開く場所¦Другое видео или песня открывается
 In a new window¦En otra ventana¦Nouvelle fenêtre¦In neuem Fenster¦In nieuw venster¦Em nova janela¦在新窗口¦新しいウィンドウ¦В новом окне
 Here¦Aquí¦Ici¦Hier¦Hier¦Aqui¦在此窗口¦ここ¦Здесь
 Stay ready in the background¦Seguir listo en segundo plano¦Rester prêt en arrière-plan¦Im Hintergrund bereithalten¦Klaarstaan op de achtergrond¦Ficar pronto em segundo plano¦在后台保持就绪¦バックグラウンドで待機¦Быть наготове в фоне

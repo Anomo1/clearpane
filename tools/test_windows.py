@@ -14,7 +14,7 @@ u.GetWindowLongPtrW.argtypes, u.GetWindowLongPtrW.restype = [W.HWND, C.c_int], C
 
 
 def ask(line):
-    for _ in range(300):
+    for _ in range(60):
         try: f = open(rf"\\.\pipe\clearpane-{SID}{INST}", "r+b", buffering=0); break
         except OSError: time.sleep(0.01)
     else: return None
@@ -46,11 +46,11 @@ def until(f, t=8):
 def names(h): return sorted(title(w) for w in all_(h))
 def launch(h, *f, exe=OPEN): return h.run(exe, *f, env=ENV)
 def owner():
-    for _ in range(50):
+    for _ in range(8):
         r = ask("windows")
         if r: return json.loads(r)
         time.sleep(0.02)
-def spare(h): return until(lambda: (lambda o: o["owner"] and o["pid"] not in [pid(w) for w in all_(h)])(owner()), 15)
+def spare(h): return until(lambda: (lambda o: o and o["owner"] and o["pid"] not in [pid(w) for w in all_(h)])(owner()), 20)
 def done(h):
     ask("quit"); ok("quit ends every window and the hidden one", until(lambda: not all_(h, False), 6), names(h))
 
@@ -73,7 +73,7 @@ def main():
         spare(h); w = next(w for w in all_(h) if title(w) == "p01.jpg"); w.key(0x1B); ok("closing one keeps the other", until(lambda: names(h) == ["p00.jpg"]), names(h)); ok("one visible, one hidden", until(lambda: len(all_(h, False)) == 2, 5), len(all_(h, False)))
         # ---- a window that dies
         launch(h, D / "p02.jpg"); until(lambda: len(names(h)) == 2); spare(h); kill(pid(next(w for w in all_(h) if title(w) == "p02.jpg"))); time.sleep(0.3); ok("a crash takes no other window with it", names(h) == ["p00.jpg"], names(h))
-        kill(owner()["pid"]); time.sleep(0.3); launch(h, D / "p03.jpg"); ok("opens also when the hidden one died", until(lambda: names(h) == ["p00.jpg", "p03.jpg"]), names(h))
+        kill(owner()["pid"]); time.sleep(0.3); launch(h, D / "p03.jpg"); ok("opens also when the hidden one died", until(lambda: names(h) == ["p00.jpg", "p03.jpg"], 3), names(h))
         # ---- many at once
         t = time.perf_counter(); [launch(h, D / f"p{i:02}.jpg") for i in range(4, 14)]; want = ["p00.jpg"] + [f"p{i:02}.jpg" for i in range(3, 14)]
         ok("ten more at the same moment", until(lambda: names(h) == want, 20), names(h)); print(f"ten windows after {time.perf_counter() - t:.1f} s")
@@ -93,8 +93,27 @@ def main():
         c.key(0x43); time.sleep(0.3); g0 = a.grab(); c.key(0x30); time.sleep(0.8); ok("C again: they move on their own", np.abs(a.grab()[100:-150].astype(int) - g0[100:-150]).mean() < 2); done(h)
         # ---- compare with only one window brings the next photo
         launch(h, D / "p05.jpg"); until(lambda: names(h) == ["p05.jpg"]); time.sleep(0.8); all_(h)[0].key(0x43); ok("compare alone opens the next one beside it", until(lambda: names(h) == ["p05.jpg", "p06.jpg"]), names(h)); x = lambda: sorted(rect(w) for w in all_(h)); ok("side by side", until(lambda: len(x()) == 2 and abs(x()[0][2] - x()[1][0]) < 30, 5), x()); done(h)
+        # ---- songs and films share one player, photos keep their own windows
+        for n, f in (("s1.mp3", "sine=300:d=40"), ("s2.mp3", "sine=500:d=40"), ("s3.wav", "sine=700:d=40"), ("v1.mp4", "testsrc=d=40:s=640x360"), ("v2.mp4", "testsrc2=d=40:s=640x360")): subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f, str(D / n)], check=True)
+        launch(h, D / "s1.mp3"); ok("a song opens", until(lambda: names(h) == ["s1.mp3"]), names(h)); one = pid(all_(h)[0]); spare(h)
+        for n in ("s2.mp3", "s3.wav", "v1.mp4", "v2.mp4"): launch(h, D / n); ok(f"{n} takes the place of the one before", until(lambda: names(h) == [n]) and pid(all_(h)[0]) == one, names(h)); time.sleep(0.8); ok(f"{n}: still one window", names(h) == [n], names(h))
+        launch(h, D / "p00.jpg"); ok("a photo leaves the player alone", until(lambda: names(h) == ["p00.jpg", "v2.mp4"]), names(h)); time.sleep(0.5)
+        launch(h, D / "s1.mp3"); ok("a song beside a photo goes to the player", until(lambda: names(h) == ["p00.jpg", "s1.mp3"]), names(h)); time.sleep(0.6); ok("and only there", names(h) == ["p00.jpg", "s1.mp3"], names(h))
+        launch(h, D / "p01.jpg"); ok("another photo has a window of its own", until(lambda: names(h) == ["p00.jpg", "p01.jpg", "s1.mp3"]), names(h)); time.sleep(0.5)
+        [launch(h, D / n) for n in ("s2.mp3", "s3.wav", "v1.mp4", "v2.mp4")]; time.sleep(2.5); v = names(h); ok("four at the same moment: still one player", len(v) == 3 and v[:2] == ["p00.jpg", "p01.jpg"], v)
+        w = next(w for w in all_(h) if title(w) == v[2]); w.key(0x45); time.sleep(1.2); launch(h, D / "s1.mp3"); ok("a film in the editor is left alone", until(lambda: len(names(h)) == 4 and v[2] in names(h) and "s1.mp3" in names(h)), names(h)); done(h)
+        launch(h, D / "p00.jpg"); until(lambda: names(h) == ["p00.jpg"]); spare(h); launch(h, D / "s1.mp3"); ok("a first song does not replace a photo", until(lambda: names(h) == ["p00.jpg", "s1.mp3"]), names(h)); done(h)
+        launch(h, D / "s1.mp3"); until(lambda: names(h) == ["s1.mp3"]); spare(h); kill(owner()["pid"]); time.sleep(0.5); launch(h, D / "s2.mp3"); ok("the hidden one died: the song still goes to the player", until(lambda: names(h) == ["s2.mp3"], 15), names(h)); ok("and there is a hidden one again", spare(h)); done(h)
+        [launch(h, D / n) for n in ("s1.mp3", "s2.mp3", "v1.mp4")]; time.sleep(3); ok("three songs while nothing runs: one window", len(names(h)) == 1, names(h)); done(h)
+        (DATA / "settings.json").write_text(json.dumps({"stay_ready": False})); launch(h, D / "p00.jpg"); until(lambda: names(h) == ["p00.jpg"]); time.sleep(0.5); [launch(h, D / n) for n in ("s1.mp3", "s2.mp3", "s3.wav", "v1.mp4")]; time.sleep(4); v = names(h); ok("four songs beside a photo, no hidden one: one player", len(v) == 2 and v[0] == "p00.jpg", v)
+        w = next(w for w in all_(h) if title(w) == v[1]); w.key(G := 0x47); time.sleep(1.2); launch(h, D / ("s1.mp3" if v[1] != "s1.mp3" else "s2.mp3")); ok("a player with the overview open is left alone", until(lambda: len(names(h)) == 3), names(h)); done(h)
+        (DATA / "settings.json").write_text(json.dumps({"stay_ready": False})); launch(h, D / "p00.jpg"); until(lambda: names(h) == ["p00.jpg"]); launch(h, D / "s1.mp3"); until(lambda: len(names(h)) == 2); time.sleep(3.2); (DATA / "settings.json").write_text(json.dumps({"stay_ready": False, "one_player": False})); launch(h, D / "s2.mp3"); ok("a setting changed in another window counts", until(lambda: len(names(h)) == 3), names(h)); done(h)
+        (DATA / "settings.json").write_text(json.dumps({"one_player": False})); launch(h, D / "s1.mp3"); until(lambda: names(h) == ["s1.mp3"]); spare(h); launch(h, D / "s2.mp3"); ok("setting: every song in a window of its own", until(lambda: names(h) == ["s1.mp3", "s2.mp3"]), names(h)); done(h)
+        (DATA / "settings.json").write_text(json.dumps({"one_window": True})); launch(h, D / "p00.jpg"); until(lambda: names(h) == ["p00.jpg"]); launch(h, D / "s1.mp3"); ok("setting: everything in one window, songs too", until(lambda: names(h) == ["s1.mp3"]), names(h)); done(h); (DATA / "settings.json").unlink()
         # ---- one window for people who want that
         DATA.mkdir(exist_ok=True); (DATA / "settings.json").write_text(json.dumps({"one_window": True})); launch(h, D / "p00.jpg"); until(lambda: names(h) == ["p00.jpg"]); launch(h, D / "p01.jpg"); ok("setting: the file opens in the window that is there", until(lambda: names(h) == ["p01.jpg"]) and len(all_(h, False)) == 1, names(h)); done(h); (DATA / "settings.json").unlink()
+        # ---- a file opened right after everything was closed
+        launch(h, D / "p00.jpg"); until(lambda: names(h) == ["p00.jpg"]); spare(h); ask("quit"); time.sleep(0.05); t = time.perf_counter(); launch(h, D / "p01.jpg"); ok("a file right after closing opens within 3 s", until(lambda: "p01.jpg" in names(h), 3), names(h)); print(f"after closing: {(time.perf_counter() - t) * 1e3:.0f} ms"); time.sleep(1); done(h)
         # ---- several files in one call, folders and archives
         launch(h, D / "p03.jpg", D / "p07.jpg", D / "sub/s1.jpg", exe=EXE); until(lambda: names(h) == ["p03.jpg"]); w = all_(h)[0]; time.sleep(0.6); w.key(0x27); ok("several files: one window goes through exactly these", until(lambda: names(h) == ["p07.jpg"]), names(h)); time.sleep(0.2); w.key(0x27); ok("also from another folder", until(lambda: names(h) == ["s1.jpg"]), names(h)); w.key(0x1B); ok("and closes", until(lambda: not all_(h, False)))
         launch(h, D / "sub"); ok("a folder opens with its first picture", until(lambda: names(h) == ["s0.jpg"]), names(h)); done(h)

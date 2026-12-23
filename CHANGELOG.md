@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.1 (2026-12-23)
+- Songs and videos share one window, like in Media Player: the next one you open takes the place of the one that plays. Photos still open in windows of their own, and a window that is being edited or compared is left alone. Settings can change both.
+- A file that is opened right after Clearpane closed or crashed opens at once. It could take ten seconds or get lost.
+
 ## 0.7.0 (2026-12-22)
 **Windows**
 - Every file opens in a window of its own. Settings can turn that off. Ctrl+N makes a new window, Ctrl+W closes one, Ctrl+T keeps one on top.

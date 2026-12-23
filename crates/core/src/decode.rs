@@ -42,6 +42,8 @@ pub const AUDIO_EXT: &[&str] = &["mp3", "flac", "wav", "m4a", "aac", "ogg", "oga
 /// Cameras: the unprocessed data of the sensor, with a finished picture beside it.
 pub const RAW_EXT: &[&str] = &["3fr", "arw", "cr2", "cr3", "crw", "dcr", "dng", "erf", "fff", "gpr", "iiq", "k25", "kdc", "mef", "mos", "mrw", "nef", "nrw", "orf", "pef", "raf", "rw2", "rwl", "sr2", "srf", "srw", "x3f"];
 pub fn is_audio(p: &Path) -> bool { AUDIO_EXT.contains(&ext_of(p).as_str()) }
+/// A song or a film, by its name.
+pub fn is_played(p: &Path) -> bool { VIDEO_EXT.contains(&ext_of(p).as_str()) || is_audio(p) }
 pub fn is_known(p: &Path) -> bool { let e = ext_of(p); IMAGE_EXT.contains(&e.as_str()) || VIDEO_EXT.contains(&e.as_str()) || is_audio(p) }
 
 pub fn detect(h: &[u8], ext: &str) -> Kind {

@@ -1,5 +1,6 @@
 """Builds dist/ClearpaneSetup.exe: the programs, the player and the licences, packed behind the setup program."""
 import ctypes as C, json, shutil, struct, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -51,8 +52,11 @@ def main():
     n = licences(); DIST.mkdir(exist_ok=True)
     shutil.copy(ROOT / "third_party/mpv/libmpv-2.dll", REL / "libmpv-2.dll"); shutil.copy(ROOT / "third_party/ffmpeg/ffmpeg.exe", REL / "ffmpeg.exe")
     head, body = b"", b""; names = ["clearpane.exe", "clearpane-open.exe", "libmpv-2.dll", "ffmpeg.exe", "licences.txt"]
-    for f in names:
-        d = private((REL / f).read_bytes()) if f.startswith("clearpane") else (REL / f).read_bytes(); z = pack(d); e = f.encode()
+    ds = [private((REL / f).read_bytes()) if f.startswith("clearpane") else (REL / f).read_bytes() for f in names]
+    # Windows does the packing outside of Python's lock, so the files go at the same time.
+    with ThreadPoolExecutor() as ex: zs = list(ex.map(pack, ds))
+    for f, d, z in zip(names, ds, zs):
+        e = f.encode()
         head += struct.pack("<Q", len(e)) + e + struct.pack("<QQQ", len(d), check(d), len(z)); body += z
     blob = struct.pack("<Q", len(names)) + head + body
     out = DIST / "ClearpaneSetup.exe"; out.write_bytes(private((REL / "clearpane-setup.exe").read_bytes()) + blob + struct.pack("<Q", len(blob)) + b"CLRPANE1")
